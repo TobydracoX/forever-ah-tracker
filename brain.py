@@ -583,7 +583,8 @@ def scan_setups(feats, flows, cfg):
 
 
 def take_best(bot, strat, setups, feats, flows, books, t, log, value, reason):
-    """Patience: at most ONE new position per snapshot, only full setups, strongest first. No setup = no trade."""
+    """Only full setups, strongest first, within the house rules (cash reserve, per-item cap, max open).
+    No limit on how many per snapshot, but no setup = no trade: a bot never has to spend."""
     cands = sorted(((-v["strength"], item) for item, v in setups[strat].items()
                     if v["full"] and item not in bot["pos"] and t - bot["cool"].get(item, 0) >= DAY and books.get(item)),)
     for _, item in cands:
@@ -593,7 +594,6 @@ def take_best(bot, strat, setups, feats, flows, books, t, log, value, reason):
         if spent:
             bot["pos"][item]["setup"] = setup_features(feats[item], flows[item])
             bot["pos"][item]["strategy"] = strat
-            return
 
 
 def strat_drain_refill(bot, feats, flows, books, setups, t, log, value):

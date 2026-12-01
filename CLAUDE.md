@@ -289,8 +289,9 @@ days of supply must be ≤ 3. The backtest (`data/brain/`) still uses the older 
 
 ## Live bots (started 1 Dec 2026; strategies in `brain.py`, settings in `config.json`)
 Owner's rule: **bots never have to buy.** Each strategy is a checklist (`checks_for` in
-`brain.py`); a bot buys only items where every check passes, strongest first, **at most one new
-position per snapshot**, and otherwise sits on its gold. Exits and sell asks use the 3-hour
+`brain.py`); a bot buys only items where every check passes, strongest first (no per-hour limit; owner:
+"no need to cap how much they can spend per hour"), within the house rules, and otherwise
+sits on its gold. Exits and sell asks use the 3-hour
 median depth floor (a one-hour dump can't trigger a stop), asks are never below 97% of it.
 Setups are logged (`setups.csv`) and closed positions too (`positions.csv`) so similar setups can
 be graded by numbers later (owner: "for now just log; grade later").
@@ -374,3 +375,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Order book heatmap: ceiling line (80% of units at or below); heatmap added under Big movers + price chart in Market → Big movers.
 - 2026-12-01: Live bots start trading: A raid prep holder, B drain & refill, C dip buyer, D bottom catcher; order-book fills, next-hour sell fills, no buying into spikes; no salary for now.
 - 2026-12-01: Setups tab (setups + watchlist, checklists, confluence, setup log); bots never have to buy: checklist-based, max one new position per snapshot; setups.csv and positions.csv logged for grading; exits/asks on 3h median floor; z-score MAD floor.
+- 2026-12-01: Removed the one-buy-per-snapshot cap (owner); bots still only buy full setups and never have to spend.
