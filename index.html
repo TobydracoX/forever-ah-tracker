@@ -161,6 +161,16 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
 #health b{color:var(--warn)}
 #foot{margin-top:28px;text-align:center;font-size:12px}
 
+/* quick chart */
+.qc{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.qc[hidden]{display:none}
+.qc-box{background:var(--surface);border-radius:16px;border-top:3px solid var(--pa);width:min(980px,100%);max-height:94vh;overflow:auto;padding:16px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.qc-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qc-hd h2{font-size:18px}
+.qc-hd .seg{margin-left:auto}
+#qcClose{border:none;background:none;font-size:18px;padding:4px 8px;color:var(--text2)}
+.qc-link{border:none;background:none;padding:0 0 0 6px;color:var(--accent);cursor:pointer;font-size:12px}
+.bw li{cursor:pointer} .bw li:hover .it{color:var(--accent)}
 /* bots */
 .botgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:4px}
 .bot{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:11px 13px;cursor:pointer;text-align:left;display:block;width:100%}
@@ -511,6 +521,19 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
 
 
 
+
+  <div id="qc" class="qc" hidden role="dialog" aria-modal="true" aria-labelledby="qcTitle">
+    <div class="qc-box">
+      <div class="qc-hd"><h2 id="qcTitle"></h2><span id="qcCat" class="sub" style="margin:0"></span>
+        <span class="seg" id="qcRange" role="group" aria-label="Time range"><button data-d="1">24h</button><button data-d="3">3d</button><button data-d="7" class="on">7d</button><button data-d="0">All</button></span>
+        <button type="button" id="qcFull">Open full chart</button><button type="button" id="qcClose" aria-label="Close">✕</button></div>
+      <div class="tiles" id="qcTiles"></div>
+      <div class="legend"><span><i class="sw" style="border-color:var(--s1)"></i>Lowest buyout</span><span><i class="sw" style="border-color:var(--s3)"></i>Depth floor</span><span><i class="sw" style="border-color:var(--s2);border-top-style:dashed"></i>7-day avg price paid</span></div>
+      <div class="chart" style="height:260px"><canvas id="qcPrice" role="img" aria-label="Price history"></canvas></div>
+      <p class="sub" style="margin-top:10px">Units listed (bars: units bought each hour)</p>
+      <div class="chart small" style="height:130px"><canvas id="qcQty" role="img" aria-label="Units listed and bought"></canvas></div>
+    </div>
+  </div>
 
   <p class="sub" style="margin-top:20px" id="foot"></p>
 </main>
@@ -1684,6 +1707,7 @@ async function drawSetups() {
         mk('span', {class: 'tag ' + (r.status === 'Ready' ? 'setup' : r.status === 'Holding' ? 'hold' : 'watch')}, r.status),
         mk('span', {class: 'bar'}, mk('i', {style: 'width:' + Math.round(r.met / r.total * 100) + '%'})),
         mk('span', {class: 'mi'}, `${r.met}/${r.total} checks · watched ${hrs ? hrs + 'h' : 'since this hour'}` + (r.status !== 'Holding' && r.missing && r.missing.length ? ' · missing: ' + r.missing.join('; ') : '')));
+      li.title = 'Click for a quick chart'; li.onclick = () => openQuick(r.item);
       ul.append(li);
     }
     if (!bw.items.length) ul.append(mk('li', {}, mk('span', {class: 'mi'}, 'Nothing interesting right now. Sitting on gold.')));
@@ -1720,7 +1744,7 @@ async function drawSetups() {
     const missing = e.checks.filter(c => !c[1]).map(c => c[0]).join('; ');
     const tr = mk('tr');
     const cells = [
-      mk('td', {style: 'text-align:left'}, e.item),
+      (() => { const td = mk('td', {style: 'text-align:left'}, e.item); const b = mk('button', {type: 'button', class: 'qc-link', title: 'Quick chart'}, 'chart'); b.onclick = ev => { ev.stopPropagation(); openQuick(e.item); }; td.append(b); return td; })(),
       mk('td', {}, mk('span', {class: 'tag ' + (e.full ? 'setup' : 'watch')}, e.full ? 'Setup' : 'Watch')),
       mk('td', {style: 'text-align:left'}, e.label),
       mk('td', {}, `${e.met}/${e.total}`),
@@ -1753,6 +1777,54 @@ function setupSetups() {
   $('#suStrat').onchange = drawSetups; $('#suSearch').oninput = drawSetups;
   document.querySelectorAll('#suShow button').forEach(b => b.onclick = () => { SU_SHOW = b.dataset.v; document.querySelectorAll('#suShow button').forEach(x => x.classList.toggle('on', x === b)); drawSetups(); });
   drawSetups();
+}
+
+// ---------- quick chart (watchlist) ----------
+let QC = {name: null, days: 7, pc: null, qc: null};
+async function openQuick(name) {
+  if (!name) return;
+  if (!DATA[name] || !DATA[name].length) { if (bgNames().has(name)) await loadBackground(); else await loadMarketItem(name); }
+  if (!DATA[name] || !DATA[name].length) return;
+  QC.name = name; $('#qc').hidden = false; document.body.style.overflow = 'hidden'; drawQuick();
+}
+function closeQuick() { $('#qc').hidden = true; document.body.style.overflow = ''; }
+function drawQuick() {
+  const name = QC.name, rows = DATA[name] || []; if (!rows.length) return;
+  $('#qcTitle').textContent = name;
+  const cc = catOf(name); $('#qcCat').innerHTML = ''; if (cc) $('#qcCat').append(dotEl(cc), document.createTextNode(cc));
+  const end = rows[rows.length - 1].t, from = Math.max(rows[0].t, QC.days ? end - QC.days * DAY : rows[0].t);
+  const vis = rows.filter(r => r.t >= from);
+  const fs = flowStats(name) || {};
+  const last = rows[rows.length - 1];
+  const tiles = $('#qcTiles'); tiles.innerHTML = '';
+  const tile = (l, v, cls) => tiles.append(mk('div', {class: 'tile'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  tile('Lowest buyout', money(last.min)); tile('Depth floor', money(last.pf)); tile('7-day avg paid', fs.vwap7 ? money(fs.vwap7) : '–');
+  tile('vs normal range', fs.z === null || fs.z === undefined ? '–' : fmtZ(fs.z), fs.z !== null && fs.z !== undefined && Math.abs(fs.z) >= 1.5 ? (fs.z < 0 ? 'up' : 'down') : '');
+  tile('Units listed', last.qty.toLocaleString()); tile('Bought / posted per hour', fs.boughtH === undefined ? '–' : '~' + fmtRate(fs.boughtH) + ' / ' + fmtRate(fs.postedH));
+  tile('Sell-through, 24h', fs.thru ? Math.round(fs.thru * 100) + '%' : '–'); tile('Days of supply', fs.dos ? fmtDays(fs.dos) : '–');
+  const grid = {color: css('--grid')}, tick = {color: css('--muted'), font: {size: 11}};
+  const xs = () => ({type: 'linear', min: from, max: end, grid: {display: false}, ticks: {...tick, maxTicksLimit: 7, callback: v => QC.days === 1 ? new Date(v).toLocaleTimeString(undefined, {hour: 'numeric'}) : fmtDate(v)}});
+  QC.pc && QC.pc.destroy(); QC.qc && QC.qc.destroy();
+  QC.pc = new Chart($('#qcPrice'), {type: 'line', data: {datasets: [
+      {label: 'Lowest buyout', data: vis.map(r => ({x: r.t, y: r.min})), borderColor: css('--s1'), borderWidth: 2, pointRadius: 0, tension: .2, spanGaps: true},
+      {label: 'Depth floor', data: vis.map(r => ({x: r.t, y: r.pf})), borderColor: css('--s3'), borderWidth: 2, pointRadius: 0, tension: .2, spanGaps: true},
+      {label: '7-day avg paid', data: fs.vwap7 ? [{x: from, y: fs.vwap7}, {x: end, y: fs.vwap7}] : [], borderColor: css('--s2'), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {filter: i => i.dataset.label !== '7-day avg paid', callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.dataset.label + ': ' + money(c.parsed.y)}}},
+      scales: {x: xs(), y: {grid, afterFit: a => { a.width = 72; }, ticks: {...tick, callback: v => money(v)}}}}});
+  QC.qc = new Chart($('#qcQty'), {data: {datasets: [
+      {type: 'line', label: 'Units listed', data: vis.map(r => ({x: r.t, y: r.qty})), borderColor: css('--s1'), backgroundColor: css('--s1') + '1f', fill: 'origin', borderWidth: 2, pointRadius: 0, tension: .2},
+      {type: 'bar', label: 'Bought that hour', data: vis.filter(r => r.sold !== null).map(r => ({x: r.t, y: r.sold})), backgroundColor: css('--s2') + 'aa', barThickness: 3}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.dataset.label + ': ' + Math.round(c.parsed.y).toLocaleString()}}},
+      scales: {x: xs(), y: {beginAtZero: true, grid, afterFit: a => { a.width = 72; }, ticks: {...tick, maxTicksLimit: 4}}}}});
+}
+function setupQuick() {
+  $('#qcClose').onclick = closeQuick;
+  $('#qc').addEventListener('click', e => { if (e.target.id === 'qc') closeQuick(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#qc').hidden) closeQuick(); });
+  document.querySelectorAll('#qcRange button').forEach(b => b.onclick = () => { QC.days = +b.dataset.d; document.querySelectorAll('#qcRange button').forEach(x => x.classList.toggle('on', x === b)); drawQuick(); });
+  $('#qcFull').onclick = async () => { const n = QC.name; closeQuick(); await selectItem(n); openChart(); };
 }
 
 // ---------- health warning ----------
@@ -1840,6 +1912,7 @@ async function init() {
   drawBots();
   drawLive();
   setupSetups();
+  setupQuick();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');
     if ([...$('#allItems').options].some(o => o.value === v)) { selectItem(v); e.target.value = ''; e.target.blur(); } });
   $('#itemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim().toLowerCase();

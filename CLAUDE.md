@@ -166,7 +166,7 @@ labels are colored pills. Chart series
 colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
 surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
-**Watchlist** tab (URL `#watchlist`, card `setups`, `data/live/setups_now.json`): one card per bot with its own watchlist (Ready / Holding / Watching, checks passed bar, hours watched, missing checks), then a stats strip (buy setups, watch, confluence),
+**Watchlist** tab (URL `#watchlist`, card `setups`, `data/live/setups_now.json`): one card per bot with its own watchlist (Ready / Holding / Watching, checks passed bar, hours watched, missing checks), clicking an item (in a bot card, or "chart" in the table) opens a **quick chart** popup (lowest buyout, depth floor, 7-day avg paid line, units listed + units bought bars, key tiles, 24h/3d/7d/All, Open full chart); then a stats strip (buy setups, watch, confluence),
 table of setups and watch items per strategy (status, checks passed, how many strategies
 agree, depth floor, which checks are missing, which bot holds it); click a row for the full
 checklist with values; filters by strategy, setups/watch, search; plus watchlist activity (started watching, bought, stopped
@@ -385,3 +385,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Removed the one-buy-per-snapshot cap (owner); bots still only buy full setups and never have to spend.
 - 2026-12-01: Setups tab renamed **Watchlist**; `brain.py --scan` refreshes the watchlist without trading.
 - 2026-12-01: Each live bot keeps its own watchlist and only buys items it was already watching; Watchlist tab shows each bot's list and activity (`watch_log.csv`).
+- 2026-12-01: Quick chart popup from the Watchlist.
