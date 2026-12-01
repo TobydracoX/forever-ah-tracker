@@ -271,7 +271,7 @@ before answering any "what's happening in the market" question.
 - **Thin-item squeezes and undercut cascades (owner's live trade, Black Pearl, 1 Dec 2026):**
   owner bought pearls ~11s (30 Nov night), lifted the cheap end on 1 Dec ~16:05 Halifax so the
   floor sat at 65–80s, laddered small stacks and sold several at ~80s. Then the cascade, all
-  within ~15 min: 80.69 → 80.60 → 80.30 → 61.94 (16:22) → 49 (16:23). Owner's read:
+  within ~15 min: 80.69 → 80.60 → 80.30 → 61.94 (16:22) → 49 (16:23) → 22 (16:27, ~20 min from the top). Owner kept 4 units (avg 11s) as a weekend lottery after selling most at ~80s. Owner's read:
   - It's a squeeze, not demand: one or a few players with a similar avg cost play the same
     item; no real buying underneath (normal buying is at 11–13s).
   - **Buyers read the order book, not history:** they buy what *looks* cheap vs the listings
