@@ -1779,24 +1779,37 @@ async function drawTradeLog() {
   body.innerHTML = '';
   const OPEN = TL.trades.filter(t => t.status === 'Open');
   const T = TL.trades.filter(t => t.status !== 'Open' && (t.sales || []).length).sort((a, b) => tClose(a) - tClose(b));
-  if (!T.length) body.append(mk('p', {class: 'empty'}, 'No closed trades yet.'));
+  // ---- portfolio at the top: what's invested, what it's worth now, realized + unrealized ----
+  const realized = T.reduce((a, t) => a + (t.profit || 0), 0);
+  const top = mk('div', {class: 'livestats', style: 'margin-bottom:14px'}); body.append(top);
+  const fillTop = (inFor, worth, worthNet, known) => { top.innerHTML = '';
+    const tile = (l, v, cls, title) => top.append(mk('div', {class: 'ls', title: title || ''}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+    const unreal = worthNet - inFor;
+    tile('Invested now', money(inFor), '', 'Gold in open positions (units × avg cost)');
+    tile('Value at floor', known ? money(Math.round(worth)) : '…', '', 'Open positions at the latest depth floor, before the 5% cut');
+    tile('If sold now', known ? money(Math.round(worthNet)) : '…', '', 'After the 5% auction house cut');
+    tile('Unrealized', known ? signedMoney(Math.round(unreal)) + ' (' + pctS(inFor ? unreal / inFor : 0, 1) + ')' : '…', known ? bsc(unreal) : '');
+    tile('Realized (closed trades)', signedMoney(realized), bsc(realized));
+    tile('Total P/L', known ? signedMoney(Math.round(realized + unreal)) : '…', known ? bsc(realized + unreal) : ''); };
+  fillTop(OPEN.reduce((a, t) => a + (t.gold_in || (t.units || 0) * t.avg_cost), 0), 0, 0, !OPEN.length);
   // ---- holding now (open positions, marked at the live depth floor) ----
   if (OPEN.length) {
     body.append(mk('h3', {class: 'subhead', style: 'margin-top:0'}, 'Holding now'));
     const hw = mk('div'); body.append(hw);
     (async () => {
       for (const t of OPEN) { if (!DATA[t.item] || !DATA[t.item].length) { try { if (bgNames().has(t.item)) await loadBackground(); else await loadMarketItem(t.item); } catch {} } }
-      let uTot = 0, uKnown = true, ginTot = 0;
+      let uTot = 0, uKnown = true, ginTot = 0, worthTot = 0;
       const rowsH = OPEN.map(t => { const r = DATA[t.item] || [], last = r[r.length - 1], fs = (r.length && flowStats(t.item)) || {};
         const fl = last ? (last.pf || last.min) : null, net = fl ? fl * 0.95 : null, ch = net ? net / t.avg_cost - 1 : null;
         const un = t.units || (t.gold_in ? t.gold_in / t.avg_cost : null);
-        if (un && net) uTot += (net - t.avg_cost) * un; else uKnown = false;
+        if (un && net) { uTot += (net - t.avg_cost) * un; worthTot += fl * un; } else uKnown = false;
         const gin = t.gold_in || (t.units ? t.units * t.avg_cost : null); if (gin) ginTot += gin;
         return [{v: t.item, title: 'Click for a quick chart'}, t.units ? String(t.units) : (gin ? '≈' + Math.round(gin / t.avg_cost) : '–'), gin ? (t.units ? '' : '≈') + money(gin) : '–', money(t.avg_cost), money(Math.ceil(t.avg_cost / 0.95)), fl ? money(fl) : '–',
           ch === null ? '–' : {v: pctS(ch, 1), cls: bsc(ch), title: 'Selling at the floor now, after the 5% cut, vs your cost'},
           last ? last.qty.toLocaleString() : '–', fs.boughtH === undefined ? '–' : '~' + fmtRate(fs.boughtH) + ' / ' + fmtRate(fs.postedH), fs.dos ? fmtDays(fs.dos) : '–', t.play, fmtTime(Date.parse(t.opened))]; });
       const tbl = simpleTable(['Item', 'Units', 'In for', 'Avg cost', 'Break-even', 'Floor now', 'If sold at floor', 'Listed', 'Bought / posted per h', 'Days of supply', 'Play', 'Logged'], rowsH, {left: [0, 10]});
       tbl.querySelectorAll('tbody tr').forEach((tr, i) => { const td = tr.firstChild; td.style.cursor = 'pointer'; td.style.textDecoration = 'underline dotted'; td.onclick = () => openQuick(OPEN[i].item); });
+      fillTop(ginTot, worthTot, worthTot * 0.95, uKnown);
       hw.append(tbl, mk('p', {class: 'sub', style: 'margin:6px 0 0'}, 'Break-even = cost ÷ 0.95 (the auction house takes 5%). "If sold at floor" uses the depth floor from the latest hourly snapshot.' + (ginTot ? ' In for ≈' + money(ginTot) + ' in total.' : '') + (uKnown ? ' Unrealized if sold at the floor: ' + signedMoney(Math.round(uTot)) + '.' : ' Add units or gold in to see unrealized gold.')));
     })();
   }
