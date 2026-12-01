@@ -13,6 +13,7 @@ Standard library only, so it runs anywhere Python 3.9+ does.
 import base64
 import concurrent.futures
 import csv
+import glob
 import gzip
 import json
 import os
@@ -112,8 +113,49 @@ def api(path, namespace, **params):
 
 # ---------------------------------------------------------------- items
 
+AUTO_CAT = "Auto: useful items"
+AUTO_PATH = os.path.join(DATA, "background_auto.json")
+
+
+def auto_items():
+    """Owner (1 Dec): track the full supply/demand metrics (measured buying, posted, order books) for every
+    item with real uses, not just the hand-picked lists. data/background_auto.json = {name: [ids]}."""
+    return load_json(AUTO_PATH, {}).get("items", {})
+
+
+def build_auto(max_age=86400):
+    """Rebuild the auto list about once a day from the whole-market scan + data/lab/item_info.json:
+    traded items (>= 5 auctions and >= 50c in the latest scan) that are used up, go into a used-up
+    recipe, or are in 5+ recipes. Recipes, quest items and gear are left out."""
+    old = load_json(AUTO_PATH, {})
+    if old.get("built") and time.time() - old["built"] < max_age:
+        return
+    info = load_json(os.path.join(DATA, "lab", "item_info.json"), {})
+    names = load_json(os.path.join(DATA, "market_items.json"), {})
+    names = names.get("items", names)
+    files = sorted(glob.glob(os.path.join(DATA, "market", "*", "*.csv.gz")))
+    if not info or not files:
+        return
+    hand = {n for sec in ("watchlist", "background") for items in CONFIG.get(sec, {}).values() for n in items}
+    out = {}
+    with gzip.open(files[-1], "rt") as fh:
+        for row in csv.reader(fh):
+            if not row or not row[0].isdigit() or not row[1]:
+                continue
+            meta = names.get(row[0]) or {}
+            nm, cls = meta.get("name"), meta.get("class")
+            if not nm or nm in hand or cls in ("Recipe", "Quest", "Armor", "Weapon", "Container", "Quiver", "Key", "Projectile"):
+                continue
+            ii = info.get(nm, {})
+            real = bool(ii.get("cu")) or ii.get("uc", 0) > 0 or ii.get("u", 0) >= 5 or cls == "Consumable"
+            if real and int(row[5] or 0) >= 5 and int(row[1]) >= 50:
+                out.setdefault(nm, []).append(int(row[0]))
+    save_json(AUTO_PATH, {"built": int(time.time()), "rule": build_auto.__doc__.strip(), "items": {k: sorted(set(v)) for k, v in sorted(out.items())}}, indent=0)
+    log(f"  auto-tracked items rebuilt: {len(out)}")
+
+
 def watch_names():
-    """(name, category) for every tracked item: dashboard watchlist first, then background."""
+    """(name, category) for every tracked item: dashboard watchlist first, then background, then auto."""
     names, seen = [], set()
     for section in ("watchlist", "background"):
         for cat, items in CONFIG.get(section, {}).items():
@@ -121,6 +163,10 @@ def watch_names():
                 if n not in seen:
                     seen.add(n)
                     names.append((n, cat))
+    for n in auto_items():
+        if n not in seen:
+            seen.add(n)
+            names.append((n, AUTO_CAT))
     return names
 
 
@@ -139,6 +185,10 @@ def resolve_items():
             if entry.get("category") != cat:
                 entry["category"] = cat
                 changed = True
+            continue
+        if cat == AUTO_CAT and auto_items().get(name):  # ids come from the market scan, no search needed
+            cache[name] = {"ids": auto_items()[name], "category": cat}
+            changed = True
             continue
         if CONFIG.get("item_ids", {}).get(name):
             cache[name] = {"ids": sorted(CONFIG["item_ids"][name]), "category": cat}
@@ -287,7 +337,12 @@ def weighted_quantile(pairs, q):
     return pairs[-1][0]
 
 
+PREV_ITEMS = set()
+
+
 def summarise(listings, items, prev_state):
+    PREV_ITEMS.clear()
+    PREV_ITEMS.update(v[0] for v in prev_state.get("listings", {}).values())
     by_item = {}
     for l in listings:
         by_item.setdefault(l["item"], []).append(l)
@@ -307,7 +362,8 @@ def summarise(listings, items, prev_state):
             continue
         ls = [l for i in ids for l in by_item.get(i, [])]
         pairs = [(l["unit"], l["qty"]) for l in ls]
-        est = sum(sold.get(i, 0) for i in ids) if prev_state.get("ts") else ""
+        prev_known = prev_state.get("ts") and not prev_state.get("no_state") and ids & PREV_ITEMS
+        est = sum(sold.get(i, 0) for i in ids) if prev_known else ""
         if pairs:
             rows.append([name, round(min(p for p, _ in pairs)), round(weighted_quantile(pairs, 0.5)),
                          round(weighted_quantile(pairs, 0.25)), sum(q for _, q in pairs), len(ls), est])
@@ -339,7 +395,10 @@ def save_ladders(listings, items, prev_state, snap_iso):
     """
     id_to_name = {i: n for n, e in items.items() for i in (e.get("ids") or [])}
     prev_ids = set(prev_state.get("listings", {}))
-    have_prev = bool(prev_state.get("ts"))
+    have_prev = bool(prev_state.get("ts")) and not prev_state.get("no_state")
+    # items that weren't tracked last snapshot (e.g. newly auto-tracked) have no "posted" this time,
+    # otherwise every listing would count as new
+    prev_items = {v[0] for v in prev_state.get("listings", {}).values()}
     per = {}
     for l in listings:
         name = id_to_name.get(l["item"])
@@ -351,9 +410,11 @@ def save_ladders(listings, items, prev_state, snap_iso):
         lv[0] += l["qty"]
         lv[1] += 1
         d["left"][l["left"]] = d["left"].get(l["left"], 0) + l["qty"]
-        if have_prev and l["id"] not in prev_ids:
+        if have_prev and l["item"] in prev_items and l["id"] not in prev_ids:
             d["new"] += 1
             d["new_qty"] += l["qty"]
+    name_ids = {n: set(e.get("ids") or []) for n, e in items.items()}
+    known = lambda n: bool(name_ids.get(n, set()) & prev_items)
     out = {}
     for name, d in per.items():
         ladder = sorted([p, q, n] for p, (q, n) in d["levels"].items())
@@ -370,8 +431,8 @@ def save_ladders(listings, items, prev_state, snap_iso):
                 "gold_to_lift_10pct": round(cost10 / 10000, 2),
                 "avg_listing_size": round(units / nlist, 1) if nlist else 0,
                 "price_levels": len(ladder),
-                "new_listings": d["new"] if have_prev else None,
-                "new_units": d["new_qty"] if have_prev else None,
+                "new_listings": d["new"] if have_prev and known(name) else None,
+                "new_units": d["new_qty"] if have_prev and known(name) else None,
                 "units_by_time_left": d["left"],
             },
         }
@@ -599,8 +660,16 @@ def main():
 
     state_path = os.path.join(DATA, "state.json")
     prev = load_json(state_path, {})
+    # data/state.json now lives on the `state` branch (restored by the workflow). If it's ever missing,
+    # the manifest still knows the last snapshot, so the same snapshot is never recorded twice.
+    if not prev.get("ts"):
+        prev_manifest = load_json(os.path.join(DATA, "manifest.json"), {})
+        if prev_manifest.get("last_snapshot"):
+            prev = {"ts": prev_manifest["last_snapshot"], "listings": {}, "no_state": True}
     total_listings = len(listings)
     partial = prev.get("total_listings", 0) > 5000 and total_listings < 0.5 * prev["total_listings"]
+    if prev.get("no_state") and prev.get("ts") != snap_iso:
+        log("  no previous listing state: est. sold / posted for this snapshot will be rough")
     if prev.get("ts") == snap_iso:
         log(f"Snapshot {snap_iso} already recorded; nothing new from Blizzard yet.")
     elif partial:
@@ -646,6 +715,11 @@ def main():
             log(f"  brain step failed: {e}")
 
     try:
+        build_auto()  # picked up by the next run
+    except Exception as e:
+        log(f"  auto list step failed: {e}")
+
+    try:
         collect_news(list(items.keys()))
     except Exception as e:
         log(f"  news step failed: {e}")
@@ -664,8 +738,9 @@ def main():
         "favorites": CONFIG.get("favorites", []),
         "missing": [n for n, e in items.items() if not e.get("ids") and n in visible_names()],
         "background_items": len([n for n in items if n not in visible_names()]),
-        "background_categories": {cat: [n for n in names if n not in visible_names()]
-                                  for cat, names in CONFIG.get("background", {}).items()},
+        "background_categories": {**{cat: [n for n in names if n not in visible_names()]
+                                     for cat, names in CONFIG.get("background", {}).items()},
+                                  AUTO_CAT: [n for n in auto_items() if n not in visible_names()]},
         "background_missing": [n for n, e in items.items() if not e.get("ids") and n not in visible_names()],
     }, indent=1)
     log("Done.")

@@ -23,11 +23,29 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore listing state
+        # data/state.json (every tracked listing id from the last snapshot) changes completely every hour,
+        # so it lives on its own `state` branch (one commit, force-pushed) instead of growing main's history
+        run: |
+          git fetch --depth=1 origin state 2>/dev/null && git show FETCH_HEAD:state.json > data/state.json \
+            && echo "state restored" || echo "no state branch yet"
+
       - name: Collect
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python collect.py
+
+      - name: Save listing state
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          if [ -f data/state.json ]; then
+            blob=$(git hash-object -w data/state.json)
+            tree=$(printf '100644 blob %s\tstate.json\n' "$blob" | git mktree)
+            c=$(git commit-tree "$tree" -m "listing state $(date -u +%Y-%m-%dT%H:%MZ)")
+            git push -f origin "$c:refs/heads/state"
+          fi
 
       - name: Save data
         run: |
