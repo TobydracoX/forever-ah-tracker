@@ -1619,7 +1619,7 @@ function afterShow(card) {
   const f = card.dataset.fold;
   if (f === 'book') paintBook();
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
-  if (f === 'tradelog') Object.values(TL_CHARTS).forEach(c => c.resize());
+  if (f === 'tradelog') { TL = null; drawTradeLog(); }  // refetch so new trades show without a page reload
   if (f === 'live' || f === 'tests') Object.values(LIVE_CHARTS).forEach(c => c.resize());
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); fc && fc.resize(); }
 }
