@@ -268,6 +268,21 @@ before answering any "what's happening in the market" question.
 - **Weekly/daily rhythm (EU materials index, 11–25 Nov):** strong daily cycle, about ±6%
   (cheapest late evening when farmers list, priciest around midday); weekends ~3% cheaper
   for materials, Monday priciest. Two weeks only: unconfirmed for US and for single items.
+- **Thin-item squeezes and undercut cascades (owner's live trade, Black Pearl, 1 Dec 2026):**
+  owner bought pearls ~11s (30 Nov night), lifted the cheap end on 1 Dec ~16:05 Halifax so the
+  floor sat at 65–80s, laddered small stacks and sold several at ~80s. Then the cascade, all
+  within ~15 min: 80.69 → 80.60 → 80.30 → 61.94 (16:22) → 49 (16:23). Owner's read:
+  - It's a squeeze, not demand: one or a few players with a similar avg cost play the same
+    item; no real buying underneath (normal buying is at 11–13s).
+  - **Buyers read the order book, not history:** they buy what *looks* cheap vs the listings
+    above it (e.g. 49s under 60–80s) and try to resell higher, so mid-cascade units still sell.
+  - Aggressive undercuts invite deeper undercuts; small steps (≈1–2s) slow the race. Whoever
+    sells into the real buyers first wins; holders get greedy and the price retraces.
+  - Owner's goal: quick profit and repeat (got ~7× on the first units), not holding thin items
+    for multi-gold prices.
+  - To learn: how far and how fast cascades go, and where they stop (back to the pre-squeeze
+    floor?). Hourly snapshots can't see a 15-minute cascade; read the ladders before/after
+    (number of sellers near the floor, posted units) and compare with the owner's notes.
 
 ## Bot liquidity rules (owner's requirement, 1 Dec 2026)
 Every simulated bot trade must be one the real market could fill, even though no real
@@ -407,3 +422,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Item usage scores (`usage.py`), strategy lab (`lab.py`, ~1,500 simulations, daily re-run), four test bots running lab strategies live (A–D untouched); Bots → Strategy lab view and Test bot cards.
 - 2026-12-01: Profession-levelling flag in usage scores (owner: be careful with levelling mats); test bots skip mostly-levelling items, lab `nolevelling` universe, Watchlist tags. Bots A–D unchanged.
 - 2026-12-01: Test bots moved to their own Bots view; clicking a bot opens a detail view (strategy, balance with trade markers, positions, watchlist, closed positions, every trade). summary.json test bots gain `watch_items`, `usage_tilt`.
+- 2026-12-01: Owner's trading logic: Black Pearl squeeze / undercut cascade notes (live trade).
