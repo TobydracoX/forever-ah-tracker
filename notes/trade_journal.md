@@ -61,4 +61,6 @@ Deposits on cancelled listings not counted (tiny); deposits on sold listings are
 - **Second squeezes happen:** after a cascade, buyers lifted 22–60s as "cheap" next to the 80s
   listings. Be ready to sell leftovers into it.
 - **Goal: quick profit and repeat,** not holding thin items for multi-gold prices.
+- **Size against the buyers, not the listings:** 20 pearls against ~257–300 listed at 80s+ was
+  already hard to sell; few people buy at 7× the normal price.
 - Hourly snapshots can't see a 20-minute cascade; the owner's notes are the record.
