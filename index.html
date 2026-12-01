@@ -169,6 +169,13 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
 .qc-hd h2{font-size:18px}
 .qc-hd .seg{margin-left:auto}
 #qcClose{border:none;background:none;font-size:18px;padding:4px 8px;color:var(--text2)}
+.bd-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.bd-rules>div{border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.bd-rules h4{margin:0 0 6px;font-size:13px;color:var(--text2);font-weight:600}
+.bd-rules ol,.bd-rules ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55}
+.livebot.click{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.livebot.click:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.livebot .lb-more{font-size:11.5px;color:var(--text2);margin-top:6px}
 .qc-link{border:none;background:none;padding:0 0 0 6px;color:var(--accent);cursor:pointer;font-size:12px}
 .bw li{cursor:pointer} .bw li:hover .it{color:var(--accent)}
 /* bots */
@@ -436,6 +443,11 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     <div id="liveBody"><p class="empty">Loading…</p></div>
   </div>
 
+  <div class="card" id="testCard" data-fold="tests" data-page="bots">
+    <h2>Test bots</h2>
+    <div id="testBody"><p class="empty">Loading…</p></div>
+  </div>
+
   <div class="card" id="labCard" data-fold="lab" data-page="bots">
     <h2>Strategy lab</h2>
     <div id="labBody"><p class="empty">Loading…</p></div>
@@ -526,6 +538,14 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
 
 
 
+
+  <div id="bd" class="qc" hidden role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+    <div class="qc-box" id="bdBox">
+      <div class="qc-hd"><span class="lb-avatar" id="bdAv"></span><div><h2 id="bdTitle"></h2><div class="sub" id="bdSub" style="margin:0"></div></div>
+        <button type="button" id="bdClose" aria-label="Close" style="margin-left:auto;border:none;background:none;font-size:18px;padding:4px 8px;color:var(--text2)">✕</button></div>
+      <div id="bdBody"></div>
+    </div>
+  </div>
 
   <div id="qc" class="qc" hidden role="dialog" aria-modal="true" aria-labelledby="qcTitle">
     <div class="qc-box">
@@ -1567,7 +1587,7 @@ const VIEWS = {
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
   watchlist: [{id: 'setups', name: 'Watchlist', cards: ['setups']}],
-  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'lab', name: 'Strategy lab (simulations)', cards: ['lab']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
+  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'tests', name: 'Test bots (lab strategies)', cards: ['tests']}, {id: 'lab', name: 'Strategy lab (simulations)', cards: ['lab']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};
 try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
@@ -1575,7 +1595,7 @@ function afterShow(card) {
   const f = card.dataset.fold;
   if (f === 'book') paintBook();
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
-  if (f === 'live') Object.values(LIVE_CHARTS).forEach(c => c.resize());
+  if (f === 'live' || f === 'tests') Object.values(LIVE_CHARTS).forEach(c => c.resize());
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); fc && fc.resize(); }
 }
 function showView(pg, view, push = true) {
@@ -1624,85 +1644,198 @@ function redrawAll() {
   try { drawBook(); } catch {}
   try { drawBots(); } catch {}
   try { drawLive(); } catch {}
+  try { drawTests(); } catch {}
 }
 
 // ---------- live bots ----------
 const LIVE_COLORS = ['--s1', '--s2', '--s3', '--s4'];
 const LIVE_CHARTS = {};
-async function drawLive() {
-  const body = $('#liveBody');
+const TEST_COLORS = ['#d0488f', '#2e9e6a', '#c98a1b', '#5b6bd6'];
+let LIVE_DATA = null;
+async function loadLive(force) {
+  if (LIVE_DATA && !force) return LIVE_DATA;
   const get = async (u, txt) => { try { const r = await fetch(u + '?v=' + Date.now()); if (!r.ok) return null; return txt ? r.text() : r.json(); } catch { return null; } };
-  const [sum, eqTxt, trTxt] = await Promise.all([get('data/live/summary.json'), get('data/live/equity.csv', 1), get('data/live/trades.csv', 1)]);
-  if (!sum) { body.innerHTML = '<p class="empty">Live bots start with the next hourly run.</p>'; return; }
-  const rows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
-  const eq = rows(eqTxt), trades = rows(trTxt);
-  body.innerHTML = '';
-  const total = sum.bots.reduce((a, b) => a + b.equity, 0), start = sum.bots.reduce((a, b) => a + b.start, 0);
-  const since = sum.created ? fmtTime(Date.parse(sum.created)) : '–';
+  const [sum, eqTxt, trTxt, posTxt, watch] = await Promise.all([get('data/live/summary.json'), get('data/live/equity.csv', 1), get('data/live/trades.csv', 1), get('data/live/positions.csv', 1), get('data/live/setups_now.json')]);
+  const rows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.filter(x => x).map(x => { const v = x.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
+  LIVE_DATA = sum ? {sum, eq: rows(eqTxt), trades: rows(trTxt), closed: rows(posTxt), watch} : null;
+  return LIVE_DATA;
+}
+// what each strategy does, in words (mirrors brain.py checks_for / exit rules and lab.py own_checks)
+const BASE_RULES = ['Liquid: 10s+, 50+ bought a day, 5+ listings', 'Not piled up: 3 days of supply or less', 'Not spiking: floor within 15% of its 24h median, z at most +1.5', 'Watched for at least one snapshot first'];
+const STRAT_INFO = {
+  raid_prep: {idea: 'Stocks up on raid consumables before the first raids and sells into the raid-week hype. Pure raid prep, no flipping.',
+    entry: ['On the raid consumables list (basket of the best-selling ones)', 'Sellers not piling up: listings at most 5% over usual', 'Sell-through 30%+', 'Price at or under the 7-day average paid'],
+    exit: ['Buys until Dec 7', 'Sells a third a day Dec 7–9', 'Fully out by Dec 10']},
+  drain_refill: {idea: 'Buys when an item is being bought faster than sellers refill it, then sells once listings come back.',
+    entry: ['Listings 20%+ under usual', 'Buying at least as strong as the day before', 'Cheap wall clears in under 6h', 'Price at or under the 7-day average paid'],
+    exit: ['Listings back to usual and +8%', 'Target +15%', 'Stop −10%', 'Time limit 3 days']},
+  dip_buyer: {idea: 'Buys a real dip: unusually cheap for two snapshots in a row while buyers are still buying.',
+    entry: ['Unusually cheap now (z −2 or lower)', 'Still unusually cheap an hour later', 'Buying at 80%+ of normal (not a demand collapse)'],
+    exit: ['Back to the 7-day average price paid', 'Stop −12%', 'Time limit 3 days']},
+  bottom_catcher: {idea: 'Catches the end of an undercut race: sell-through recovering, listings shrinking, price stopped falling.',
+    entry: ['Was an undercut race: sell-through 60% or less two days ago', 'Sell-through rising two days in a row', 'Listings shrinking vs the day before', 'Price stopped falling: floor at or above the day before'],
+    exit: ['Target +10%', 'Stop −10%', 'Time limit 4 days']},
+};
+const UNIVERSE_TXT = {all: 'Every liquid item', nolevelling: 'Every liquid item except levelling mats', usage60: 'Items with usage score 60+', raidchain: 'Raid consumables and their ingredients only'};
+const pc0 = v => Math.round(v * 100) + '%';
+function testInfo(b) {
+  const p = b.params || {}, x = b.exit || {};
+  const fam = {
+    dip: {idea: 'Buys a real dip while buyers keep buying.', entry: [`Unusually cheap (z ${p.z} or lower)`].concat(p.confirm ? ['Still that cheap an hour later'] : [], [`Buying at ${pc0(p.demand)}+ of normal`])},
+    lowsupply: {idea: 'Buys items that are close to running out while they keep selling.', entry: [`Days of supply ${p.d} or less (≈${Math.round(p.d * 24)}h of buying)`, `Listings at most ${pc0(p.q)} of usual`, `Sell-through ${pc0(p.s)}+`]},
+    wallbreak: {idea: 'Buys when the cheap wall of listings is about to be eaten through.', entry: [`Cheap wall clears in under ${p.wall}h at current buying`, `Price at most ${pc0(p.v)} of the 7-day average paid`].concat(p.rising ? ['Sell-through rising vs the day before'] : [])},
+    confluence: {idea: 'Buys only when several independent strategies flag the same item at the same time.', entry: [`At least ${p.n} of 6 strategies agree: dip, drain, bottom, low supply, wall breaker, sell-through surge`]},
+    drain: {idea: 'Buys when buying outpaces refills.', entry: [`Listings at most ${pc0(p.q)} of usual`, 'Buying growing', `Wall clears in under ${p.wall}h`, `Price at most ${pc0(p.v)} of 7-day avg paid`]},
+    surge: {idea: 'Buys when sell-through suddenly jumps.', entry: [`Sell-through ${p.k}× its 2-day average`, `Listings at most ${pc0(p.q)} of usual`]},
+  }[b.family] || {idea: b.family, entry: []};
+  const exit = [];
+  if (x.target === 'vwap') exit.push('Back to the 7-day average price paid'); else if (x.target) exit.push('Target +' + pc0(x.target));
+  if (x.trail) exit.push('Trailing stop: −' + pc0(x.trail) + ' from the best price once up 3%+');
+  if (x.stop) exit.push('Stop −' + pc0(x.stop));
+  if (x.hold) exit.push('Time limit ' + x.hold + ' days');
+  const extra = ['Universe: ' + (UNIVERSE_TXT[b.universe] || b.universe), 'Skips items mostly bought to level professions'];
+  if (b.usage_tilt) extra.push('Ranks setups by strength × item usage score');
+  return {idea: fam.idea, entry: fam.entry, exit, extra};
+}
+function botCard(b, col, eq, avatar, sub, meta, onOpen) {
+  const card = mk('div', {class: 'livebot click', style: '--bc:' + col, tabindex: '0', role: 'button', 'aria-label': 'Open ' + b.name + ' details'});
+  const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
+  card.append(mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, avatar), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, sub))),
+    mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))), mk('div', {class: 'lb-meta'}, meta));
+  const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
+  if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
+  card.append(mk('div', {class: 'lb-more'}, 'Click for strategy, trades and positions →'));
+  card.onclick = onOpen; card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } };
+  requestAnimationFrame(() => { if (LIVE_CHARTS[b.name]) LIVE_CHARTS[b.name].destroy();
+    LIVE_CHARTS[b.name] = new Chart(cv, {type: 'line', data: {datasets: [{data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .3}]},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.parsed.y.toFixed(2) + 'g'}}},
+        scales: {x: {type: 'linear', display: false}, y: {display: false, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}}); });
+  return card;
+}
+function groupStats(bots, trades) {
   const stats = mk('div', {class: 'livestats'});
   const stat = (l, v, cls) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
-  stat('Bots running', String(sum.bots.length));
-  stat('Combined balance', gold1(total));
+  const total = bots.reduce((a, b) => a + b.equity, 0), start = bots.reduce((a, b) => a + b.start, 0);
+  stat('Bots running', String(bots.length)); stat('Combined balance', gold1(total));
   stat('Profit / loss', (total - start < 0 ? '−' : '+') + gold1(Math.abs(total - start)), bsc(total / start - 1));
-  stat('Trades', String(trades.length));
-  stat('Live since', since);
-  body.append(stats);
-  const grid = mk('div', {class: 'livegrid'});
-  sum.bots.forEach((b, i) => {
-    const col = css(LIVE_COLORS[i % 4]);
-    const card = mk('div', {class: 'livebot', style: '--bc:' + col});
-    const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
-    card.append(
-      mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.strategy_label || (b.strategy ? b.strategy : 'No strategy yet')))),
-      mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))),
-      mk('div', {class: 'lb-meta'}, `Cash ${gold1(b.cash)} · locked ${gold1(b.locked || 0)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate === null || b.win_rate === undefined ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'}`));
-    const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
-    if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
-    grid.append(card);
-    requestAnimationFrame(() => {
-      if (LIVE_CHARTS[b.name]) LIVE_CHARTS[b.name].destroy();
-      LIVE_CHARTS[b.name] = new Chart(cv, {type: 'line', data: {datasets: [{data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .3}]},
-        options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.parsed.y.toFixed(2) + 'g'}}},
-          scales: {x: {type: 'linear', display: false}, y: {display: false, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}});
-    });
-  });
-  body.append(grid);
-  if ((sum.test_bots || []).length) {
-    body.append(mk('h3', {class: 'subhead'}, 'Test bots (strategies from the lab)'));
-    body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Same rules as Bots A–D, running the strongest lab strategies live. Separate from the main bots, started ' + fmtTime(Date.parse(sum.test_bots[0].since)) + '.'));
-    const tg = mk('div', {class: 'livegrid'});
-    const tcols = ['#d0488f', '#2e9e6a', '#c98a1b', '#5b6bd6'];
-    sum.test_bots.forEach((b, i) => {
-      const col = tcols[i % 4];
-      const card = mk('div', {class: 'livebot', style: '--bc:' + col});
-      const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
-      card.append(mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, 'T' + b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.label))),
-        mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))),
-        mk('div', {class: 'lb-meta'}, `Cash ${gold1(b.cash)} · locked ${gold1(b.locked)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate === null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'} · watching ${b.watching}`));
-      const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
-      if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
-      tg.append(card);
-      requestAnimationFrame(() => { if (LIVE_CHARTS[b.name]) LIVE_CHARTS[b.name].destroy();
-        LIVE_CHARTS[b.name] = new Chart(cv, {type: 'line', data: {datasets: [{data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .3}]},
-          options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.parsed.y.toFixed(2) + 'g'}}},
-            scales: {x: {type: 'linear', display: false}, y: {display: false, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}}); });
-    });
-    body.append(tg);
-  }
+  stat('Trades', String(trades.length)); stat('Live since', bots.length ? fmtTime(Math.min(...bots.map(b => Date.parse(b.since)))) : '–');
+  return stats;
+}
+const tradeRow = t => [fmtTime(Date.parse(t.ts)), t.bot, t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
+  t.pnl === '' || t.pnl === undefined ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}];
+const holdRow = p => [p.bot, p.item, p.qty.toLocaleString(), money(p.entry), money(p.now ?? p.entry), {v: pctS((p.now ?? p.entry) / p.entry - 1, 1), cls: bsc((p.now ?? p.entry) / p.entry - 1)},
+  fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (selling)' : '')];
+function groupTables(body, bots, trades) {
   body.append(mk('h3', {class: 'subhead'}, 'Holdings'));
-  const hold = sum.bots.concat(sum.test_bots || []).flatMap(b => (b.positions || []).map(p => ({bot: b.name, ...p})));
-  body.append(simpleTable(['Bot', 'Item', 'Units', 'Bought at', 'Now', 'Change', 'Since', 'Why'],
-    hold.map(p => [p.bot, p.item, p.qty.toLocaleString(), money(p.entry), money(p.now ?? p.entry), {v: pctS((p.now ?? p.entry) / p.entry - 1, 1), cls: bsc((p.now ?? p.entry) / p.entry - 1)},
-      fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (selling)' : '')]), {empty: 'Nothing held right now.', left: [0, 1, 7]}));
+  const hold = bots.flatMap(b => (b.positions || []).map(p => ({bot: b.name, ...p})));
+  body.append(simpleTable(['Bot', 'Item', 'Units', 'Bought at', 'Now', 'Change', 'Since', 'Why'], hold.map(holdRow), {empty: 'Nothing held right now.', left: [0, 1, 7]}));
+  body.append(mk('h3', {class: 'subhead'}, 'Recent trades'));
+  body.append(simpleTable(['Time', 'Bot', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit'], trades.slice(-20).reverse().map(tradeRow),
+    {empty: 'No trades yet. Bots trade on the hourly snapshots, and only when a full setup appears.', left: [0, 1, 2, 3]}));
+}
+async function drawLive() {
+  const body = $('#liveBody');
+  const D = await loadLive(true);
+  if (!D) { body.innerHTML = '<p class="empty">Live bots start with the next hourly run.</p>'; return; }
+  const {sum, eq} = D, names = new Set(sum.bots.map(b => b.name));
+  const trades = D.trades.filter(t => t.side !== 'plan' && names.has(t.bot));
+  body.innerHTML = '';
+  body.append(groupStats(sum.bots, trades));
+  const grid = mk('div', {class: 'livegrid'});
+  sum.bots.forEach((b, i) => grid.append(botCard(b, css(LIVE_COLORS[i % 4]), eq, b.name.slice(-1), b.strategy_label || b.strategy || 'No strategy yet',
+    `Cash ${gold1(b.cash)} · locked ${gold1(b.locked || 0)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate == null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'}`,
+    () => openBot(b.name, 'main', css(LIVE_COLORS[i % 4]), b.name.slice(-1)))));
+  body.append(grid);
+  groupTables(body, sum.bots, trades);
   const basket = sum.bots.find(b => b.basket && b.basket.length);
   if (basket) body.append(mk('p', {class: 'sub', style: 'margin:8px 0 0'}, `${basket.name}'s raid basket: ${basket.basket.join(', ')}. Buys until Dec 7, sells a third a day Dec 7–9, fully out by Dec 10.`));
-  body.append(mk('h3', {class: 'subhead'}, 'Live trades'));
-  body.append(simpleTable(['Time', 'Bot', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit'],
-    trades.filter(t => t.side !== 'plan').slice(-20).reverse().map(t => [fmtTime(Date.parse(t.ts)), t.bot, t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
-      t.pnl === '' || t.pnl === undefined ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}]),
-    {empty: 'No trades yet. The bots start trading with the next hourly snapshot.', left: [0, 1, 2, 3]}));
   body.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, 'Liquidity rules: buys walk the real listings, only within 5% of the floor, at most 10% of those units and 5% of a day\'s buying; sells list 1c under the cheapest and fill the next hour, at most a quarter of what buyers took (none if nobody bought). No buying into price spikes. 5% auction cut on every sale. Balance = gold + holdings at the recent floor price after the cut.'));
+  drawTests();
 }
+async function drawTests() {
+  const body = $('#testBody');
+  const D = await loadLive();
+  if (!D || !(D.sum.test_bots || []).length) { body.innerHTML = '<p class="empty">No test bots running.</p>'; return; }
+  const tb = D.sum.test_bots, names = new Set(tb.map(b => b.name));
+  const trades = D.trades.filter(t => t.side !== 'plan' && names.has(t.bot));
+  body.innerHTML = '';
+  body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, 'The strongest strategies from the lab, trading live with the same rules as Bots A–D (order-book fills, next-hour sells, cash reserve, watch before buying). Kept separate from the main bots.'));
+  body.append(groupStats(tb, trades));
+  const grid = mk('div', {class: 'livegrid'});
+  tb.forEach((b, i) => grid.append(botCard(b, TEST_COLORS[i % 4], D.eq, 'T' + b.name.slice(-1), b.label,
+    `Cash ${gold1(b.cash)} · locked ${gold1(b.locked)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate == null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'} · watching ${b.watching}`,
+    () => openBot(b.name, 'test', TEST_COLORS[i % 4], 'T' + b.name.slice(-1)))));
+  body.append(grid);
+  groupTables(body, tb, trades);
+}
+let BD_CHART = null;
+async function openBot(name, kind, col, avatar) {
+  const D = await loadLive(); if (!D) return;
+  const b = (kind === 'test' ? D.sum.test_bots : D.sum.bots).find(x => x.name === name); if (!b) return;
+  const info = kind === 'test' ? testInfo(b) : (STRAT_INFO[b.strategy] || {idea: 'No strategy yet.', entry: [], exit: []});
+  $('#bdBox').style.borderTopColor = col; const av = $('#bdAv'); av.textContent = avatar; av.style.background = col;
+  $('#bdTitle').textContent = name + ' — ' + (kind === 'test' ? b.label : (b.strategy_label || b.strategy));
+  $('#bdSub').textContent = 'Started ' + fmtTime(Date.parse(b.since)) + ' with ' + gold1(b.start);
+  const body = $('#bdBody'); body.innerHTML = '';
+  // headline numbers
+  const mine = D.trades.filter(t => t.bot === name), buys = mine.filter(t => t.side === 'buy'), sells = mine.filter(t => t.side === 'sell');
+  const closed = D.closed.filter(r => r.bot === name);
+  const realized = closed.reduce((a, r) => a + (+r.pnl || 0), 0);
+  const tiles = mk('div', {class: 'livestats', style: 'margin-top:12px'});
+  const tile = (l, v, cls) => tiles.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  tile('Balance', gold1(b.equity)); tile('Return', pctS(b.ret, 1), bsc(b.ret)); tile('Cash', gold1(b.cash)); tile('In items', gold1(b.locked || 0));
+  tile('Realized', (realized < 0 ? '−' : '+') + money(Math.abs(realized)), bsc(realized)); tile('Buys / sells', buys.length + ' / ' + sells.length);
+  tile('Closed', String(b.closed) + (b.win_rate == null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'));
+  body.append(tiles);
+  // strategy
+  body.append(mk('h3', {class: 'subhead'}, 'How it trades'));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, info.idea));
+  const rules = mk('div', {class: 'bd-rules'});
+  const box = (h, items, ordered) => { const l = mk(ordered ? 'ol' : 'ul'); items.forEach(x => l.append(mk('li', {}, x))); rules.append(mk('div', {}, mk('h4', {}, h), l)); };
+  box('Buys only when every check passes', (kind === 'test' ? BASE_RULES.slice(0, 3) : BASE_RULES.slice(0, 3)).concat(info.entry, [BASE_RULES[3]]), true);
+  box('Sells when', info.exit);
+  box('House rules', ['Keeps 20%+ of balance in cash', 'At most 30% of balance in one item', 'At most 6 items open', '24h cooldown before rebuying an item', 'Never has to buy: sits on gold until a full setup'].concat(info.extra || []));
+  body.append(rules);
+  // balance chart
+  body.append(mk('h3', {class: 'subhead'}, 'Balance over time'));
+  const cw = mk('div', {class: 'chart', style: 'height:220px'}); const cv = mk('canvas', {role: 'img', 'aria-label': name + ' balance over time'}); cw.append(cv); body.append(cw);
+  const series = D.eq.filter(r => r.bot === name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
+  const marks = mine.filter(t => t.side !== 'plan').map(t => ({x: Date.parse(t.ts), y: (series.reduce((a, s) => Math.abs(s.x - Date.parse(t.ts)) < Math.abs(a.x - Date.parse(t.ts)) ? s : a, series[0] || {y: b.start / 10000})).y, t}));
+  // open positions
+  body.append(mk('h3', {class: 'subhead'}, 'Open positions'));
+  const linkify = t => { t.querySelectorAll('tbody td:first-child').forEach(td => { const n = td.textContent; if (n && n !== '–' && !td.hasAttribute('colspan')) { td.style.cursor = 'pointer'; td.title = 'Click for a quick chart'; td.style.textDecoration = 'underline dotted'; td.onclick = () => openQuick(n); } }); return t; };
+  body.append(linkify(simpleTable(['Item', 'Units', 'Bought at', 'Now', 'Change', 'Value now', 'Since', 'Why it bought'],
+    (b.positions || []).map(p => { const nw = p.now ?? p.entry, ch = nw / p.entry - 1; return [{v: p.item, title: 'Click for a quick chart'}, p.qty.toLocaleString(), money(p.entry), money(nw), {v: pctS(ch, 1), cls: bsc(ch)}, money(nw * p.qty), fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (listed for sale)' : '')]; }),
+    {empty: 'Nothing held right now.', left: [0, 7]})));
+  // watching
+  const w = kind === 'test' ? (b.watch_items || []).map(i => ({item: i})) : ((D.watch && D.watch.bot_watch && D.watch.bot_watch[name]) || {items: []}).items;
+  body.append(mk('h3', {class: 'subhead'}, 'Watching now'));
+  if (kind === 'test') body.append(w.length ? mk('p', {class: 'sub', style: 'margin:2px 0 0'}, w.map(x => x.item).join(' · ')) : mk('p', {class: 'empty'}, 'Nothing close to a setup right now.'));
+  else body.append(linkify(simpleTable(['Item', 'Status', 'Checks', 'Watched since', 'Missing'], w.map(r => [r.item, r.status, r.met + '/' + r.total, fmtTime(Date.parse(r.since)), (r.missing || []).join('; ') || '–']),
+    {empty: 'Nothing close to a setup right now.', left: [0, 1, 4]})));
+  // closed positions
+  body.append(mk('h3', {class: 'subhead'}, 'Closed positions'));
+  body.append(linkify(simpleTable(['Item', 'Bought', 'Sold', 'Held', 'Units', 'Cost', 'Got', 'Profit', 'Return', 'Why bought', 'Why sold'],
+    closed.slice().reverse().map(r => [r.item, fmtTime(Date.parse(r.entry_ts)), fmtTime(Date.parse(r.exit_ts)), Math.round(+r.hold_h) + 'h', (+r.units).toLocaleString(), money(+r.cost), money(+r.proceeds),
+      {v: (+r.pnl < 0 ? '−' : '+') + money(Math.abs(+r.pnl)), cls: bsc(+r.pnl)}, {v: pctS(+r.ret, 1), cls: bsc(+r.ret)}, r.entry_reason, r.exit_reason]),
+    {empty: 'No closed positions yet.', left: [0, 9, 10]})));
+  // every trade
+  body.append(mk('h3', {class: 'subhead'}, 'Every trade'));
+  body.append(simpleTable(['Time', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit', 'Reason'],
+    mine.slice().reverse().map(t => [fmtTime(Date.parse(t.ts)), t.side === 'buy' ? 'Buy' : t.side === 'sell' ? 'Sell' : 'Plan', t.item || '–', t.side === 'plan' ? '–' : (+t.qty).toLocaleString(), t.side === 'plan' ? '–' : money(+t.price), t.side === 'plan' ? '–' : money(+t.value),
+      t.pnl === '' || t.pnl === undefined ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}, t.reason || '']),
+    {empty: 'No trades yet.', left: [0, 1, 2, 7], maxh: '420px'}));
+  // item names open the quick chart
+  $('#bd').hidden = false; document.body.style.overflow = 'hidden';
+  if (BD_CHART) BD_CHART.destroy();
+  BD_CHART = new Chart(cv, {type: 'line', data: {datasets: [
+      {label: 'Balance', data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .25},
+      {label: 'Trades', type: 'scatter', data: marks.map(m => ({x: m.x, y: m.y})), pointRadius: 5, pointHoverRadius: 7, pointBackgroundColor: marks.map(m => m.t.side === 'buy' ? css('--s2') : css('--s1')), pointBorderColor: css('--surface'), pointBorderWidth: 2}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'nearest', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => c.datasetIndex ? ' ' + (marks[c.dataIndex].t.side === 'buy' ? 'Bought ' : 'Sold ') + marks[c.dataIndex].t.qty + '× ' + marks[c.dataIndex].t.item + ' @ ' + money(+marks[c.dataIndex].t.price) : ' Balance ' + c.parsed.y.toFixed(2) + 'g'}}},
+      scales: {x: {type: 'linear', ticks: {callback: v => fmtTime(v).replace(/,.*$/, ''), maxTicksLimit: 6}, grid: {display: false}}, y: {ticks: {callback: v => v + 'g'}, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}});
+}
+function closeBot() { $('#bd').hidden = true; document.body.style.overflow = ''; }
 
 // ---------- setups ----------
 let SU = null, SU_SHOW = '', SU_OPEN = new Set();
@@ -1851,6 +1984,9 @@ function drawQuick() {
 }
 function setupQuick() {
   $('#qcClose').onclick = closeQuick;
+  $('#bdClose').onclick = closeBot;
+  $('#bd').addEventListener('click', e => { if (e.target.id === 'bd') closeBot(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#bd').hidden && $('#qc').hidden) closeBot(); });
   $('#qc').addEventListener('click', e => { if (e.target.id === 'qc') closeQuick(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#qc').hidden) closeQuick(); });
   document.querySelectorAll('#qcRange button').forEach(b => b.onclick = () => { QC.days = +b.dataset.d; document.querySelectorAll('#qcRange button').forEach(x => x.classList.toggle('on', x === b)); drawQuick(); });

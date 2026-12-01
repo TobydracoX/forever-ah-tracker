@@ -927,7 +927,7 @@ def live_save(ls, series, t, trades, equity):
         tests.append({"name": name, "label": b["spec"].get("label"), "family": b["spec"]["family"], "params": b["spec"]["params"],
                       "exit": b["spec"]["exit"], "universe": b["spec"].get("universe"), "start": b["start"], "since": iso(b["created"]),
                       "equity": int(eq), "cash": int(b["cash"]), "locked": int(eq - b["cash"]), "ret": round(eq / b["start"] - 1, 4),
-                      "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None, "watching": len(b.get("near", [])),
+                      "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None, "watching": len(b.get("near", [])), "watch_items": sorted(b.get("near", [])), "usage_tilt": bool(b["spec"].get("usage_tilt")),
                       "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "now": int(ref_price(series[k], t) or p["entry"]) if k in series else p["entry"],
                                      "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"]} for k, p in b["pos"].items()]})
     with open(os.path.join(LIVE, "summary.json"), "w") as fh:
