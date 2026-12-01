@@ -6,6 +6,15 @@ Mail "Incoming Amount" matches the listed prices, so it's treated as the sale pr
 
 ---
 
+## Holding now (logged 1 Dec 17:07)
+| Item | Avg cost | Play | Units |
+|---|---|---|---|
+| Elixir of the Sages | 42s 77c | Raid prep hold | ? |
+| Elixir of the Mongoose | 74s 00c | Raid prep hold | ? |
+| Major Mana Potion (owner said "major mana") | 1g 15s 00c | Raid prep hold | ? |
+
+---
+
 ## 1. Black Pearl squeeze — 30 Nov to 1 Dec 2026
 
 **Result:** 20 pearls, cost 2g 30s 00c, sold for 13g 80s 73c, after the 5% cut 13g 11s 69c →

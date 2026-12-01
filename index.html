@@ -1728,8 +1728,29 @@ async function drawTradeLog() {
   if (!TL) { try { const r = await fetch('data/journal/trades.json?v=' + Date.now()); TL = r.ok ? await r.json() : null; } catch {} }
   if (!TL || !TL.trades.length) { body.innerHTML = '<p class="empty">No trades logged yet.</p>'; return; }
   body.innerHTML = '';
-  const T = TL.trades.slice().sort((a, b) => tClose(a) - tClose(b));
-  // ---- dashboard over every trade ----
+  const OPEN = TL.trades.filter(t => t.status === 'Open');
+  const T = TL.trades.filter(t => t.status !== 'Open' && (t.sales || []).length).sort((a, b) => tClose(a) - tClose(b));
+  if (!T.length) body.append(mk('p', {class: 'empty'}, 'No closed trades yet.'));
+  // ---- holding now (open positions, marked at the live depth floor) ----
+  if (OPEN.length) {
+    body.append(mk('h3', {class: 'subhead', style: 'margin-top:0'}, 'Holding now'));
+    const hw = mk('div'); body.append(hw);
+    (async () => {
+      for (const t of OPEN) { if (!DATA[t.item] || !DATA[t.item].length) { try { if (bgNames().has(t.item)) await loadBackground(); else await loadMarketItem(t.item); } catch {} } }
+      let uTot = 0, uKnown = true;
+      const rowsH = OPEN.map(t => { const r = DATA[t.item] || [], last = r[r.length - 1], fs = (r.length && flowStats(t.item)) || {};
+        const fl = last ? (last.pf || last.min) : null, net = fl ? fl * 0.95 : null, ch = net ? net / t.avg_cost - 1 : null;
+        if (t.units && net) uTot += (net - t.avg_cost) * t.units; else uKnown = false;
+        return [{v: t.item, title: 'Click for a quick chart'}, t.units ? String(t.units) : '–', money(t.avg_cost), money(Math.ceil(t.avg_cost / 0.95)), fl ? money(fl) : '–',
+          ch === null ? '–' : {v: pctS(ch, 1), cls: bsc(ch), title: 'Selling at the floor now, after the 5% cut, vs your cost'},
+          last ? last.qty.toLocaleString() : '–', fs.boughtH === undefined ? '–' : '~' + fmtRate(fs.boughtH) + ' / ' + fmtRate(fs.postedH), fs.dos ? fmtDays(fs.dos) : '–', t.play, fmtTime(Date.parse(t.opened))]; });
+      const tbl = simpleTable(['Item', 'Units', 'Avg cost', 'Break-even', 'Floor now', 'If sold at floor', 'Listed', 'Bought / posted per h', 'Days of supply', 'Play', 'Logged'], rowsH, {left: [0, 9]});
+      tbl.querySelectorAll('tbody tr').forEach((tr, i) => { const td = tr.firstChild; td.style.cursor = 'pointer'; td.style.textDecoration = 'underline dotted'; td.onclick = () => openQuick(OPEN[i].item); });
+      hw.append(tbl, mk('p', {class: 'sub', style: 'margin:6px 0 0'}, 'Break-even = cost ÷ 0.95 (the auction house takes 5%). "If sold at floor" uses the depth floor from the latest hourly snapshot.' + (uKnown ? ' Unrealized: ' + signedMoney(Math.round(uTot)) + '.' : ' Add unit counts to see unrealized gold.')));
+    })();
+  }
+  if (!T.length) return;
+  // ---- dashboard over every closed trade ----
   const sum = (k, arr = T) => arr.reduce((a, t) => a + (t[k] || 0), 0);
   const wins = T.filter(t => t.profit > 0), losses = T.filter(t => t.profit < 0);
   const grossWin = sum('profit', wins), grossLoss = -sum('profit', losses);
@@ -1740,7 +1761,8 @@ async function drawTradeLog() {
   const stats = mk('div', {class: 'livestats'});
   const stat = (l, v, cls, title) => stats.append(mk('div', {class: 'ls', title: title || ''}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
   stat('Total profit / loss', signedMoney(sum('profit')), bsc(sum('profit')));
-  stat('Trades', `${T.length} (${wins.length}W · ${losses.length}L)`);
+  stat('Closed trades', `${T.length} (${wins.length}W · ${losses.length}L)`);
+  stat('Holding', String(OPEN.length));
   stat('Win rate', Math.round(wins.length / T.length * 100) + '%');
   stat('Gold put in', money(sum('cost')));
   stat('Return on gold', pctS(sum('profit') / sum('cost'), 0), bsc(sum('profit')), 'Total profit ÷ total cost');
