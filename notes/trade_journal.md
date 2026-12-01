@@ -1,0 +1,62 @@
+# Owner's trade journal
+
+Real trades the owner made in game (not the paper bots). Not shown on the dashboard.
+Times are Halifax (UTC−4). Money as g/s/c. Sale amounts are after the 5% AH cut.
+
+---
+
+## 1. Black Pearl squeeze — 30 Nov to 1 Dec 2026
+
+**Result:** 20 pearls, cost 2g 30s 00c, received 13g 80s 73c → **profit 11g 50s 73c**
+(~6× the money, +500%). Average sale ≈ 69s per pearl net vs 11s 50c cost. Deposits on
+cancelled listings not counted (tiny); deposits on sold listings are refunded.
+
+### Setup (why it was there)
+- Thin item: about 100–1,000 listed, normal buying at 11–13s, sellers usually posting more than
+  buyers take. Real demand is small and mostly levelling crafters (blacksmith Warder's/Truesilver
+  pieces, tailoring Black cloth set) plus enchanters' Runed Truesilver Rod.
+- Previous weekend (Sat 28 Nov, ~00:00–03:30) someone bought ~300 pearls: listings 238 → 43,
+  floor 11s → 64s; sellers then posted 200–280/h and the floor was back to ~12s by mid-afternoon.
+- Owner's read: one buyer can wipe the cheap end of a thin book, and buyers judge "cheap" from
+  the listings in front of them, not from history.
+
+### Trade
+| When | What |
+|---|---|
+| 30 Nov night | Bought pearls ≈ 11s (avg cost 11s 50c over the 20 sold) |
+| 1 Dec ~16:05 | Lifted the remaining cheap listings; floor left at 65–80s with nothing between 12s and 80s |
+| ~16:09 | Listed 4 @ 80s 69c and 16 @ 80s 65c; switched to a ladder of small stacks (1–3) |
+| ~16:15 | Units at ~80s selling; others undercutting by coppers (80.60, 80.30) |
+| ~16:17 | Cancelled and undercut; set a mental floor of ~60s |
+| 16:22–16:27 | Cascade: 61.94 → 49 → 22s in ~20 min from the top. 2–4 sellers (owner's count), similar avg cost |
+| ~16:27 | Kept the last 4 as a lottery, stopped undercutting |
+| ~16:28 | Someone bought everything under 60s again: floor 61s (1 unit), rest 80s+ (second squeeze) |
+| ~16:29 | Sold the last 4 into the second squeeze and quit |
+
+### Sales (mail, net of cut)
+| Units | Received |
+|---|---|
+| 1 | 34s 00c |
+| 1 | 60s 94c |
+| 2 | 1g 21s 88c |
+| 1 | 80s 25c |
+| 1 | 80s 25c |
+| 2 | 1g 60s 54c |
+| 1 | 80s 27c |
+| 1 | 80s 60c |
+| 2 | 1g 61s 20c |
+| 2 | 96s 00c |
+| 3 | 1g 83s 00c |
+| 3 | 2g 41s 80c |
+| **20** | **13g 80s 73c** |
+
+### Lessons
+- **It was a squeeze, not demand.** Sell into the real buyers early; the premium shrinks every
+  hour as more sellers notice it. Holders who got greedy rode it back down.
+- **Ladder small stacks** (1–3 units; crafters buy recipe-sized amounts) instead of one big listing.
+- **Undercut in small steps** (≈1–2s). Big undercuts invite bigger ones and start the cascade.
+- **Set a floor before you start** and stop chasing below it; re-plan when it breaks.
+- **Second squeezes happen:** after a cascade, buyers lifted 22–60s as "cheap" next to the 80s
+  listings. Be ready to sell leftovers into it.
+- **Goal: quick profit and repeat,** not holding thin items for multi-gold prices.
+- Hourly snapshots can't see a 20-minute cascade; the owner's notes are the record.
