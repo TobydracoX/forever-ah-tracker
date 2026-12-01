@@ -147,6 +147,10 @@ def build():
         usage = json.load(open(os.path.join(DATA, "lab", "usage.json")))
     except Exception:
         usage = {}
+    try:
+        info = json.load(open(os.path.join(DATA, "lab", "item_info.json")))
+    except Exception:
+        info = {}
     lifted, unwinding, loaded = [], [], []
     for name, rows in series.items():
         if name.lower().startswith("scroll of"):  # owner: scrolls trade too little to bother
@@ -214,6 +218,13 @@ def build():
         # loaded: thin + cheap + real buying
         if daily < MIN_DAILY or f_now < MIN_FLOOR:
             continue
+        # owner (Perfect Deviate Scale, 1 Dec): units leaving the book aren't demand when sellers cancel and
+        # repost. Untracked items have no measured buying, so also require real uses: used up itself, or in
+        # a used-up recipe, or in 5+ recipes. Otherwise there's nobody to sell to after a squeeze.
+        ii = info.get(name, {})
+        real_uses = bool(ii.get("cu")) or ii.get("uc", 0) > 0 or ii.get("u", 0) >= 5 or ii.get("c") == "Consumable"
+        if not real_uses:
+            continue
         L = (lad.get(name) or {}).get("ladder")
         if L:
             cheap = [(p, u, c) for p, u, c in L if p <= LIFT_MULT * f_now]
@@ -229,7 +240,7 @@ def build():
             exact = False
         if cost / 10000 > MAX_LIFT_GOLD or f_now > 1.05 * med7:
             continue
-        loaded.append(dict(base, lift_gold=round(cost / 10000, 2), lift_units=units, lift_auctions=auct, lift_to=int(LIFT_MULT * f_now),
+        loaded.append(dict(base, demand_measured=bool(fl), uses=ii.get("u", 0), lift_gold=round(cost / 10000, 2), lift_units=units, lift_auctions=auct, lift_to=int(LIFT_MULT * f_now),
                            lift_exact=exact, buyer_days=round(units / daily, 2) if daily else None))
     lifted.sort(key=lambda x: -x["mult"])
     unwinding.sort(key=lambda x: x["peak_ts"], reverse=True)

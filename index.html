@@ -1731,20 +1731,20 @@ async function drawSqueeze() {
     const b = mk('button', {type: 'button', class: 'qc-link', title: 'Quick chart'}, 'chart'); b.onclick = ev => { ev.stopPropagation(); openQuick(name); }; td.append(b); }); return t; };
   const ago = h => h === 0 ? 'this hour' : h + 'h ago';
   body.append(mk('h3', {class: 'subhead', style: 'margin-top:14px'}, 'Loaded: thin, cheap, and people buy it'));
-  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Buying out everything up to ${R.lift_mult}× the floor costs ${R.max_lift_gold}g or less, the floor is at or under its 7-day median, and at least ${R.min_daily} units leave the book a day. Items that squeezed before in the last 7 days come first. This describes the order book, not a prediction: a loaded book still needs a buyer to show up. "≈" = estimated from price quartiles (no saved order book for that item).`));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Buying out everything up to ${R.lift_mult}× the floor costs ${R.max_lift_gold}g or less, the floor is at or under its 7-day median, and at least ${R.min_daily} units leave the book a day. Items that squeezed before in the last 7 days come first. This describes the order book, not a prediction: a loaded book still needs a buyer to show up. "≈" cost = estimated from price quartiles (no saved order book). "≈" gone per day = units that left the book, which counts cancels and reposts too, so real buying can be much lower; to count, an item must also have real uses (used up, or in a used-up recipe, or in 5+ recipes).`));
   body.append(link(simpleTable(['Item', 'Floor', '7-day median', 'Total supply', 'Cost to lift', 'Units / auctions to lift', 'Gone per day', 'Squeezes (7d)', 'Biggest past jump'],
-    S.loaded.map(x => [x.item, money(x.floor), money(x.median7), x.listed.toLocaleString() + ' / ' + x.auctions + ' auctions', (x.lift_exact ? '' : '≈') + money(Math.round(x.lift_gold * 10000)), x.lift_units.toLocaleString() + ' / ' + x.lift_auctions, x.daily.toLocaleString(), String(x.squeezes7),
+    S.loaded.map(x => [x.item, money(x.floor), money(x.median7), x.listed.toLocaleString() + ' / ' + x.auctions + ' auctions', (x.lift_exact ? '' : '≈') + money(Math.round(x.lift_gold * 10000)), x.lift_units.toLocaleString() + ' / ' + x.lift_auctions, (x.tracked ? '' : '≈') + x.daily.toLocaleString(), String(x.squeezes7),
       x.episodes.length ? Math.max(...x.episodes.map(e => e.mult)) + '×' : '–']),
     {empty: 'Nothing loaded right now.', left: [0]}), S.loaded));
   body.append(mk('h3', {class: 'subhead'}, 'Lifted now: the cheap end was just bought out'));
   body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Floor at least 2× its 24h level, the 25th-percentile price up too (not a lone listing), listings not flooded, within the last 6 hours. If you hold it, this is the window to sell in small stacks; it usually closes within hours.'));
   body.append(link(simpleTable(['Item', 'Floor before', 'Floor now', 'Jump', 'Total supply before → now', 'Lifted', 'Gone per day', 'Squeezes (7d)'],
-    S.lifted.map(x => [x.item, money(x.before), money(x.floor), {v: x.mult + '×', cls: 'up'}, x.listed_before.toLocaleString() + ' → ' + x.listed.toLocaleString(), ago(x.hours), x.daily.toLocaleString(), String(x.squeezes7)]),
+    S.lifted.map(x => [x.item, money(x.before), money(x.floor), {v: x.mult + '×', cls: 'up'}, x.listed_before.toLocaleString() + ' → ' + x.listed.toLocaleString(), ago(x.hours), (x.tracked ? '' : '≈') + x.daily.toLocaleString(), String(x.squeezes7)]),
     {empty: 'Nothing lifted right now.', left: [0]}), S.lifted));
   body.append(mk('h3', {class: 'subhead'}, 'Unwinding: lifted in the last 12h, sellers are back'));
   body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Floor now under 70% of the peak but still above where it started. Don\'t chase these; if you\'re still holding, the premium is shrinking every hour.'));
   body.append(link(simpleTable(['Item', 'Before', 'Peak', 'Now', 'Peak at', 'Total supply', 'Gone per day'],
-    S.unwinding.slice(0, 15).map(x => [x.item, money(x.before), money(x.peak), money(x.floor), fmtTime(Date.parse(x.peak_ts)), x.listed.toLocaleString(), x.daily.toLocaleString()]),
+    S.unwinding.slice(0, 15).map(x => [x.item, money(x.before), money(x.peak), money(x.floor), fmtTime(Date.parse(x.peak_ts)), x.listed.toLocaleString(), (x.tracked ? '' : '≈') + x.daily.toLocaleString()]),
     {empty: 'Nothing unwinding.', left: [0]}), S.unwinding.slice(0, 15)));
 }
 

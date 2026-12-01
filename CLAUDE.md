@@ -303,6 +303,11 @@ before answering any "what's happening in the market" question.
     clear, and the same thin items squeeze repeatedly (Black Pearl 3× in 7 days). Some are natural
     (a crafter needing 30–40 Red Dragonscale clears the book). Holders who lose anchor on the
     peak; the price that matters is the pre-squeeze level where real buyers buy.
+  - **Perfect Deviate Scale (1 Dec, 18:00–18:54):** someone bought the book down (126 listed at 17:04 → 42 at
+    18:04 → zero ~18:20); owner bought ~6 at ~11–15s, then listed half in the squeezer's range: zero buyers.
+    Only 2 leatherworking recipes use it, so nobody needs it at a premium. Lesson: a squeeze needs real
+    buyers underneath (pearls had ~1,000/day); the scanner's 'gone per day' for untracked items wasn't
+    real demand. Owner aiming to exit at break-even.
   - To learn: how far and how fast cascades go, and where they stop (back to the pre-squeeze
     floor?). Hourly snapshots can't see a 15-minute cascade; read the ladders before/after
     (number of sellers near the floor, posted units) and compare with the owner's notes.
@@ -490,3 +495,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Squeeze watch skips scrolls (owner: volume too low).
 - 2026-12-01: Test 5 Squeeze player (buys Loaded books with past squeezes, sells when lifted/doubled/unwinding); MFE/MAE + 'if sold at peak' + captured % for every live bot's positions (reporting only, A–D decisions unchanged).
 - 2026-12-01: Price and supply: item description line (what it is, what makes it, what it's used in, levelling note) from `data/lab/item_info.json`; Volume profile card (follows the chart's item and range) replaces the order book under Big movers and sits under Price and supply in Market and Trading.
+- 2026-12-01: Squeeze watch Loaded now requires real uses (used up itself, in a used-up recipe, or in 5+ recipes) because 'gone per day' for untracked items counts cancels/reposts (owner got stuck in Perfect Deviate Scale: 2 recipes, no buyers after the lift). '≈' marks unmeasured gone-per-day.
