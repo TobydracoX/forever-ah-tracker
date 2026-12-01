@@ -360,7 +360,8 @@ def flow(s, t):
         if len(vals) < 24 or not last3:
             return None
         md = statistics.median(vals)
-        mad = statistics.median(abs(v - md) for v in vals)
+        # MAD floored at 2% of the median: a price that barely moves can't turn a 3% wiggle into "-30 sigma"
+        mad = max(statistics.median(abs(v - md) for v in vals), 0.02 * md)
         return (statistics.median(last3) - md) / (1.4826 * mad) if mad else None
     out["z"], out["z_prev"] = z_at(t), z_at(t - HOUR)
     i = s.at(t)
@@ -368,6 +369,7 @@ def flow(s, t):
     out["wall_clear_h"] = s.wall[i] / bought_h if i is not None and s.wall[i] is not None and bought_h > 0 else None
     out["dos"] = s.q[i] / out["bought0"] if i is not None and out["bought0"] else None
     out["floor24"] = s.med(t - DAY, t, s.p)
+    out["ref"] = s.med(t - 3 * HOUR, t, s.p)   # 3h median floor: exits and asks use this, not one snapshot
     out["floor_prev24"] = s.med(t - 2 * DAY, t - DAY, s.p)
     out["q24"] = s.avg(t - DAY, t, s.q)
     out["q_prev24"] = s.avg(t - 2 * DAY, t - DAY, s.q)
@@ -429,7 +431,7 @@ def live_add(bot, item, f, fl, book, t, reason, log, budget):
 
 
 def live_sell(bot, item, f, fl, t, reason, log, max_units=None, share=LIVE_SELL_SHARE):
-    """Sell like a real auction: list 1c under the cheapest listing, fill during the NEXT hour.
+    """Sell like a real auction: list 1c under the depth floor, fill during the NEXT hour.
 
     A new (or undercut) listing never fills in the hour it is posted, so a one-snapshot price
     spike can't be sold into. If our ask is still at or under the cheapest listing an hour later,
@@ -439,7 +441,9 @@ def live_sell(bot, item, f, fl, t, reason, log, max_units=None, share=LIVE_SELL_
     p = bot["pos"][item]
     p["selling"] = True
     p.setdefault("exit_reason", reason)
-    low = fl["low"] or f["price"]
+    # list 1c under the depth floor (the main pile), not under a lone odd listing: buyers take the
+    # odd cheap units first, so undercutting them would just give gold away
+    low = max(f["price"], int(0.97 * fl["ref"])) if fl.get("ref") else f["price"]
     ask = p.get("ask")
     if ask is None or ask > low:
         p["ask"] = max(1, low - 1)
@@ -459,11 +463,19 @@ def live_sell(bot, item, f, fl, t, reason, log, max_units=None, share=LIVE_SELL_
     p["qty"] -= qty
     p["cost"] -= cost_part
     p["pnl_acc"] = p.get("pnl_acc", 0) + pnl
+    p["sold_units"] = p.get("sold_units", 0) + qty
+    p["proceeds"] = p.get("proceeds", 0) + proceeds
     log.append([iso(t), bot["name"], "sell", item, qty, price, proceeds, p["exit_reason"], pnl])
     if p["qty"] <= 0:
         bot["trades"] += 1
         bot["wins" if p["pnl_acc"] > 0 else "losses"] += 1
         bot["cool"][item] = t
+        bot.setdefault("closed_log", []).append({
+            "bot": bot["name"], "strategy": p.get("strategy", bot.get("strategy")), "item": item,
+            "entry_ts": iso(p["t"]), "exit_ts": iso(t), "hold_h": round((t - p["t"]) / HOUR, 1),
+            "units": p["sold_units"], "cost": p["proceeds"] - p["pnl_acc"], "proceeds": p["proceeds"], "pnl": p["pnl_acc"],
+            "ret": round(p["pnl_acc"] / max(p["proceeds"] - p["pnl_acc"], 1), 4), "exit_reason": p["exit_reason"],
+            "entry_reason": p["reason"], **{"f_" + k: v for k, v in (p.get("setup") or {}).items()}})
         del bot["pos"][item]
     return qty
 
@@ -488,113 +500,160 @@ def trader_exits(bot, feats, flows, t, log, rule):
             live_sell(bot, item, f, fl, t, why, log)
 
 
-def tradeable(f, fl, book):
-    """Entry filter shared by every live bot: liquid, has an order book, sellers not piled up,
-    and NOT in the middle of a spike (floor no more than 15% over its 24h median, z <= +1.5),
-    so a bot never buys right after someone bought the market out."""
-    return (f["liquid"] and book and fl["bought0"] >= MIN_SOLD24 and fl["low"]
-            and (fl["dos"] is None or fl["dos"] <= 3)
-            and fl["floor24"] and f["price"] <= 1.15 * fl["floor24"]
-            and (fl["z"] is None or fl["z"] <= 1.5))
+def checks_for(strategy, item, f, fl, ev):
+    """The checklist for one strategy: [(label, passed, value shown)]. A setup = every check passes."""
+    pct = lambda v: "–" if v is None else f"{v * 100:.0f}%"
+    gm = lambda c: money(c) if c else "–"
+    num = lambda v, fmt: "–" if v is None else fmt.format(v)
+    qr = fl["q24"] / fl["usual_q3"] if fl["usual_q3"] and fl["q24"] is not None else None
+    spike_ok = bool(fl["floor24"]) and f["price"] <= 1.15 * fl["floor24"] and (fl["z"] is None or fl["z"] <= 1.5)
+    under_vwap = bool(fl["vwap7"]) and f["price"] <= fl["vwap7"]
+    vtxt = f"{gm(f['price'])} vs {gm(fl['vwap7'])}"
+    base = [
+        ("Liquid: 10s+, 50+ bought a day, 5+ listings", bool(f["liquid"] and fl["bought0"] >= MIN_SOLD24), f"{fl['bought0']:,} bought/24h"),
+        ("Not piled up: 3 days of supply or less", fl["dos"] is None or fl["dos"] <= 3, num(fl["dos"], "{:.1f} days")),
+        ("Not spiking: floor within 15% of its 24h median, z at most +1.5", spike_ok, num(fl["z"], "z {:+.1f}")),
+    ]
+    if strategy == "drain_refill":
+        own = [("Listings 20%+ under usual", qr is not None and qr <= 0.8, pct(qr)),
+               ("Buying at least as strong as the day before", bool(fl["bought1"]) and fl["bought0"] >= fl["bought1"], f"{fl['bought0']:,} vs {fl['bought1']:,}"),
+               ("Cheap wall clears in under 6h", fl["wall_clear_h"] is not None and fl["wall_clear_h"] < 6, num(fl["wall_clear_h"], "{:.1f} h")),
+               ("Price at or under the 7-day average paid", under_vwap, vtxt)]
+    elif strategy == "dip_buyer":
+        prior = (fl["bought1"] + fl["bought2"]) / 2
+        own = [("Unusually cheap now (z -2 or lower)", fl["z"] is not None and fl["z"] <= -2, num(fl["z"], "z {:+.1f}")),
+               ("Still unusually cheap an hour later", fl["z_prev"] is not None and fl["z_prev"] <= -2, num(fl["z_prev"], "z {:+.1f}")),
+               ("Buying at 80%+ of normal (not a demand collapse)", bool(prior) and fl["bought0"] >= 0.8 * prior, pct(fl["bought0"] / prior if prior else None))]
+    elif strategy == "bottom_catcher":
+        th = [fl["thru2"], fl["thru1"], fl["thru0"]]
+        okth = None not in th
+        own = [("Was an undercut race: sell-through 60% or less two days ago", okth and th[0] <= 0.6, pct(th[0])),
+               ("Sell-through rising two days in a row", okth and th[0] < th[1] < th[2], " > ".join(pct(x) for x in th)),
+               ("Listings shrinking vs the day before", fl["q24"] is not None and bool(fl["q_prev24"]) and fl["q24"] < fl["q_prev24"],
+                "–" if fl["q24"] is None or not fl["q_prev24"] else pct(fl["q24"] / fl["q_prev24"] - 1)),
+               ("Price stopped falling: floor at or above the day before", bool(fl["floor24"]) and bool(fl["floor_prev24"]) and fl["floor24"] >= fl["floor_prev24"],
+                f"{gm(fl['floor24'])} vs {gm(fl['floor_prev24'])}")]
+    elif strategy == "raid_prep":
+        own = [("On the raid consumables list", item in ev.get("candidates", []), ""),
+               ("Sellers not piling up: listings at most 5% over usual", qr is not None and qr <= 1.05, pct(qr)),
+               ("Sell-through 30%+", (fl["thru0"] or 0) >= 0.3, pct(fl["thru0"])),
+               ("Price at or under the 7-day average paid", under_vwap, vtxt)]
+    else:
+        own = []
+    return base + own
 
 
-def strat_drain_refill(bot, feats, flows, books, series, t, log, value):
+def strength_of(strategy, fl):
+    """How strong a full setup is, for ranking (bigger = stronger)."""
+    if strategy == "drain_refill":
+        return 1 - (fl["q24"] / fl["usual_q3"]) if fl["usual_q3"] and fl["q24"] is not None else 0
+    if strategy == "dip_buyer":
+        return -(fl["z"] or 0)
+    if strategy == "bottom_catcher":
+        return (fl["thru0"] or 0) - (fl["thru2"] or 0)
+    return fl["thru0"] or 0
+
+
+def setup_features(f, fl):
+    """Numbers saved with every setup and position, so similar setups can be graded later."""
+    r = lambda v, d=3: None if v is None else round(v, d)
+    return {"floor": f["price"], "z": r(fl["z"], 2), "z_prev": r(fl["z_prev"], 2),
+            "listed_vs_usual": r(fl["q24"] / fl["usual_q3"]) if fl["usual_q3"] and fl["q24"] is not None else None,
+            "thru0": r(fl["thru0"]), "thru1": r(fl["thru1"]), "thru2": r(fl["thru2"]),
+            "wall_clear_h": r(fl["wall_clear_h"], 1), "days_supply": r(fl["dos"], 2),
+            "price_vs_vwap7": r(f["price"] / fl["vwap7"]) if fl["vwap7"] else None, "bought24": fl["bought0"]}
+
+
+SETUP_STRATEGIES = ["raid_prep", "drain_refill", "dip_buyer", "bottom_catcher"]
+
+
+def scan_setups(feats, flows, cfg):
+    ev = cfg.get("live_raid_prep", {})
+    out = {}
+    for strat in SETUP_STRATEGIES:
+        res = {}
+        for item, fl in flows.items():
+            if strat == "raid_prep" and item not in ev.get("candidates", []):
+                continue
+            ch = checks_for(strat, item, feats[item], fl, ev)
+            met = sum(1 for _, ok, _ in ch if ok)
+            res[item] = {"checks": ch, "met": met, "total": len(ch), "full": met == len(ch), "strength": strength_of(strat, fl)}
+        out[strat] = res
+    return out
+
+
+def take_best(bot, strat, setups, feats, flows, books, t, log, value, reason):
+    """Patience: at most ONE new position per snapshot, only full setups, strongest first. No setup = no trade."""
+    cands = sorted(((-v["strength"], item) for item, v in setups[strat].items()
+                    if v["full"] and item not in bot["pos"] and t - bot["cool"].get(item, 0) >= DAY and books.get(item)),)
+    for _, item in cands:
+        if len(bot["pos"]) >= MAX_OPEN:
+            return
+        spent = live_buy(bot, item, feats[item], flows[item], books.get(item), t, reason, log, trader_budget(bot, value()))
+        if spent:
+            bot["pos"][item]["setup"] = setup_features(feats[item], flows[item])
+            bot["pos"][item]["strategy"] = strat
+            return
+
+
+def strat_drain_refill(bot, feats, flows, books, setups, t, log, value):
     def exit_rule(p, f, fl, t):
-        ret = f["price"] / p["entry"] - 1
+        ret = (fl["ref"] or f["price"]) / p["entry"] - 1
         if fl["usual_q3"] and fl["q24"] is not None and fl["q24"] >= fl["usual_q3"] and ret >= 0.08: return "Listings refilled, +8%"
         if ret >= 0.15: return "Target +15%"
         if ret <= -0.10: return "Stop -10%"
         if t - p["t"] >= 3 * DAY: return "Held 3 days"
     trader_exits(bot, feats, flows, t, log, exit_rule)
-    cands = []
-    for item, fl in flows.items():
-        f = feats[item]
-        if not tradeable(f, fl, books.get(item)) or item in bot["pos"] or t - bot["cool"].get(item, 0) < DAY:
-            continue
-        # being drained: listings (24h avg) 20%+ under their usual level, buying holding up vs the day
-        # before, the cheap wall clears within 6h, and we're not paying over the 7-day average paid
-        if (fl["usual_q3"] and fl["q24"] is not None and fl["q24"] <= 0.8 * fl["usual_q3"]
-                and fl["bought1"] and fl["bought0"] >= fl["bought1"]
-                and fl["wall_clear_h"] is not None and fl["wall_clear_h"] < 6
-                and fl["vwap7"] and f["price"] <= fl["vwap7"]):
-            cands.append((fl["q24"] / fl["usual_q3"], item))
-    for _, item in sorted(cands):
-        if len(bot["pos"]) >= MAX_OPEN:
-            break
-        live_buy(bot, item, feats[item], flows[item], books.get(item), t, "Being drained: listings 20%+ under usual, buying steady, wall clears < 6h", log, trader_budget(bot, value()))
+    take_best(bot, "drain_refill", setups, feats, flows, books, t, log, value, "Drain & refill setup: every check passed")
 
 
-def strat_dip_buyer(bot, feats, flows, books, series, t, log, value):
+def strat_dip_buyer(bot, feats, flows, books, setups, t, log, value):
     def exit_rule(p, f, fl, t):
-        ret = f["price"] / p["entry"] - 1
-        if f["price"] >= p.get("target", 1 << 60): return "Back to 7-day avg price paid"
+        ret = (fl["ref"] or f["price"]) / p["entry"] - 1
+        if (fl["ref"] or f["price"]) >= p.get("target", 1 << 60): return "Back to 7-day avg price paid"
         if ret <= -0.12: return "Stop -12%"
         if t - p["t"] >= 3 * DAY: return "Held 3 days"
     trader_exits(bot, feats, flows, t, log, exit_rule)
-    cands = []
-    for item, fl in flows.items():
-        f = feats[item]
-        if not tradeable(f, fl, books.get(item)) or item in bot["pos"] or t - bot["cool"].get(item, 0) < DAY:
-            continue
-        prior = (fl["bought1"] + fl["bought2"]) / 2
-        if fl["z"] is not None and fl["z_prev"] is not None and fl["z"] <= -2 and fl["z_prev"] <= -2 \
-                and prior and fl["bought0"] >= 0.8 * prior and fl["vwap7"]:
-            cands.append((fl["z"], item))
-    for _, item in sorted(cands):
-        if len(bot["pos"]) >= MAX_OPEN:
-            break
-        if live_buy(bot, item, feats[item], flows[item], books.get(item), t, "Unusually cheap (<= -2 sigma, 2 snapshots), buying normal", log, trader_budget(bot, value())):
+    before = set(bot["pos"])
+    take_best(bot, "dip_buyer", setups, feats, flows, books, t, log, value, "Dip setup: every check passed")
+    for item in set(bot["pos"]) - before:
+        if flows[item]["vwap7"]:
             bot["pos"][item]["target"] = int(flows[item]["vwap7"])
 
 
-def strat_bottom_catcher(bot, feats, flows, books, series, t, log, value):
+def strat_bottom_catcher(bot, feats, flows, books, setups, t, log, value):
     def exit_rule(p, f, fl, t):
-        ret = f["price"] / p["entry"] - 1
+        ret = (fl["ref"] or f["price"]) / p["entry"] - 1
         if ret >= 0.10: return "Target +10%"
         if ret <= -0.10: return "Stop -10%"
         if t - p["t"] >= 4 * DAY: return "Held 4 days"
     trader_exits(bot, feats, flows, t, log, exit_rule)
-    cands = []
-    for item, fl in flows.items():
-        f = feats[item]
-        if not tradeable(f, fl, books.get(item)) or item in bot["pos"] or t - bot["cool"].get(item, 0) < DAY:
-            continue
-        th = [fl["thru2"], fl["thru1"], fl["thru0"]]
-        if None in th or fl["floor24"] is None or fl["floor_prev24"] is None or fl["q24"] is None or fl["q_prev24"] is None:
-            continue
-        if th[0] <= 0.6 and th[0] < th[1] < th[2] and fl["q24"] < fl["q_prev24"] and fl["floor24"] >= fl["floor_prev24"]:
-            cands.append((-(th[2] - th[0]), item))
-    for _, item in sorted(cands):
-        if len(bot["pos"]) >= MAX_OPEN:
-            break
-        live_buy(bot, item, feats[item], flows[item], books.get(item), t, "Undercut race ending: sell-through up 2 days, price holding", log, trader_budget(bot, value()))
+    take_best(bot, "bottom_catcher", setups, feats, flows, books, t, log, value, "Bottom setup: every check passed")
 
 
-def strat_raid_prep(bot, feats, flows, books, series, t, log, value, ev):
+def strat_raid_prep(bot, feats, flows, books, setups, t, log, value, ev):
     buy_until, sell_from, sell_until = ts(ev["buy_until"]), ts(ev["sell_from"]), ts(ev["sell_until"])
+    rp = setups["raid_prep"]
     if t < buy_until:
         if not bot.get("basket"):
-            picks = []
-            for item in ev["candidates"]:
-                f, fl = feats.get(item), flows.get(item)
-                if not f or not fl or not tradeable(f, fl, books.get(item)):
-                    continue
-                # sellers not piling up (listings at or near usual) and a healthy share of what's posted gets bought
-                if fl["usual_q3"] and fl["q24"] is not None and fl["q24"] <= 1.05 * fl["usual_q3"] and (fl["thru0"] or 0) >= 0.3:
-                    picks.append((-(fl["thru0"] or 0), item))
+            # basket = candidates passing every check except the price one (price only times the buys)
+            picks = [(-v["strength"], item) for item, v in rp.items() if all(ok for _, ok, _ in v["checks"][:-1])]
             if len(picks) >= 3:
                 bot["basket"] = [i for _, i in sorted(picks)[:ev.get("basket_size", 6)]]
                 bot["alloc"] = int(value() * ev.get("invest", 0.85) / len(bot["basket"]))
                 log.append([iso(t), bot["name"], "plan", "", 0, 0, 0, "Basket: " + ", ".join(bot["basket"]), ""])
         for item in bot.get("basket", []):
-            f, fl = feats.get(item), flows.get(item)
-            if not f or not fl or not books.get(item) or not fl["vwap7"] or f["price"] > fl["vwap7"]:
+            v = rp.get(item)
+            if not v or not v["checks"][-1][1] or not books.get(item):  # only buy at or under the 7-day average paid
                 continue
             have = bot["pos"].get(item, {}).get("cost", 0)
-            live_add(bot, item, f, fl, books.get(item), t, "Raid prep basket (at or under 7-day avg paid)", log, bot["alloc"] - have)
+            new = item not in bot["pos"]
+            live_add(bot, item, feats[item], flows[item], books.get(item), t, "Raid prep basket (at or under 7-day avg paid)", log, bot["alloc"] - have)
+            if new and item in bot["pos"]:
+                bot["pos"][item]["setup"] = setup_features(feats[item], flows[item])
+                bot["pos"][item]["strategy"] = "raid_prep"
         return
     if t >= sell_from:
-        # staged exit: a third of each holding per day from sell_from; after sell_until, sell everything allowed
         days_in = int((t - sell_from) // DAY) + 1
         for item in list(bot["pos"]):
             f, fl = feats.get(item), flows.get(item)
@@ -608,23 +667,16 @@ def strat_raid_prep(bot, feats, flows, books, series, t, log, value, ev):
                           share=0.5 if t >= sell_until else LIVE_SELL_SHARE)
 
 
-def run_live_strategy(bot, cfg, feats, series, t, log):
+def run_live_strategy(bot, cfg, feats, flows, books, setups, series, t, log):
     name = bot.get("strategy")
-    if name not in ("raid_prep", "drain_refill", "dip_buyer", "bottom_catcher"):
+    if name not in SETUP_STRATEGIES:
         return
-    books = ladder_at(t)
-    want = set(bot["pos"])
-    if name == "raid_prep":
-        want |= set(cfg.get("live_raid_prep", {}).get("candidates", []))
-    else:
-        want |= {k for k, f in feats.items() if f["liquid"]}
-    flows = {k: flow(series[k], t) for k in want if k in feats}
     value = lambda: value_of(bot, series, t)
     if name == "raid_prep":
-        strat_raid_prep(bot, feats, flows, books, series, t, log, value, cfg["live_raid_prep"])
+        strat_raid_prep(bot, feats, flows, books, setups, t, log, value, cfg["live_raid_prep"])
     else:
         {"drain_refill": strat_drain_refill, "dip_buyer": strat_dip_buyer, "bottom_catcher": strat_bottom_catcher}[name](
-            bot, feats, flows, books, series, t, log, value)
+            bot, feats, flows, books, setups, t, log, value)
 
 
 LIVE_STRATEGIES = {}
@@ -650,11 +702,45 @@ def live_load(cfg, last_ts):
 def live_step(ls, feats, entered, series, t, log, equity, cfg):
     if t <= ls.get("last_ts", 0):
         return  # already traded on this snapshot (e.g. during a --rebuild of the backtest)
+    books = ladder_at(t)
+    flows = {k: flow(series[k], t) for k in feats}
+    setups = scan_setups(feats, flows, cfg)
+    n0 = len(log)
     for name, b in ls["bots"].items():
         if t <= b.get("created", 0):
             continue
-        run_live_strategy(b, cfg, feats, series, t, log)
+        run_live_strategy(b, cfg, feats, flows, books, setups, series, t, log)
         equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
+    bought_now = {(r[1], r[3]) for r in log[n0:] if r[2] == "buy"}
+    strat_bot = {b.get("strategy"): n for n, b in ls["bots"].items()}
+    # log every NEW full setup (once per strategy + item per 24h), taken or not, to grade setups later
+    last = ls.setdefault("setup_last", {})
+    for strat, res in setups.items():
+        for item, v in res.items():
+            key = strat + "|" + item
+            if v["full"] and t - last.get(key, 0) >= DAY:
+                last[key] = t
+                ls.setdefault("open_setups", []).append({"t": t, "strategy": strat, "item": item, "strength": round(v["strength"], 3),
+                    "taken": (strat_bot.get(strat), item) in bought_now, "p0": int(ref_price(series[item], t) or feats[item]["price"]),
+                    **setup_features(feats[item], flows[item])})
+    still = []
+    for sg in ls.get("open_setups", []):
+        for h in (24, 72):
+            if sg.get(f"p{h}") is None and t >= sg["t"] + h * HOUR:
+                p = ref_price(series[sg["item"]], sg["t"] + h * HOUR) if sg["item"] in series else None
+                if p:
+                    sg[f"p{h}"] = int(p)
+                    sg[f"r{h}"] = round(p / sg["p0"] - 1, 4)
+        if sg.get("p72") is not None or t >= sg["t"] + 80 * HOUR:
+            ls.setdefault("done_setups", []).append(sg)
+        else:
+            still.append(sg)
+    ls["open_setups"] = still
+    ls["last_setups"] = {strat: {item: {"met": v["met"], "total": v["total"], "full": v["full"], "strength": round(v["strength"], 3),
+                                        "checks": v["checks"], "floor": feats[item]["price"]}
+                                 for item, v in res.items() if v["met"] >= v["total"] - 1}
+                         for strat, res in setups.items()}
+    ls["last_setups_t"] = t
     ls["last_ts"] = t
 
 
@@ -662,8 +748,31 @@ def live_save(ls, series, t, trades, equity):
     os.makedirs(LIVE, exist_ok=True)
     append_csv(os.path.join(LIVE, "trades.csv"), ["ts", "bot", "side", "item", "qty", "price", "value", "reason", "pnl"], trades)
     append_csv(os.path.join(LIVE, "equity.csv"), ["ts", "bot", "equity", "cash", "open"], equity)
+    feat_keys = ["floor", "z", "z_prev", "listed_vs_usual", "thru0", "thru1", "thru2", "wall_clear_h", "days_supply", "price_vs_vwap7", "bought24"]
+    done = ls.pop("done_setups", [])
+    append_csv(os.path.join(LIVE, "setups.csv"), ["ts", "strategy", "item", "strength", "taken", "p0"] + feat_keys + ["p24", "ret24", "p72", "ret72"],
+               [[iso(d["t"]), d["strategy"], d["item"], d["strength"], int(d["taken"]), d["p0"]] + [d.get(k) for k in feat_keys]
+                + [d.get("p24"), d.get("r24"), d.get("p72"), d.get("r72")] for d in done])
+    closed = [r for b in ls["bots"].values() for r in b.pop("closed_log", [])]
+    pos_keys = ["bot", "strategy", "item", "entry_ts", "exit_ts", "hold_h", "units", "cost", "proceeds", "pnl", "ret", "exit_reason", "entry_reason"]
+    append_csv(os.path.join(LIVE, "positions.csv"), pos_keys + ["f_" + k for k in feat_keys], [[r.get(k) for k in pos_keys + ["f_" + k for k in feat_keys]] for r in closed])
+    # what the Setups tab reads: setups (every check passed) and near misses (one check short), per strategy
+    now = []
+    for strat, res in (ls.get("last_setups") or {}).items():
+        for item, v in res.items():
+            now.append({"strategy": strat, "label": STRATEGY_LABELS.get(strat, strat), "item": item, **v,
+                         "checks": [[c[0], bool(c[1]), c[2]] for c in v["checks"]]})
+    conf = {}
+    for e in now:
+        if e["full"]:
+            conf[e["item"]] = conf.get(e["item"], 0) + 1
+    with open(os.path.join(LIVE, "setups_now.json"), "w") as fh:
+        json.dump({"updated": iso(ls["last_setups_t"]) if ls.get("last_setups_t") else None, "setups": now, "confluence": conf,
+                   "open": [{**{k: v for k, v in o.items() if k != "t"}, "ts": iso(o["t"])} for o in sorted(ls.get("open_setups", []), key=lambda o: -o["t"])[:60]]},
+                  fh, indent=1)
+    slim = {k: v for k, v in ls.items() if k not in ("last_setups",)}
     with open(os.path.join(LIVE, "state.json"), "w") as fh:
-        json.dump(ls, fh, separators=(",", ":"))
+        json.dump(slim, fh, separators=(",", ":"))
     bots = []
     for name, b in ls["bots"].items():
         eq = value_of(b, series, t) if t > b.get("created", 0) else b["cash"]

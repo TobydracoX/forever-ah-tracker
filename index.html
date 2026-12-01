@@ -181,6 +181,13 @@ html[data-page="inventory"]{--pa:var(--s3);--pa2:var(--s1)}
 html[data-page="playbook"]{--pa:var(--s4);--pa2:var(--s2)}
 html[data-page="news"]{--pa:#d4941f;--pa2:var(--s2)}
 html[data-page="bots"]{--pa:#d0488f;--pa2:var(--s4)}
+html[data-page="setups"]{--pa:#2e9e6a;--pa2:var(--s1)}
+.chk{list-style:none;margin:0;padding:6px 0 4px 18px;font-size:12.5px;white-space:normal}
+.chk li{display:flex;gap:8px;align-items:baseline;padding:2px 0;text-align:left}
+.chk .ok{color:var(--good);font-weight:700;width:14px} .chk .no{color:var(--bad);font-weight:700;width:14px}
+.chk .val{color:var(--text2);margin-left:auto;padding-left:12px;white-space:nowrap}
+tr.detail td{background:color-mix(in srgb,var(--pa) 4%,var(--raised));cursor:default}
+.tag.setup{color:var(--good)} .tag.watch{color:var(--warn)} .tag.strat{color:var(--text2)}
 body{background:radial-gradient(1200px 420px at 8% -120px,color-mix(in srgb,var(--pa) 13%,transparent),transparent 70%),radial-gradient(900px 380px at 100% -80px,color-mix(in srgb,var(--pa2) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;transition:background .3s}
 .logo{background:linear-gradient(135deg,var(--pa),var(--pa2)) !important;transition:background .3s}
 .tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border2),inset 0 -2px 0 var(--pa)}
@@ -382,6 +389,21 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
         <th data-k="qty">Supply</th><th data-k="q7">Supply 7d</th><th data-k="sold">Sold 24h</th><th data-k="sig">Signal</th>
       </tr></thead><tbody></tbody></table>
     </div>
+  </div>
+
+  <div class="card" id="setupCard" data-fold="setups" data-page="setups">
+    <h2>Setups and watchlist</h2>
+    <p class="sub">What each strategy's checklist says right now. <b>Setup</b> = every check passes (a bot may buy it). <b>Watch</b> = one check short. When several strategies agree on the same item, that's confluence. Click a row to see the checklist. Bots never have to buy: no setup, no trade, and they take at most one new position per hour.</p>
+    <div class="vctl">
+      <label>Strategy <select id="suStrat"><option value="">All strategies</option></select></label>
+      <span class="seg" id="suShow" role="group" aria-label="Show"><button data-v="" class="on">Setups + watch</button><button data-v="full">Setups only</button><button data-v="watch">Watch only</button></span>
+      <input id="suSearch" placeholder="Search item" aria-label="Search item" style="margin-left:auto">
+    </div>
+    <div id="suStats" class="livestats" style="margin-top:12px"></div>
+    <div id="suBody"></div>
+    <h3 class="subhead">Logged setups and how they played out</h3>
+    <p class="sub" style="margin:2px 0 0">Every new setup is logged with its numbers, whether a bot took it, and the price 24h and 72h later. Once there are enough of them, similar setups get graded by how they turned out.</p>
+    <div id="suLog"></div>
   </div>
 
   <div class="card" id="liveCard" data-fold="live" data-page="bots">
@@ -788,7 +810,7 @@ function flowStats(name) {
   const pfs = rows.filter(r => r.t > now - 7 * DAY && r.pf !== null && r.pf !== undefined).map(r => r.pf);
   const last3 = rows.slice(-3).map(r => r.pf).filter(v => v !== null && v !== undefined);
   let z = null;
-  if (pfs.length >= 24 && last3.length) { const md = bmMedian(pfs), mad = bmMedian(pfs.map(v => Math.abs(v - md))); if (mad > 0) z = (bmMedian(last3) - md) / (1.4826 * mad); }
+  if (pfs.length >= 24 && last3.length) { const md = bmMedian(pfs), mad = Math.max(bmMedian(pfs.map(v => Math.abs(v - md))), 0.02 * md); if (mad > 0) z = (bmMedian(last3) - md) / (1.4826 * mad); }
   const perDay = boughtH * 24;
   const lastWall = [...rows].reverse().find(r => r.wall !== null && r.wall !== undefined);
   const wall = lastWall && lastWall.t === now ? lastWall.wall : name in WALL ? WALL[name] : null;
@@ -1490,6 +1512,7 @@ const PAGES = [
   {id: 'inventory', name: 'Inventory', desc: 'What you hold, what it cost, what it is worth now.'},
   {id: 'playbook', name: 'Playbook', desc: 'How to read supply and price.'},
   {id: 'news', name: 'News', desc: 'Patch notes and market-relevant posts.'},
+  {id: 'setups', name: 'Setups', desc: 'Items to buy and items to watch, and which strategies agree.'},
   {id: 'bots', name: 'Bots', desc: 'Paper-trading bots with fake gold, trading on real auction house prices every hour.'},
 ];
 // Each view lists the cards it shows (a card can appear in several views).
@@ -1500,6 +1523,7 @@ const VIEWS = {
   inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
+  setups: [{id: 'setups', name: 'Setups and watchlist', cards: ['setups']}],
   bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};
@@ -1615,6 +1639,77 @@ async function drawLive() {
   body.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, 'Liquidity rules: buys walk the real listings, only within 5% of the floor, at most 10% of those units and 5% of a day\'s buying; sells list 1c under the cheapest and fill the next hour, at most a quarter of what buyers took (none if nobody bought). No buying into price spikes. 5% auction cut on every sale. Balance = gold + holdings at the recent floor price after the cut.'));
 }
 
+// ---------- setups ----------
+let SU = null, SU_SHOW = '', SU_OPEN = new Set();
+async function loadSetups() {
+  const get = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
+  const [now, live] = await Promise.all([get('data/live/setups_now.json'), get('data/live/summary.json')]);
+  return now ? {now, live} : null;
+}
+async function drawSetups() {
+  SU = SU || await loadSetups();
+  const body = $('#suBody');
+  if (!SU) { body.innerHTML = '<p class="empty">Setups appear after the next hourly snapshot.</p>'; return; }
+  const {now, live} = SU;
+  const sel = $('#suStrat');
+  if (sel.options.length === 1) [...new Set(now.setups.map(e => e.strategy))].forEach(k => sel.append(new Option(now.setups.find(e => e.strategy === k).label, k)));
+  const held = {}; (live && live.bots || []).forEach(b => (b.positions || []).forEach(p => (held[p.item] = held[p.item] || []).push(b.name)));
+  const q = $('#suSearch').value.trim().toLowerCase(), st = sel.value;
+  let rows = now.setups.filter(e => (!st || e.strategy === st) && (!q || e.item.toLowerCase().includes(q)) && (SU_SHOW === 'full' ? e.full : SU_SHOW === 'watch' ? !e.full : true));
+  const conf = now.confluence || {};
+  rows.sort((a, b) => (b.full - a.full) || ((conf[b.item] || 0) - (conf[a.item] || 0)) || (b.met / b.total - a.met / a.total) || (b.strength - a.strength));
+  // stats
+  const stats = $('#suStats'); stats.innerHTML = '';
+  const stat = (l, v) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v'}, v)));
+  stat('Buy setups', String(now.setups.filter(e => e.full).length));
+  stat('Watch (one check short)', String(now.setups.filter(e => !e.full).length));
+  stat('Confluence (2+ strategies agree)', String(Object.values(conf).filter(n => n >= 2).length));
+  stat('Updated', now.updated ? fmtTime(Date.parse(now.updated)) : '–');
+  // table
+  const t = mk('table'); const hr = mk('tr');
+  ['Item', 'Status', 'Strategy', 'Checks passed', 'Agreeing strategies', 'Price (floor)', 'Missing', 'Held by'].forEach((h, i) => hr.append(mk('th', {style: 'cursor:default' + (i === 0 || i === 2 || i === 6 || i === 7 ? ';text-align:left' : '')}, h)));
+  t.append(mk('thead', {}, hr));
+  const tb = mk('tbody');
+  for (const e of rows) {
+    const key = e.strategy + '|' + e.item;
+    const missing = e.checks.filter(c => !c[1]).map(c => c[0]).join('; ');
+    const tr = mk('tr');
+    const cells = [
+      mk('td', {style: 'text-align:left'}, e.item),
+      mk('td', {}, mk('span', {class: 'tag ' + (e.full ? 'setup' : 'watch')}, e.full ? 'Setup' : 'Watch')),
+      mk('td', {style: 'text-align:left'}, e.label),
+      mk('td', {}, `${e.met}/${e.total}`),
+      mk('td', {}, conf[e.item] ? mk('span', {class: 'tag ' + (conf[e.item] >= 2 ? 'setup' : 'strat')}, conf[e.item] + (conf[e.item] === 1 ? ' strategy' : ' strategies')) : '–'),
+      mk('td', {}, money(e.floor)),
+      mk('td', {style: 'text-align:left;white-space:normal;max-width:320px;color:var(--text2)'}, missing || '–'),
+      mk('td', {style: 'text-align:left'}, (held[e.item] || []).join(', ') || '–')];
+    cells.forEach(c => tr.append(c));
+    tr.onclick = () => { SU_OPEN.has(key) ? SU_OPEN.delete(key) : SU_OPEN.add(key); drawSetups(); };
+    tb.append(tr);
+    if (SU_OPEN.has(key)) {
+      const ul = mk('ul', {class: 'chk'});
+      e.checks.forEach(c => ul.append(mk('li', {}, mk('span', {class: c[1] ? 'ok' : 'no'}, c[1] ? '✓' : '✗'), mk('span', {}, c[0]), mk('span', {class: 'val'}, c[2] || ''))));
+      const d = mk('tr', {class: 'detail'}); d.append(mk('td', {colspan: 8}, ul)); tb.append(d);
+    }
+  }
+  if (!rows.length) { const r = mk('tr'); r.append(mk('td', {colspan: 8, class: 'sub', style: 'text-align:left;cursor:default'}, 'Nothing matches right now.')); tb.append(r); }
+  t.append(tb);
+  body.innerHTML = ''; body.append(mk('div', {class: 'tablewrap'}, t));
+  // log
+  const lg = (now.open || []).slice(0, 30);
+  const label = k => ({raid_prep: 'Raid prep holder', drain_refill: 'Drain & refill', dip_buyer: 'Dip buyer', bottom_catcher: 'Bottom catcher'})[k] || k;
+  $('#suLog').innerHTML = '';
+  $('#suLog').append(simpleTable(['Time', 'Strategy', 'Item', 'Taken by a bot', 'Price then', 'After 24h', 'After 72h'],
+    lg.map(o => [fmtTime(Date.parse(o.ts)), label(o.strategy), o.item, o.taken ? 'Yes' : 'No', money(o.p0),
+      o.r24 === undefined || o.r24 === null ? 'Waiting' : {v: pctS(o.r24, 1), cls: bsc(o.r24)}, o.r72 === undefined || o.r72 === null ? 'Waiting' : {v: pctS(o.r72, 1), cls: bsc(o.r72)}]),
+    {empty: 'No setups logged yet. They start with the next hourly snapshot.', left: [0, 1, 2, 3]}));
+}
+function setupSetups() {
+  $('#suStrat').onchange = drawSetups; $('#suSearch').oninput = drawSetups;
+  document.querySelectorAll('#suShow button').forEach(b => b.onclick = () => { SU_SHOW = b.dataset.v; document.querySelectorAll('#suShow button').forEach(x => x.classList.toggle('on', x === b)); drawSetups(); });
+  drawSetups();
+}
+
 // ---------- health warning ----------
 function drawHealth() {
   const box = $('#health'), now = Date.now();
@@ -1699,6 +1794,7 @@ async function init() {
   setupBigMovers();
   drawBots();
   drawLive();
+  setupSetups();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');
     if ([...$('#allItems').options].some(o => o.value === v)) { selectItem(v); e.target.value = ''; e.target.blur(); } });
   $('#itemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim().toLowerCase();
