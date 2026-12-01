@@ -1567,7 +1567,7 @@ async function drawLive() {
   const get = async (u, txt) => { try { const r = await fetch(u + '?v=' + Date.now()); if (!r.ok) return null; return txt ? r.text() : r.json(); } catch { return null; } };
   const [sum, eqTxt, trTxt] = await Promise.all([get('data/live/summary.json'), get('data/live/equity.csv', 1), get('data/live/trades.csv', 1)]);
   if (!sum) { body.innerHTML = '<p class="empty">Live bots start with the next hourly run.</p>'; return; }
-  const rows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.split(','); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
+  const rows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
   const eq = rows(eqTxt), trades = rows(trTxt);
   body.innerHTML = '';
   const total = sum.bots.reduce((a, b) => a + b.equity, 0), start = sum.bots.reduce((a, b) => a + b.start, 0);
@@ -1586,9 +1586,9 @@ async function drawLive() {
     const card = mk('div', {class: 'livebot', style: '--bc:' + col});
     const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
     card.append(
-      mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.strategy ? 'Strategy: ' + b.strategy : 'No strategy yet'))),
+      mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.strategy_label || (b.strategy ? b.strategy : 'No strategy yet')))),
       mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))),
-      mk('div', {class: 'lb-meta'}, `Started with ${gold1(b.start)} · ${b.positions.length} open · ${b.closed} closed`));
+      mk('div', {class: 'lb-meta'}, `Cash ${gold1(b.cash)} · locked ${gold1(b.locked || 0)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate === null || b.win_rate === undefined ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'}`));
     const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
     if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
     grid.append(card);
@@ -1600,12 +1600,19 @@ async function drawLive() {
     });
   });
   body.append(grid);
+  body.append(mk('h3', {class: 'subhead'}, 'Holdings'));
+  const hold = sum.bots.flatMap(b => (b.positions || []).map(p => ({bot: b.name, ...p})));
+  body.append(simpleTable(['Bot', 'Item', 'Units', 'Bought at', 'Now', 'Change', 'Since', 'Why'],
+    hold.map(p => [p.bot, p.item, p.qty.toLocaleString(), money(p.entry), money(p.now ?? p.entry), {v: pctS((p.now ?? p.entry) / p.entry - 1, 1), cls: bsc((p.now ?? p.entry) / p.entry - 1)},
+      fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (selling)' : '')]), {empty: 'Nothing held right now.', left: [0, 1, 7]}));
+  const basket = sum.bots.find(b => b.basket && b.basket.length);
+  if (basket) body.append(mk('p', {class: 'sub', style: 'margin:8px 0 0'}, `${basket.name}'s raid basket: ${basket.basket.join(', ')}. Buys until Dec 7, sells a third a day Dec 7–9, fully out by Dec 10.`));
   body.append(mk('h3', {class: 'subhead'}, 'Live trades'));
   body.append(simpleTable(['Time', 'Bot', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit'],
-    trades.slice(-20).reverse().map(t => [fmtTime(Date.parse(t.ts)), t.bot, t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
+    trades.filter(t => t.side !== 'plan').slice(-20).reverse().map(t => [fmtTime(Date.parse(t.ts)), t.bot, t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
       t.pnl === '' || t.pnl === undefined ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}]),
-    {empty: 'No trades yet. The bots have no strategy, so they are holding their gold.', left: [0, 1, 2, 3]}));
-  body.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, 'Same rules as the backtest: buy at the lowest buyout + 2%, at most 10% of what is listed; sell at the lowest buyout minus the 5% cut, no faster than a quarter of what buyers take each hour. Balance = gold + holdings at today\'s price after the cut.'));
+    {empty: 'No trades yet. The bots start trading with the next hourly snapshot.', left: [0, 1, 2, 3]}));
+  body.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, 'Liquidity rules: buys walk the real listings, only within 5% of the floor, at most 10% of those units and 5% of a day\'s buying; sells list 1c under the cheapest and fill the next hour, at most a quarter of what buyers took (none if nobody bought). No buying into price spikes. 5% auction cut on every sale. Balance = gold + holdings at the recent floor price after the cut.'));
 }
 
 // ---------- health warning ----------

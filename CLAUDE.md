@@ -162,8 +162,8 @@ colors stay on the validated sets (`--s1..--s4`, light and dark); themes only ch
 surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
 **Bots** tab has two views. **Live trading** (default): stats strip, one colored card per
-live bot (balance, P/L, strategy, sparkline of balance), live trades table, from
-`data/live/`. **Backtest on past data** (hidden behind the View dropdown, `data/brain/`): five paper-trading bots, each started with
+live bot (balance, P/L, strategy, cash vs locked, win rate, sparkline of balance), holdings
+table, raid basket line, live trades table, from `data/live/`. **Backtest on past data** (hidden behind the View dropdown, `data/brain/`): five paper-trading bots, each started with
 100g on 25 Nov (history replayed): Squeeze rider, Drain & refill, Dip buyer, Raid prep
 (basket + dates in `config.json` → `bot_events`), Coin flip (random control). Rules: buy at
 lowest buyout + 2%, at most 10% of units listed, 20g per trade, max 6 open; sell at the
@@ -271,10 +271,32 @@ auctions happen. Apply these to every bot (live and backtest) when strategies ar
   fewer than ~50 bought/day or where days of supply (listed ÷ bought per day) is very
   high (sellers already piled up).
 - Costs: 5% auction cut on every sale (deposit fees ignored for now).
-Note: the current backtest (`brain.py`) still uses the simpler "lowest + 2%, ≤10% of units
-listed" fill; switch it to these rules when the live strategies are built.
-Live bot strategies and a possible daily salary are still being brainstormed with the
-owner: don't build or document them as decided until asked.
+Implemented for the live bots (`brain.py` → live section): buys only take ladder levels within
+5% of the floor; sells list 1c under the cheapest listing and fill during the NEXT snapshot
+(if undercut, re-list and wait), so a one-snapshot spike can't be sold into; no buying when
+the depth floor is > 15% over its 24h median or z > +1.5 (never buy right after a buyout);
+days of supply must be ≤ 3. The backtest (`data/brain/`) still uses the older simple fill.
+
+## Live bots (started 1 Dec 2026; strategies in `brain.py`, settings in `config.json`)
+All start with 25g, **no salary** for the first test (through raid week) so profit is pure
+trading; the owner may add a salary later (same for all bots, shown separately). Trader house
+rules: keep ≥ 20% cash, ≤ 30% of value in one item, max 6 open, 24h cooldown per item.
+- **Bot A, Raid prep holder** (`raid_prep`, `live_raid_prep` in config): at its first snapshot
+  picks up to 6 of the `candidates` (raid consumables) where listings (24h avg) ≤ 1.05× usual
+  (sellers not piling up) and sell-through ≥ 30%, ranked by sell-through; invests 85% split
+  evenly, buying each hour at or under the 7-day average price paid until Dec 7 00:00
+  Halifax; sells a third of each holding per day Dec 7, 8, 9; after Dec 10 00:00 sells the
+  rest at up to half of each hour's buying. Owner said: raid prep only, no flip portion.
+- **Bot B, Drain & refill** (`drain_refill`): buy when listings (24h avg) ≤ 80% of usual, units
+  bought last 24h ≥ the 24h before, the cheap wall clears in < 6h, and floor ≤ 7-day average
+  paid. Exit: listings back to usual and +8%, or +15%, −10%, 3 days.
+- **Bot C, Dip buyer** (`dip_buyer`): buy when the robust z-score is ≤ −2 in two snapshots in
+  a row and buying is ≥ 80% of the prior two days' average. Exit: back to the 7-day average
+  paid (at entry), −12%, 3 days.
+- **Bot D, Bottom catcher** (`bottom_catcher`): buy when sell-through was ≤ 60% two days ago
+  and has risen day over day since, listings (24h avg) are below the day before, and the
+  median floor is ≥ the day before. Exit: +10%, −10%, 4 days.
+Dry run on 28 Nov – 1 Dec (not real results): A +37% (unsold), B +40%, C +3%, D −1%.
 
 ## What the bots/scorecard showed so far (replay 25 Nov – 1 Dec, early!)
 Dip buyer +48%, Drain & refill +40%, Raid prep +19% (unsold basket), Coin flip −12%,
@@ -334,3 +356,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: False-positive guards: `floor` (depth floor) column, backfilled; Big movers blip/thin filters, Held column, Pulled-or-expired label; robust z-score; floor-based flags and price changes; brain uses floor + 2-snapshot confirmation + ≥5 listings (backtest rebuilt); incomplete-snapshot guard in the collector.
 - 2026-12-01: Playbook: added the supply and demand numbers (bought/posted, sell-through, net flow, days of supply, wall clear time, VWAP, z-score) and how blips are filtered.
 - 2026-12-01: Order book heatmap: ceiling line (80% of units at or below); heatmap added under Big movers + price chart in Market → Big movers.
+- 2026-12-01: Live bots start trading: A raid prep holder, B drain & refill, C dip buyer, D bottom catcher; order-book fills, next-hour sell fills, no buying into spikes; no salary for now.

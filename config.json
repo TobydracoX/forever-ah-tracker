@@ -70,9 +70,22 @@
     }
   ],
   "live_bots": [
-    {"name": "Bot A", "start_gold": 25, "strategy": null},
-    {"name": "Bot B", "start_gold": 25, "strategy": null},
-    {"name": "Bot C", "start_gold": 25, "strategy": null},
-    {"name": "Bot D", "start_gold": 25, "strategy": null}
-  ]
+    {"name": "Bot A", "start_gold": 25, "strategy": "raid_prep"},
+    {"name": "Bot B", "start_gold": 25, "strategy": "drain_refill"},
+    {"name": "Bot C", "start_gold": 25, "strategy": "dip_buyer"},
+    {"name": "Bot D", "start_gold": 25, "strategy": "bottom_catcher"}
+  ],
+  "live_raid_prep": {
+    "name": "First raids (Dec 9)",
+    "buy_until": "2026-12-07T04:00:00Z",
+    "sell_from": "2026-12-07T04:00:00Z",
+    "sell_until": "2026-12-10T04:00:00Z",
+    "basket_size": 6,
+    "invest": 0.85,
+    "candidates": ["Elixir of the Mongoose", "Elixir of the Sages", "Major Mana Potion", "Mighty Rage Potion", "Mightfish Steak",
+                   "Greater Arcane Elixir", "Limited Invulnerability Potion", "Major Healing Potion", "Elixir of Fortitude",
+                   "Greater Stoneshield Potion", "Elixir of Shadow Power", "Flask of Supreme Power", "Free Action Potion",
+                   "Runn Tum Tuber Surprise", "Greater Fire Protection Potion", "Elixir of Brute Force", "Elixir of Superior Defense",
+                   "Smoked Desert Dumplings", "Major Troll's Blood Elixir", "Superior Mana Potion"]
+  }
 }
