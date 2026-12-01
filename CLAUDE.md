@@ -135,6 +135,24 @@ shrinking/growing, period, min %, min listed, search, include background items),
 reserved for price up/down. Favorites live in the browser's localStorage.
 
 ## Answering questions about items (owner's standard)
+
+**No price signals (owner's rule, Nov 30).** Don't tell the owner a price is "up X%" or
+"down X%" as if that were the reason to act, and don't make calls like "it already ran
+up, don't chase" or "it's rising, buy". Price changes are context only, never the
+recommendation. Base every buy/sell/hold/farm recommendation on **supply and demand
+mechanics** plus **upcoming events**:
+- **Demand:** what consumes it (recipes, and whether those are used up each raid or
+  bought once), who buys it (raiders, levellers, crafters levelling a skill), and how
+  much sells per day.
+- **Supply:** where it comes from (herb/skill level, zone, drop rate, cooldowns), how
+  many people can produce it, and how fast listings refill after a buyout.
+- **Balance:** listings vs units sold per day; walls at the lowest price; whether
+  supply is building ahead of demand or being drained.
+- **Events:** raid openings and resets (first raids Dec 9, 2026), new patches and
+  content, holidays and weekends. Say how each event shifts demand or supply, and time
+  sell/buy windows around it.
+Then give a concrete price recommendation (a price to buy at or under, or to list at)
+justified by those mechanics.
 When the owner asks about an item, cover these, using this repo's data first:
 1. **What it is and where it comes from** (herb/ore/drop/crafted; zone or level range; gatherer skill).
 2. **How many recipes use it** and in which professions, from `data/reagent_uses.json`
@@ -210,3 +228,4 @@ before answering any "what's happening in the market" question.
 - 2026-11-26: Whole-market scan of every commodity (`data/market/`, names in `market_items.json`); search box for any tracked item; favorites at the top of the item picker; health warning banner. PAT has no expiry.
 - 2026-11-26: Transmute group (Arcanite Bar, Arcane Crystal, Legionite Bar, Fel Crystal, Heavy Thorium Bar) on the dashboard; Arcanite and Legionite transmute recipes; Transmute monitor section; market-item history now merges into existing history instead of being skipped.
 - 2026-11-26: Big movers section (price/listing anomaly scanner with filters) at the top of the dashboard; supply-chain rule for demand-theme questions; fixed a race where two sections loading background data at once could see it empty.
+- 2026-11-30: Owner rule: no up/down price signals; recommendations must come from supply/demand mechanics and upcoming events.
