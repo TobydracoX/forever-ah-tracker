@@ -1689,26 +1689,26 @@ async function drawSqueeze() {
   body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, `Built from your Black Pearl trade and the Burning Charm squeeze. Hourly snapshots can't see a squeeze while it happens (pearls went 80s → 22s in 20 minutes), but they can see the setup before it and the hour right after a book gets bought out. Whole auction house, recipes/gear/quest items left out. Updated ${fmtTime(Date.parse(S.updated))}.`));
   const stats = mk('div', {class: 'livestats'});
   const st = (l, v, cls) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
-  st('Lifted now (sell window)', String(S.lifted.length), S.lifted.length ? 'up' : ''); st('Unwinding', String(S.unwinding.length)); st('Loaded (thin + cheap)', String(S.loaded.length));
+  st('Loaded (thin + cheap)', String(S.loaded.length)); st('Lifted now (sell window)', String(S.lifted.length), S.lifted.length ? 'up' : ''); st('Unwinding', String(S.unwinding.length));
   body.append(stats);
   const link = t => { t.querySelectorAll('tbody tr').forEach(tr => { const td = tr.firstChild; if (td.hasAttribute('colspan')) return; td.style.cursor = 'pointer'; td.style.textDecoration = 'underline dotted'; td.title = 'Quick chart'; td.onclick = () => openQuick(td.textContent); }); return t; };
   const ago = h => h === 0 ? 'this hour' : h + 'h ago';
+  body.append(mk('h3', {class: 'subhead', style: 'margin-top:14px'}, 'Loaded: thin, cheap, and people buy it'));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Buying out everything up to ${R.lift_mult}× the floor costs ${R.max_lift_gold}g or less, the floor is at or under its 7-day median, and at least ${R.min_daily} units leave the book a day. Items that squeezed before in the last 7 days come first. This describes the order book, not a prediction: a loaded book still needs a buyer to show up. "≈" = estimated from price quartiles (no saved order book for that item).`));
+  body.append(link(simpleTable(['Item', 'Floor', '7-day median', 'Total supply', 'Cost to lift', 'Units / auctions to lift', 'Gone per day', 'Squeezes (7d)', 'Biggest past jump'],
+    S.loaded.map(x => [x.item, money(x.floor), money(x.median7), x.listed.toLocaleString() + ' / ' + x.auctions + ' auctions', (x.lift_exact ? '' : '≈') + money(Math.round(x.lift_gold * 10000)), x.lift_units.toLocaleString() + ' / ' + x.lift_auctions, x.daily.toLocaleString(), String(x.squeezes7),
+      x.episodes.length ? Math.max(...x.episodes.map(e => e.mult)) + '×' : '–']),
+    {empty: 'Nothing loaded right now.', left: [0]})));
   body.append(mk('h3', {class: 'subhead'}, 'Lifted now: the cheap end was just bought out'));
   body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Floor at least 2× its 24h level, the 25th-percentile price up too (not a lone listing), listings not flooded, within the last 6 hours. If you hold it, this is the window to sell in small stacks; it usually closes within hours.'));
-  body.append(link(simpleTable(['Item', 'Floor before', 'Floor now', 'Jump', 'Listed before → now', 'Lifted', 'Gone per day', 'Squeezes (7d)'],
+  body.append(link(simpleTable(['Item', 'Floor before', 'Floor now', 'Jump', 'Total supply before → now', 'Lifted', 'Gone per day', 'Squeezes (7d)'],
     S.lifted.map(x => [x.item, money(x.before), money(x.floor), {v: x.mult + '×', cls: 'up'}, x.listed_before.toLocaleString() + ' → ' + x.listed.toLocaleString(), ago(x.hours), x.daily.toLocaleString(), String(x.squeezes7)]),
     {empty: 'Nothing lifted right now.', left: [0]})));
   body.append(mk('h3', {class: 'subhead'}, 'Unwinding: lifted in the last 12h, sellers are back'));
   body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Floor now under 70% of the peak but still above where it started. Don\'t chase these; if you\'re still holding, the premium is shrinking every hour.'));
-  body.append(link(simpleTable(['Item', 'Before', 'Peak', 'Now', 'Peak at', 'Listed now', 'Gone per day'],
+  body.append(link(simpleTable(['Item', 'Before', 'Peak', 'Now', 'Peak at', 'Total supply', 'Gone per day'],
     S.unwinding.slice(0, 15).map(x => [x.item, money(x.before), money(x.peak), money(x.floor), fmtTime(Date.parse(x.peak_ts)), x.listed.toLocaleString(), x.daily.toLocaleString()]),
     {empty: 'Nothing unwinding.', left: [0]})));
-  body.append(mk('h3', {class: 'subhead'}, 'Loaded: thin, cheap, and people buy it'));
-  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Buying out everything up to ${R.lift_mult}× the floor costs ${R.max_lift_gold}g or less, the floor is at or under its 7-day median, and at least ${R.min_daily} units leave the book a day. Items that squeezed before in the last 7 days come first. This describes the order book, not a prediction: a loaded book still needs a buyer to show up. "≈" = estimated from price quartiles (no saved order book for that item).`));
-  body.append(link(simpleTable(['Item', 'Floor', '7-day median', 'Cost to lift', 'Units / auctions to lift', 'Gone per day', 'Squeezes (7d)', 'Biggest past jump'],
-    S.loaded.map(x => [x.item, money(x.floor), money(x.median7), (x.lift_exact ? '' : '≈') + money(Math.round(x.lift_gold * 10000)), x.lift_units.toLocaleString() + ' / ' + x.lift_auctions, x.daily.toLocaleString(), String(x.squeezes7),
-      x.episodes.length ? Math.max(...x.episodes.map(e => e.mult)) + '×' : '–']),
-    {empty: 'Nothing loaded right now.', left: [0]})));
 }
 
 // ---------- volume profile (owner: "like FRVP") ----------

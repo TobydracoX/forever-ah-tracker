@@ -441,3 +441,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Trade log Holding now: 'In for' column (gold in = `gold_in` if given, else units × avg cost; units estimated from gold_in when only that is known) and total in for.
 - 2026-12-01: Trade log top: portfolio tiles (invested now, value at floor, if sold now after cut, unrealized, realized, total P/L); open positions keep a `buys` list and avg_cost is recomputed from it; the tab refetches trades.json each time it's opened.
 - 2026-12-01: Squeeze watch (`squeeze.py`, `data/live/squeeze.json`, Watchlist → Squeeze watch view): lifted now / unwinding / loaded across the whole market.
+- 2026-12-01: Squeeze watch: Loaded list first, Total supply column (units listed / auctions).
