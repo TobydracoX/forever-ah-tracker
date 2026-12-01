@@ -15,7 +15,9 @@ How it scores (from data/recipes.json and current prices):
     Intermediates (Alchemy/Tailoring/... "Reagents", Engineering "Parts", dyes, bolts) pass on half
     of their own score to what goes into them (e.g. Frilled Lichen -> Cerulean Dye -> 131 recipes).
   * An item that IS a consumable worth 20s+ counts as a raid consumable itself.
-Classes: Raid consumable / Raid supply chain / Endgame crafting / Levelling or low tier / Little use.
+Classes: Raid consumable / Raid supply chain / Endgame crafting / Profession levelling / Levelling or low tier / Little use.
+Profession-levelling mats (LEVELLING list): "main" = mostly skill-up demand (score x0.35, own class);
+"mixed" = skill-ups plus real use at 60 (score x0.8, keeps its class, flagged).
 usage_score (0-100) = percentile of (own consumable value + reagent score) among tracked items.
 """
 import csv
@@ -34,6 +36,42 @@ CONSUMABLE = {
     "Leatherworking": {"Armor Kits"},
 }
 INTERMEDIATE = {"Reagents", "Parts"}
+
+# Owner: be careful around items used heavily to LEVEL professions. That demand is bursty (a wave of
+# players hits a skill range at once) and fades as people reach 300, and levellers farm the same mats,
+# so it isn't durable raid demand and its volume can fool the signals. The recipe data has no usable
+# skill levels (every recipe reads 1-75), so this list comes from the standard 1-300 levelling paths.
+LEVELLING = {
+    "Blacksmithing": ["Rough Stone", "Copper Bar", "Coarse Stone", "Bronze Bar", "Silver Bar", "Heavy Stone", "Iron Bar",
+                      "Green Dye", "Steel Bar", "Gold Bar", "Mithril Bar", "Solid Stone", "Truesilver Bar", "Thorium Bar", "Dense Stone"],
+    "Engineering": ["Copper Bar", "Rough Stone", "Linen Cloth", "Coarse Stone", "Bronze Bar", "Wool Cloth", "Heavy Stone",
+                    "Iron Bar", "Silk Cloth", "Mithril Bar", "Solid Stone", "Mageweave Cloth", "Thorium Bar", "Runecloth", "Dense Stone",
+                    "Copper Tube", "Handful of Copper Bolts", "Bronze Tube", "Whirring Bronze Gizmo", "Mithril Tube", "Thorium Widget"],
+    "Tailoring": ["Linen Cloth", "Bolt of Linen Cloth", "Wool Cloth", "Bolt of Woolen Cloth", "Silk Cloth", "Bolt of Silk Cloth",
+                  "Mageweave Cloth", "Bolt of Mageweave", "Runecloth", "Bolt of Runecloth", "Coarse Thread", "Fine Thread",
+                  "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Gray Dye", "Red Dye", "Bleach", "Light Leather"],
+    "Leatherworking": ["Light Leather", "Light Hide", "Cured Light Hide", "Salt", "Medium Leather", "Medium Hide", "Cured Medium Hide",
+                       "Heavy Leather", "Heavy Hide", "Cured Heavy Hide", "Thick Leather", "Thick Hide", "Cured Thick Hide",
+                       "Rugged Leather", "Rugged Hide", "Cured Rugged Hide", "Coarse Thread", "Fine Thread", "Silken Thread", "Rune Thread", "Gray Dye"],
+    "Alchemy": ["Peacebloom", "Silverleaf", "Empty Vial", "Briarthorn", "Bruiseweed", "Mageroyal", "Leaded Vial", "Liferoot",
+                "Kingsblood", "Goldthorn", "Khadgar's Whisker", "Sungrass", "Wild Steelbloom", "Stranglekelp", "Crystal Vial",
+                "Dreamfoil", "Golden Sansam", "Blindweed", "Swiftthistle", "Earthroot"],
+    "Enchanting": ["Strange Dust", "Lesser Magic Essence", "Greater Magic Essence", "Soul Dust", "Lesser Astral Essence",
+                   "Greater Astral Essence", "Vision Dust", "Lesser Mystic Essence", "Greater Mystic Essence", "Dream Dust",
+                   "Lesser Nether Essence", "Greater Nether Essence", "Illusion Dust", "Small Glimmering Shard", "Large Glimmering Shard",
+                   "Small Glowing Shard", "Large Glowing Shard", "Small Radiant Shard", "Large Radiant Shard"],
+    "Cooking": ["Mild Spices", "Soothing Spices", "Hot Spices", "Small Egg", "Raptor Egg", "Giant Egg", "Stringy Wolf Meat",
+                "Boar Ribs", "Mystery Meat", "Big Bear Meat", "Raptor Flesh", "Tender Wolf Meat", "Chunk of Boar Meat", "Lean Wolf Flank"],
+    "First Aid": ["Linen Cloth", "Wool Cloth", "Silk Cloth", "Mageweave Cloth", "Runecloth"],
+}
+# levelling mats that ALSO have real use at 60 (raids, bags, endgame enchants/potions): flagged "mixed", not "main"
+ENDGAME_TOO = {"Runecloth", "Bolt of Runecloth", "Thorium Bar", "Dense Stone", "Illusion Dust", "Large Brilliant Shard",
+               "Dreamfoil", "Golden Sansam", "Rugged Leather", "Truesilver Bar", "Kingsblood", "Goldthorn", "Khadgar's Whisker",
+               "Crystal Vial", "Mithril Bar", "Thick Leather", "Large Radiant Shard", "Hot Spices", "Soothing Spices"}
+LEVELLING_PROFS = {}
+for _prof, _items in LEVELLING.items():
+    for _it in _items:
+        LEVELLING_PROFS.setdefault(_it, []).append(_prof)
 SKIP = {"SEASON OF DISCOVERY"}
 
 
@@ -123,10 +161,17 @@ def build():
         if own_cons and (price.get(name) or 0) >= 2000:
             own = 6.0 * tier(price.get(name))  # a raid consumable is its own steady demand
         raw[name] = own + total.get(name, 0.0)
+        lev = None
+        if name in LEVELLING_PROFS:
+            lev = "mixed" if (name in ENDGAME_TOO or own_cons) else "main"
+            # main: most of the demand is skill-ups, so the recipe count overstates lasting demand
+            raw[name] *= 0.8 if lev == "mixed" else 0.35
         d = detail.get(name, {"recipes": 0, "consumable_recipes": 0, "endgame_consumable_recipes": 0, "weight_consumable": 0.0, "weight_gear": 0.0, "top": []})
         wc, wg = d["weight_consumable"], d["weight_gear"]
         if own_cons and (price.get(name) or 0) >= 2000:
             cls = "Raid consumable"
+        elif lev == "main":
+            cls = "Profession levelling"
         elif raw[name] >= 3 and wc >= wg and d["endgame_consumable_recipes"] > 0:
             cls = "Raid supply chain"
         elif raw[name] >= 3 and wg > wc:
@@ -138,7 +183,8 @@ def build():
         out[name] = {"class": cls, "raw": round(raw[name], 2), "recipes": d["recipes"], "consumable_recipes": d["consumable_recipes"],
                      "endgame_consumable_recipes": d["endgame_consumable_recipes"],
                      "repeat_share": round(wc / (wc + wg), 2) if wc + wg else (1.0 if own_cons else 0.0),
-                     "top_uses": [n for _, n in sorted(d["top"], reverse=True)[:5]], "consumable_itself": own_cons}
+                     "top_uses": [n for _, n in sorted(d["top"], reverse=True)[:5]], "consumable_itself": own_cons,
+                     "levelling": lev, "levelling_profs": LEVELLING_PROFS.get(name, [])}
     ranked = sorted(raw.values())
     for name, v in out.items():
         below = sum(1 for x in ranked if x < raw[name])

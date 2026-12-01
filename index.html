@@ -1709,14 +1709,17 @@ let SU = null, SU_SHOW = '', SU_OPEN = new Set();
 async function loadSetups() {
   const get = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
   const getT = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.text() : null; } catch { return null; } };
-  const [now, live, wl] = await Promise.all([get('data/live/setups_now.json'), get('data/live/summary.json'), getT('data/live/watch_log.csv')]);
-  return now ? {now, live, wl} : null;
+  const [now, live, wl, usage] = await Promise.all([get('data/live/setups_now.json'), get('data/live/summary.json'), getT('data/live/watch_log.csv'), get('data/lab/usage.json')]);
+  return now ? {now, live, wl, usage: usage || {}} : null;
 }
 async function drawSetups() {
   SU = SU || await loadSetups();
   const body = $('#suBody');
   if (!SU) { body.innerHTML = '<p class="empty">Setups appear after the next hourly snapshot.</p>'; return; }
-  const {now, live, wl} = SU;
+  const {now, live, wl, usage} = SU;
+  // owner: be careful with profession-levelling mats (bursty demand that fades as people hit 300)
+  const levTag = n => { const v = usage[n]; if (!v || !v.levelling) return null;
+    return mk('span', {class: 'tag watch', title: (v.levelling === 'main' ? 'Mostly bought to level ' : 'Also bought to level ') + (v.levelling_profs || []).join(', ') + '. That demand comes in waves and fades as people reach 300.'}, v.levelling === 'main' ? 'Levelling mat' : 'Partly levelling'); };
   // each bot's own watchlist
   const grid = $('#bwGrid'); grid.innerHTML = '';
   const names = Object.keys(now.bot_watch || {});
@@ -1730,7 +1733,7 @@ async function drawSetups() {
     for (const r of bw.items) {
       const hrs = Math.max(0, Math.round((Date.parse(now.updated) - Date.parse(r.since)) / 3600e3));
       const li = mk('li', {},
-        mk('span', {class: 'it'}, r.item),
+        mk('span', {class: 'it'}, r.item, levTag(r.item) ? ' ' : '', levTag(r.item) || ''),
         mk('span', {class: 'tag ' + (r.status === 'Ready' ? 'setup' : r.status === 'Holding' ? 'hold' : 'watch')}, r.status),
         mk('span', {class: 'bar'}, mk('i', {style: 'width:' + Math.round(r.met / r.total * 100) + '%'})),
         mk('span', {class: 'mi'}, `${r.met}/${r.total} checks · watched ${hrs ? hrs + 'h' : 'since this hour'}` + (r.status !== 'Holding' && r.missing && r.missing.length ? ' · missing: ' + r.missing.join('; ') : '')));
@@ -1883,11 +1886,11 @@ async function drawLab() {
   body.append(ft);
   // usage universes
   body.append(mk('h3', {class: 'subhead'}, 'Does item usage matter?'));
-  const un = {all: 'Every liquid item', usage60: 'Usage score 60+ (well-used reagents and consumables)', raidchain: 'Raid chain only (raid consumables + their ingredients)'};
+  const un = {all: 'Every liquid item', nolevelling: 'Every liquid item except profession-levelling mats', usage60: 'Usage score 60+ (well-used reagents and consumables)', raidchain: 'Raid chain only (raid consumables + their ingredients)'};
   body.append(simpleTable(['Where the strategies were allowed to buy', 'Median return', 'Profitable'], Object.entries(R.universes).map(([k, v]) => [un[k] || k, {v: fmtP(v.median_ret), cls: bsc(v.median_ret)}, Math.round(v.share_profitable * 100) + '%']), {left: [0]}));
   // top strategies
   const ctl = mk('div', {class: 'vctl'});
-  const us = mk('select', {'aria-label': 'Universe'}); [['', 'All universes'], ['all', 'Every liquid item'], ['usage60', 'Usage 60+'], ['raidchain', 'Raid chain']].forEach(([v, l]) => us.append(new Option(l, v))); us.value = LAB_U; us.onchange = () => { LAB_U = us.value; drawLab(); };
+  const us = mk('select', {'aria-label': 'Universe'}); [['', 'All universes'], ['all', 'Every liquid item'], ['nolevelling', 'No levelling mats'], ['usage60', 'Usage 60+'], ['raidchain', 'Raid chain']].forEach(([v, l]) => us.append(new Option(l, v))); us.value = LAB_U; us.onchange = () => { LAB_U = us.value; drawLab(); };
   ctl.append(mk('span', {}, LAB_FAM ? 'Family: ' + (famNames[LAB_FAM] || LAB_FAM) : 'All families'), mk('label', {}, 'Universe ', us));
   if (LAB_FAM) { const clr = mk('button', {type: 'button'}, 'Clear family'); clr.onclick = () => { LAB_FAM = ''; drawLab(); }; ctl.append(clr); }
   body.append(mk('h3', {class: 'subhead'}, 'Most consistent strategies'), mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Ranked by the worse of the two halves of the window (a strategy has to work in both), 4+ closed trades.'), ctl);
@@ -1913,7 +1916,7 @@ async function drawLab() {
   const drawU = () => { const q = uq.value.trim().toLowerCase();
     const list = Object.entries(LAB.usage).filter(([n, v]) => v.class !== 'Little use' && (!q || n.toLowerCase().includes(q))).sort((a, b) => b[1].usage_score - a[1].usage_score).slice(0, 60);
     uwrap.innerHTML = ''; uwrap.append(simpleTable(['Item', 'Class', 'Score', 'Recipes', 'Used-up products', 'Repeat demand', 'Main uses'],
-      list.map(([n, v]) => [n, v.class, v.usage_score, v.recipes, v.consumable_recipes, Math.round((v.repeat_share || 0) * 100) + '%', (v.top_uses || []).filter(Boolean).slice(0, 3).join(', ') || (v.consumable_itself ? 'Used up itself' : '–')]),
+      list.map(([n, v]) => [n, v.class + (v.levelling === 'mixed' ? ' · also levelling' : ''), v.usage_score, v.recipes, v.consumable_recipes, Math.round((v.repeat_share || 0) * 100) + '%', (v.top_uses || []).filter(Boolean).slice(0, 3).join(', ') || (v.consumable_itself ? 'Used up itself' : '–')]),
       {left: [0, 1, 6], maxh: '420px'})); };
   uq.oninput = drawU; body.append(uq, uwrap); drawU();
 }

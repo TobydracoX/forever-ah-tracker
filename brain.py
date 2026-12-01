@@ -746,6 +746,9 @@ def run_test_bot(bot, spec, feats, flows, books, series, t, log, usage):
         fl = flows.get(item)
         if fl is None or not lab.in_universe(item, spec.get("universe", "all"), usage) or not lab.base_ok(f, fl):
             continue
+        # owner: be careful with items mostly bought to level professions (bursty demand that fades)
+        if spec.get("avoid_levelling", True) and usage.get(item, {}).get("levelling") == "main":
+            continue
         p["_item"] = item
         checks, strength = lab.own_checks(fam, p, f, fl, t)
         met = sum(checks)

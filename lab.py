@@ -140,6 +140,8 @@ def in_universe(item, u, usage):
         return info.get("usage_score", 0) >= 60
     if u == "raidchain":
         return info.get("class") in ("Raid consumable", "Raid supply chain")
+    if u == "nolevelling":  # owner: be careful with profession-levelling mats (bursty, fading demand)
+        return info.get("levelling") != "main"
     return True
 
 
@@ -362,7 +364,7 @@ def main():
     print(f"prepared {len(T)} snapshots in {time.time() - t0:.0f}s", flush=True)
     rows = []
     g = grid()
-    universes = ("all", "usage60", "raidchain")
+    universes = ("all", "nolevelling", "usage60", "raidchain")
     total = len(g) * len(universes)
     n = 0
     for fam, p, ex in g:
