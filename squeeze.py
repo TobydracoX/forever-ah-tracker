@@ -34,6 +34,32 @@ MIN_LISTINGS = 10       # usual number of auctions: below this the book is alway
 SKIP_CLASSES = {"Recipe", "Quest", "Armor", "Weapon", "Key", "Container", "Quiver", "Projectile"}
 
 
+def kind_of(name, cls, usage):
+    """Short label for what an item is (owner: show if it's a quest item, scroll, levelling mat...)."""
+    v = usage.get(name) or {}
+    n = name.lower()
+    if v.get("levelling") == "main":
+        return "Levelling mat"
+    if n.startswith("scroll of"):
+        return "Scroll"
+    if cls == "Quest" or "page " in n or n.startswith("waylaid crate"):
+        return "Quest / collectible"
+    lab = {"Raid consumable": "Raid consumable", "Raid supply chain": "Raid ingredient", "Levelling or low tier": "Low-tier crafting"}.get(v.get("class"))
+    if v.get("class") == "Endgame crafting":
+        lab = "High-end crafting" if v.get("raw", 0) >= 30 else "Gear crafting"
+    if lab:
+        return lab + (" · partly levelling" if v.get("levelling") == "mixed" else "")
+    if any(w in n for w in ("potion", "elixir", "flask")):
+        return "Potion / elixir"
+    if cls == "Consumable":
+        return "Food / drink" if any(w in n for w in ("meat", "steak", "fish", "bread", "cheese", "water", "rum", "ale", "wine", "brandy", "juice", "milk", "stew", "sausage", "filet", "chili", "jerky", "pie", "soup", "smoothie", "tea", "bourbon", "dumpling", "surprise", "ribs")) else "Consumable"
+    if cls == "Trade Goods":
+        return "Crafting mat"
+    if any(w in n for w in ("raw ", "meat", "egg", "flesh")):
+        return "Cooking mat"
+    return cls or "Other"
+
+
 def ts_of(path):
     return datetime.strptime(os.path.basename(path)[:20], "%Y-%m-%dT%H-%M-%SZ").replace(tzinfo=timezone.utc).timestamp()
 
@@ -114,6 +140,13 @@ def build():
     if not series:
         return None
     lad = ladder_now(end)
+    names = json.load(open(os.path.join(DATA, "market_items.json")))
+    names = names.get("items", names)
+    cls_of = {v.get("name"): v.get("class") for v in names.values() if v}
+    try:
+        usage = json.load(open(os.path.join(DATA, "lab", "usage.json")))
+    except Exception:
+        usage = {}
     lifted, unwinding, loaded = [], [], []
     for name, rows in series.items():
         rows.sort()
@@ -148,7 +181,7 @@ def build():
             daily = gone / max(1, (r7[-1][0] - r7[0][0]) / DAY)
             posted24 = posted_prev = None
         eps = episodes(rows, flo)
-        base = {"item": name, "floor": f_now, "median24": int(med24), "median7": int(med7), "listed": last[4], "auctions": last[5],
+        base = {"item": name, "kind": kind_of(name, cls_of.get(name), usage), "floor": f_now, "median24": int(med24), "median7": int(med7), "listed": last[4], "auctions": last[5],
                 "daily": round(daily), "squeezes7": len([e for e in eps if e["ts"] >= iso(end - 7 * DAY)]), "episodes": eps[-5:],
                 "tracked": bool(fl)}
         if posted24 is not None:

@@ -17,10 +17,18 @@ prices, supply and full order books, and publishes a dashboard.
 - Market tracked: **US · Normal (PvE) ruleset · Alliance** auction house **#111**
 
 ## Owner context
-- Hunter, Alliance, US Normal. Level ~37 (Nov 26). Herbalism 225 + Skinning; plans to
-  drop Skinning for Alchemy and run Transmute: Arcanite at 275 (recipe 5g, Alchemist
-  Pestlezugg, Gadgetzan). Limited play time. Interested in raid consumables, scarce materials,
-  and supply/volume-based trading.
+- Hunter, Alliance, US Normal. Level 40 with the mount (1 Dec). Herbalism 225 + Skinning; had
+  planned Alchemy + Transmute: Arcanite at 275 (recipe 5g, Alchemist Pestlezugg, Gadgetzan) but
+  decided not to rush transmutes before the raids. Limited play time. Interested in raid
+  consumables, scarce materials, and supply/volume-based trading.
+- **Trading style (1 Dec):** quick flips and repeat, not holding thin items for multi-gold prices;
+  plays squeezes on thin items (Black Pearl, +10g 81s) and holds raid consumables into raid week.
+  Real trades and open positions are in the **Trade log** (`data/journal/trades.json`,
+  `notes/trade_journal.md`): holding 23 Elixir of the Sages @ 42s 77c, 15 Elixir of the Mongoose
+  @ 78s 67c (5 @ 74s + 10 @ 81s), 5 Major Mana Potion @ 1g 15s. Update them when the owner buys or
+  sells. Asked about TradeSkillMaster: advised skipping it for now (steep setup, edge is speed at
+  the AH, limited playtime); Auctionator if anything, plus Squeeze watch to know when to log in.
+  A friend also trades (Burning Charm squeeze, below).
 - Prefers small, checkable steps; wants data kept forever; dashboard kept uncluttered
   (extra items tracked in the background, not shown).
 - Timezone: America/Halifax (UTC−4). Talk to them in local time.
@@ -35,8 +43,8 @@ prices, supply and full order books, and publishes a dashboard.
 2. **Workflow:** `.github/workflows/collect.yml` runs `python collect.py` (standard library
    only) with secrets `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET`, then commits `data/`
    as "price-bot" with message `Prices <UTC time>`.
-3. **Snapshots:** Blizzard publishes a new auction snapshot about once an hour, usually
-   around **:26 UTC**, and it arrives ~1 hour stale. Each snapshot is stamped with
+3. **Snapshots:** Blizzard publishes a new auction snapshot about once an hour, at about
+   **:26 UTC** until 1 Dec and about **:04 UTC** since 1 Dec 13:04 UTC; it arrives ~1 hour stale. Each snapshot is stamped with
    Blizzard's `Last-Modified` time; if it was already recorded, the run saves nothing
    (so extra runs are harmless). Expect one new snapshot per hour, normally picked up by
    the :53 run.
@@ -156,7 +164,7 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
 
 ## Dashboard sections (index.html)
 Layout (Dec 1): sticky header with **tabs** (Market, Trading, Inventory, Playbook, News,
-Bots) and a **theme picker** (system, Light, Beige, Sage, Dark, Midnight; localStorage
+Watchlist (views: Watchlist, Squeeze watch), Trade log, Bots) and a **theme picker** (system, Light, Beige, Sage, Dark, Midnight; localStorage
 `ah-theme`, set on `<html data-theme>`). Each tab shows one view at a time, chosen from a **View**
 dropdown (plus "Show all on this page"); views are defined in `VIEWS` in index.html and
 a card can appear in several (Market → Big movers shows Big movers with the Price and
@@ -288,9 +296,36 @@ before answering any "what's happening in the market" question.
     03:26; floor held ≈12s until ~10:00, then bled to 8–9s by 15:00–16:00 (913 listed). A much
     slower unwind than pearls (≈14 h vs 20 min) — the selling window above 4× cost was ~8 h,
     mostly overnight.
+  - **Who runs squeezes (1 Dec discussion):** mostly a few players doing a deliberate "market
+    reset" (buy out the cheap end of a thin book, relist high, sell to whoever needs it before
+    undercutters arrive; TSM makes it easy). Evidence: the pearl book at 15:04 cost only ~15g to
+    clear, and the same thin items squeeze repeatedly (Black Pearl 3× in 7 days). Some are natural
+    (a crafter needing 30–40 Red Dragonscale clears the book). Holders who lose anchor on the
+    peak; the price that matters is the pre-squeeze level where real buyers buy.
   - To learn: how far and how fast cascades go, and where they stop (back to the pre-squeeze
     floor?). Hourly snapshots can't see a 15-minute cascade; read the ladders before/after
     (number of sellers near the floor, posted units) and compare with the owner's notes.
+
+## Market notes from conversations (1 Dec 2026, numbers from the 16:04 Halifax snapshot)
+- **Raid consumable crowding** (listed now vs 7-day median; gone ÷ posted 24h, comparison only):
+  least crowded Elixir of the Sages (1.1×, 0.67), Arcane Elixir (0.7×, 0.64), Major Mana (0.7×,
+  0.59), Superior Mana (0.7×, 0.59), Mighty Rage / Major Spellblasting (0.1–0.2×, thin); middle
+  Mongoose (0.9×, 0.44), Major Healing (1.0×, 0.55); piling up Elixir of Brute Force (2.2×, 0.09),
+  Greater Nature Protection (2.7×, 0.09), Limited Invulnerability (3.6×), Greater Agility (3.2×),
+  Greater Intellect (3.7×), Gift of Arthas (2.9×), Smoked Desert Dumplings (6.6×). Bag stockpiles
+  are invisible until listed: watch posting jump Dec 5–7. Owner's thesis: niche consumables are
+  stockpiled less than mana/healing.
+- **Raid use per player:** Major Mana most per player (2-min cooldown, healers/casters, several
+  per boss); Mongoose widest buyer base (1h, 2–4 per raid night: hunters, rogues, warriors,
+  ferals; ~1,850 gone/day); Sages fewest (some casters/healers; ~340/day). Sages sellers look like
+  a handful of alchemists posting small stacks at round prices in bursts (recipe believed to be a
+  world drop); Mongoose has bigger stacks over 25 price levels.
+- **Item utilities discussed:** Dark Iron Bar = best utility (28 recipes: Sulfuron Hammer, Dark Iron
+  fire-resistance plate, Fiery Chain, Flame Reflector, bombs; Black Forge only) but only ~6 auctions,
+  few sellers; Black Vitriol = Philosopher's/Alchemist's Stone only (one-time); Shadow Oil = mostly
+  levelling, raid use only via Greater Shadow Protection; Red Dragonscale = endgame leatherworking,
+  30–40 per craft, lumpy demand; Black Pearl = mostly levelling gear + Runed Truesilver Rod;
+  Mightfish Steak = stamina raid food, sellers posting ~3× what's bought, supply elastic (fishing).
 
 ## Bot liquidity rules (owner's requirement, 1 Dec 2026)
 Every simulated bot trade must be one the real market could fill, even though no real
@@ -349,7 +384,7 @@ Dry run on 28 Nov – 1 Dec (not real results): A +37% (unsold), B +40%, C +3%, 
 
 **Test bots** (config `test_bots`, state `ls["test_bots"]`, run by `run_test_bot` with `lab.py`'s
 checks/exits; same liquidity + house rules + watch-before-buy; 25g each; created 1 Dec 07:26 UTC;
-shown under "Test bots" in Bots → Live trading; Bots A–D untouched):
+shown in Bots → "Test bots (lab strategies)" view; Bots A–D untouched):
 Test 1 Wall breaker (raid chain: wall clears < 4h, sell-through rising, price ≤ 7d avg paid;
 +10% / −8% / 2d), Test 2 Low supply (raid chain: days of supply ≤ 0.15, listings ≤ usual,
 sell-through ≥ 40%; +10/−10/3d), Test 3 Confluence (raid chain: ≥ 3 of 6 lab families agree;
@@ -442,3 +477,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Trade log top: portfolio tiles (invested now, value at floor, if sold now after cut, unrealized, realized, total P/L); open positions keep a `buys` list and avg_cost is recomputed from it; the tab refetches trades.json each time it's opened.
 - 2026-12-01: Squeeze watch (`squeeze.py`, `data/live/squeeze.json`, Watchlist → Squeeze watch view): lifted now / unwinding / loaded across the whole market.
 - 2026-12-01: Squeeze watch: Loaded list first, Total supply column (units listed / auctions).
+- 2026-12-01: Squeeze watch shows what each item is (`kind` in squeeze.json: raid consumable/ingredient, high-end/gear/low-tier crafting, levelling mat, scroll, quest/collectible, potion, food, consumable, crafting mat). CLAUDE.md caught up: owner context (level 40, trading style, positions, TSM advice), snapshot time now ~:04 UTC, tab list, squeeze notes, market notes from the 1 Dec conversation.
