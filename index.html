@@ -202,6 +202,9 @@ html[data-page="tradelog"]{--pa:#c98a1b;--pa2:var(--s2)}
 .tl-trade{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--pa) 10%,var(--surface)),var(--surface) 60%)}
 .tl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tl-head h3{margin:0;font-size:18px}
+.iteminfo{margin:8px 0 2px;font-size:13px;line-height:1.5;color:var(--text2)}
+.iteminfo .ik{display:inline-block;font-weight:600;font-size:12px;padding:1px 9px;border-radius:999px;margin-right:6px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.iteminfo b{color:var(--text)}
 .tl-head::-webkit-details-marker{display:none}
 .tl-caret{display:inline-block;transition:transform .15s;color:var(--text2)}
 details[open]>.tl-head .tl-caret{transform:rotate(90deg)}
@@ -324,6 +327,7 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
         <button data-r="1">24h</button><button data-r="7" class="on">7d</button><button data-r="30">30d</button><button data-r="0">All</button>
       </div>
     </div>
+    <div id="itemInfo" class="iteminfo"></div>
     <div class="tilegroup"><div class="tg-l">Price</div><div class="tiles">
       <div class="tile"><div class="l">Lowest buyout</div><div class="v" id="tMin">–</div></div>
       <div class="tile"><div class="l">Median now</div><div class="v" id="tMed">–</div></div>
@@ -450,6 +454,13 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     <h3 class="subhead">Logged setups and how they played out</h3>
     <p class="sub" style="margin:2px 0 0">Every new setup is logged with its numbers, whether a bot took it, and the price 24h and 72h later. Once there are enough of them, similar setups get graded by how they turned out.</p>
     <div id="suLog"></div>
+  </div>
+
+  <div class="card" id="vpCard" data-fold="vp" data-page="market">
+    <div class="card-head"><h2>Volume profile</h2></div>
+    <p class="sub" style="margin:0">Units bought at each price for the item and time range picked above (like a fixed-range volume profile). Darker bars = the value area where 70% of buying happened; the darkest = most traded price. Each hour's buying is placed at that hour's starting floor; "bought" includes pulled listings.</p>
+    <div class="chart" style="height:300px;margin-top:8px"><canvas id="vpMain" role="img" aria-label="Volume profile: units bought at each price"></canvas></div>
+    <div id="vpMainNote" class="livestats" style="margin-top:8px"></div>
   </div>
 
   <div class="card" id="squeezeCard" data-fold="squeeze" data-page="watchlist">
@@ -744,7 +755,29 @@ function axis(from, to) {
     ticks: {color: css('--muted'), maxTicksLimit: 7, callback: v => (RANGE === 1 || to - from < 2 * DAY) ? new Date(v).toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'}) : fmtDate(v)}};
 }
 
+let ITEMINFO = null;
+async function drawItemInfo() {
+  const el = $('#itemInfo'); if (!el) return;
+  if (!ITEMINFO) { try { const r = await fetch('data/lab/item_info.json'); ITEMINFO = r.ok ? await r.json() : {}; } catch { ITEMINFO = {}; } }
+  const name = CUR, v = ITEMINFO[name]; el.innerHTML = '';
+  if (!v) { el.append('No description for this item yet.'); return; }
+  const kcls = /^Raid/.test(v.k) ? 'var(--good)' : /^High-end/.test(v.k) ? 'var(--s1)' : /Levelling|Quest|Scroll/.test(v.k) ? 'var(--warn)' : 'var(--text2)';
+  el.append(mk('span', {class: 'ik', style: 'color:' + kcls}, v.k));
+  const parts = [];
+  if (v.c) parts.push(v.c + '.');
+  if (v.m) parts.push(`Made by ${v.m[0]} (${v.m[1]}) from ${v.m[2].map(([n, q]) => q + ' ' + n).join(', ')}.` + (v.cu ? ' Used up when used, so buyers come back.' : ''));
+  if (v.u) { const by = Object.entries(v.by).sort((a, b) => b[1] - a[1]).map(([p, n]) => p + ' ' + n).join(', ');
+    parts.push(`Used in ${v.u} recipe${v.u === 1 ? '' : 's'} (${by})` + (v.uc ? `, ${v.uc} of them used-up products (potions, food, oils…)` : ', none of them used up') + '.');
+    if (v.top && v.top.length) parts.push('Main uses: ' + v.top.join(', ') + '.'); }
+  else if (!v.m) parts.push('Not used in any recipe.');
+  if (v.lv) parts.push((v.lv[0] === 'main' ? 'Mostly bought to level ' : 'Also bought to level ') + v.lv[1].join(', ') + ': that demand comes in waves and fades as people reach 300.');
+  if (v.s != null) parts.push(`Usage score ${v.s}/100.`);
+  el.append(parts.join(' '));
+}
+function drawMainVP() { if (CUR && $('#vpMain')) renderVP(CUR, RANGE, $('#vpMain'), $('#vpMainNote'), VPM, 'main'); }
 function draw() {
+  try { drawItemInfo(); } catch {}
+  if (document.querySelector('[data-fold="vp"].shown')) try { drawMainVP(); } catch {}
   const s = stats(CUR);
   drawFavBtn();
   const cc = catOf(CUR); $('#curCat').innerHTML = ''; if (cc) { $('#curCat').append(dotEl(cc), document.createTextNode(cc)); }
@@ -1608,9 +1641,9 @@ const PAGES = [
 ];
 // Each view lists the cards it shows (a card can appear in several views).
 const VIEWS = {
-  market: [{id: 'bigmovers', name: 'Big movers', cards: ['bigmovers', 'chart', 'book']}, {id: 'chart', name: 'Price and supply', cards: ['chart']},
+  market: [{id: 'bigmovers', name: 'Big movers', cards: ['bigmovers', 'chart', 'vp']}, {id: 'chart', name: 'Price and supply', cards: ['chart', 'vp']},
            {id: 'book', name: 'Order book', cards: ['book']}, {id: 'volume', name: 'Volume: units listed', cards: ['volume']}, {id: 'items', name: 'All items', cards: ['items']}],
-  trading: [{id: 'chart', name: 'Price and supply', cards: ['chart']}, {id: 'craft', name: 'Craft or buy', cards: ['craft']}],
+  trading: [{id: 'chart', name: 'Price and supply', cards: ['chart', 'vp']}, {id: 'craft', name: 'Craft or buy', cards: ['craft']}],
   inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
@@ -1625,6 +1658,7 @@ function afterShow(card) {
   if (f === 'book') paintBook();
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
   if (f === 'squeeze') drawSqueeze();
+  if (f === 'vp') drawMainVP();
   if (f === 'tradelog') { TL = null; drawTradeLog(); }  // refetch so new trades show without a page reload
   if (f === 'live' || f === 'tests') Object.values(LIVE_CHARTS).forEach(c => c.resize());
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); fc && fc.resize(); }
@@ -1717,13 +1751,16 @@ async function drawSqueeze() {
 // ---------- volume profile (owner: "like FRVP") ----------
 // Units bought between two snapshots came off the book that stood at the start of that hour, so each hour's
 // bought units are placed at the previous snapshot's depth floor. "Bought" = units gone (bought or pulled).
-async function drawVP() {
-  const name = QC.name, rows = DATA[name] || []; if (rows.length < 3) return;
-  const end = rows[rows.length - 1].t, from = Math.max(rows[0].t, QC.days ? end - QC.days * DAY : rows[0].t);
+function drawVP() { return renderVP(QC.name, QC.days, $('#qcVP'), $('#qcVPnote'), QC, 'vp'); }
+const VPM = {};
+async function renderVP(name, days, canvas, note, holder, key) {
+  const rows = DATA[name] || [];
+  if (holder[key]) { holder[key].destroy(); holder[key] = null; }
+  note.innerHTML = '';
+  if (rows.length < 3) { note.append(mk('div', {class: 'sub'}, 'Not enough history yet.')); return; }
+  const end = rows[rows.length - 1].t, from = Math.max(rows[0].t, days ? end - days * DAY : rows[0].t);
   const pts = [];
   for (let i = 1; i < rows.length; i++) { const r = rows[i], pr = rows[i - 1]; if (r.t < from || !(r.sold > 0)) continue; const px = pr.pf ?? pr.min; if (px) pts.push([px, r.sold]); }
-  const note = $('#qcVPnote'); note.innerHTML = '';
-  if (QC.vp) { QC.vp.destroy(); QC.vp = null; }
   if (pts.length < 3) { note.append(mk('div', {class: 'sub'}, 'Not enough buying in this range for a profile.')); return; }
   // bins between the 2nd and 98th percentile of traded prices (spikes go into the end bins)
   const ps = pts.map(p => p[0]).sort((a, b) => a - b), q = f => ps[Math.min(ps.length - 1, Math.max(0, Math.round(f * (ps.length - 1))))];
@@ -1743,7 +1780,9 @@ async function drawVP() {
   const fB = binOf(floorNow), cB = held ? binOf(held.avg_cost) : null;
   const c1 = css('--s1'), mute = css('--muted'), tx = css('--text2'), c2 = css('--s2'), c3 = css('--s3');
   const idx = [...Array(NB).keys()].reverse(); // highest price on top
-  QC.vp = new Chart($('#qcVP'), {type: 'bar', data: {labels: idx.map(i => money(Math.round(mid(i)))), datasets: [{data: idx.map(i => bins[i]),
+  if (holder[key]) holder[key].destroy();
+  note.innerHTML = '';
+  holder[key] = new Chart(canvas, {type: 'bar', data: {labels: idx.map(i => money(Math.round(mid(i)))), datasets: [{data: idx.map(i => bins[i]),
       backgroundColor: idx.map(i => i === poc ? c1 : i >= a && i <= b ? c1 + 'a6' : mute + '55'), borderRadius: 4, borderSkipped: 'start', barPercentage: 0.9, categoryPercentage: 1}]},
     options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
       plugins: {legend: {display: false}, tooltip: {callbacks: {title: it => { const i = idx[it[0].dataIndex]; return money(Math.round(lo + i * step)) + ' – ' + money(Math.round(lo + (i + 1) * step)); },

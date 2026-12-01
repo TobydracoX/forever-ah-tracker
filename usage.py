@@ -192,11 +192,59 @@ def build():
     return out
 
 
+def build_info(u=None):
+    """Short 'what is this item' facts for every non-gear item seen on the AH (dashboard: Price and supply).
+    Writes data/lab/item_info.json: kind label, item class, what makes it, what it's used in."""
+    import squeeze
+    u = u if u is not None else json.load(open("data/lab/usage.json"))
+    names = json.load(open("data/market_items.json"))
+    names = names.get("items", names)
+    cls_of = {v.get("name"): v.get("class") for v in names.values() if v and v.get("name")}
+    recs = json.load(open("data/recipes.json"))
+    recs = recs if isinstance(recs, list) else list(recs.values())
+    recs = [r for r in recs if r["category"] not in SKIP and not r["profession"].startswith("Test")]
+    made, used = {}, defaultdict(list)
+    for r in recs:
+        made.setdefault(r["crafted"], r)
+        for g in r["reagents"]:
+            used[g["name"]].append(r)
+    want = {n for n, c in cls_of.items() if c not in ("Armor", "Weapon")} | set(u)
+    out = {}
+    for n in sorted(want):
+        v = u.get(n, {})
+        uses = used.get(n, [])
+        by = defaultdict(int)
+        for r in uses:
+            by[r["profession"]] += 1
+        cons = [r["crafted"] for r in uses if is_consumable(r)]
+        top = v.get("top_uses") or []
+        top = [x for x in top if x][:5] or list(dict.fromkeys(cons + [r["crafted"] for r in uses]))[:5]
+        mr = made.get(n)
+        e = {"k": squeeze.kind_of(n, cls_of.get(n), u), "c": cls_of.get(n)}
+        if mr:
+            e["m"] = [mr["profession"], mr["category"], [[g["name"], g["qty"]] for g in mr["reagents"]]]
+            e["cu"] = is_consumable(mr)
+        if uses:
+            e["u"] = len(uses)
+            e["uc"] = len(cons)
+            e["by"] = dict(by)
+            e["top"] = top
+        if v.get("levelling"):
+            e["lv"] = [v["levelling"], v.get("levelling_profs", [])]
+        if v:
+            e["s"] = v.get("usage_score")
+        out[n] = e
+    with open("data/lab/item_info.json", "w") as fh:
+        json.dump(out, fh, separators=(",", ":"))
+    return out
+
+
 if __name__ == "__main__":
     u = build()
     os.makedirs("data/lab", exist_ok=True)
     with open("data/lab/usage.json", "w") as fh:
         json.dump(u, fh, indent=1, sort_keys=True)
+    build_info(u)
     from collections import Counter
     print(Counter(v["class"] for v in u.values()))
     for n in ["Dreamfoil", "Frilled Lichen", "Heart of Fire", "Elixir of the Mongoose", "Dark Iron Bar", "Peacebloom", "Black Lotus", "Arcanite Bar", "Mightfish Steak", "Swiftthistle"]:

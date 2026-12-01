@@ -848,6 +848,10 @@ def load_usage():
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as fh:
                 json.dump(u, fh, indent=1, sort_keys=True)
+            try:
+                usage_mod.build_info(u)  # 'what is this item' facts for the Price and supply chart
+            except Exception as e:
+                print("item info failed:", e)
             return u
         return json.load(open(path))
     except Exception as e:
