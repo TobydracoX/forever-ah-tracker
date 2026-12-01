@@ -576,6 +576,9 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
       <div class="chart" style="height:260px"><canvas id="qcPrice" role="img" aria-label="Price history"></canvas></div>
       <p class="sub" style="margin-top:10px">Units listed (bars: units bought each hour)</p>
       <div class="chart small" style="height:130px"><canvas id="qcQty" role="img" aria-label="Units listed and bought"></canvas></div>
+      <p class="sub" style="margin-top:12px"><b>Volume profile</b>: units bought at each price over the range above (like a fixed-range volume profile). Darker bars = the value area where 70% of buying happened; the darkest = most traded price.</p>
+      <div class="chart" style="height:280px"><canvas id="qcVP" role="img" aria-label="Volume profile: units bought at each price"></canvas></div>
+      <div id="qcVPnote" class="livestats" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -1670,6 +1673,52 @@ function redrawAll() {
   try { drawTradeLog(); } catch {}
 }
 
+// ---------- volume profile (owner: "like FRVP") ----------
+// Units bought between two snapshots came off the book that stood at the start of that hour, so each hour's
+// bought units are placed at the previous snapshot's depth floor. "Bought" = units gone (bought or pulled).
+async function drawVP() {
+  const name = QC.name, rows = DATA[name] || []; if (rows.length < 3) return;
+  const end = rows[rows.length - 1].t, from = Math.max(rows[0].t, QC.days ? end - QC.days * DAY : rows[0].t);
+  const pts = [];
+  for (let i = 1; i < rows.length; i++) { const r = rows[i], pr = rows[i - 1]; if (r.t < from || !(r.sold > 0)) continue; const px = pr.pf ?? pr.min; if (px) pts.push([px, r.sold]); }
+  const note = $('#qcVPnote'); note.innerHTML = '';
+  if (QC.vp) { QC.vp.destroy(); QC.vp = null; }
+  if (pts.length < 3) { note.append(mk('div', {class: 'sub'}, 'Not enough buying in this range for a profile.')); return; }
+  // bins between the 2nd and 98th percentile of traded prices (spikes go into the end bins)
+  const ps = pts.map(p => p[0]).sort((a, b) => a - b), q = f => ps[Math.min(ps.length - 1, Math.max(0, Math.round(f * (ps.length - 1))))];
+  let lo = q(0.02), hi = q(0.98); if (hi <= lo) { hi = lo * 1.05 + 1; lo = lo * 0.95; }
+  const NB = 20, step = (hi - lo) / NB, bins = Array(NB).fill(0);
+  for (const [px, u] of pts) bins[Math.max(0, Math.min(NB - 1, Math.floor((px - lo) / step)))] += u;
+  const total = bins.reduce((a, b) => a + b, 0);
+  const poc = bins.indexOf(Math.max(...bins));
+  // value area: grow out from the POC until 70% of units are inside
+  let a = poc, b = poc, inVA = bins[poc];
+  while (inVA < 0.7 * total && (a > 0 || b < NB - 1)) { const up = b < NB - 1 ? bins[b + 1] : -1, dn = a > 0 ? bins[a - 1] : -1; if (up >= dn) inVA += bins[++b]; else inVA += bins[--a]; }
+  const mid = i => lo + (i + 0.5) * step;
+  const last = rows[rows.length - 1], floorNow = last.pf ?? last.min;
+  if (!TL) { try { const r = await fetch('data/journal/trades.json?v=' + Date.now()); TL = r.ok ? await r.json() : null; } catch {} }
+  const held = TL && TL.trades.find(t => t.status === 'Open' && t.item === name);
+  const binOf = v => v == null ? null : Math.max(0, Math.min(NB - 1, Math.floor((v - lo) / step)));
+  const fB = binOf(floorNow), cB = held ? binOf(held.avg_cost) : null;
+  const c1 = css('--s1'), mute = css('--muted'), tx = css('--text2'), c2 = css('--s2'), c3 = css('--s3');
+  const idx = [...Array(NB).keys()].reverse(); // highest price on top
+  QC.vp = new Chart($('#qcVP'), {type: 'bar', data: {labels: idx.map(i => money(Math.round(mid(i)))), datasets: [{data: idx.map(i => bins[i]),
+      backgroundColor: idx.map(i => i === poc ? c1 : i >= a && i <= b ? c1 + 'a6' : mute + '55'), borderRadius: 4, borderSkipped: 'start', barPercentage: 0.9, categoryPercentage: 1}]},
+    options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: {legend: {display: false}, tooltip: {callbacks: {title: it => { const i = idx[it[0].dataIndex]; return money(Math.round(lo + i * step)) + ' – ' + money(Math.round(lo + (i + 1) * step)); },
+        label: c => { const i = idx[c.dataIndex]; return ' ' + Math.round(bins[i]).toLocaleString() + ' units (' + Math.round(bins[i] / total * 100) + '%)' + (i === poc ? ' · most traded' : '') + (i === fB ? ' · floor now' : '') + (i === cB ? ' · your cost' : ''); }}}},
+      scales: {x: {ticks: {color: tx}, grid: {color: css('--grid')}, title: {display: true, text: 'Units bought', color: tx}},
+        y: {grid: {display: false}, ticks: {color: c => { const i = idx[c.index]; return i === fB ? c2 : i === cB ? c3 : tx; }, font: c => { const i = idx[c.index]; return {size: 11, weight: i === fB || i === cB || i === poc ? '700' : '400'}; },
+          callback: (v, k) => { const i = idx[k]; return money(Math.round(mid(i))) + (i === fB ? '  ◀ floor' : '') + (i === cB ? '  ◀ you' : ''); }}}}}});
+  const tile = (l, v, cls) => note.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  tile('Most traded price', '≈' + money(Math.round(mid(poc))));
+  tile('Value area (70%)', money(Math.round(lo + a * step)) + ' – ' + money(Math.round(lo + (b + 1) * step)));
+  const where = v => v < lo + a * step ? 'below' : v > lo + (b + 1) * step ? 'above' : 'inside';
+  tile('Floor now', money(floorNow) + ' · ' + where(floorNow) + ' value area');
+  if (held) tile('Your cost', money(held.avg_cost) + ' · ' + where(held.avg_cost) + ' value area');
+  tile('Units in range', Math.round(total).toLocaleString());
+}
+
 // ---------- trade log (owner's real trades, data/journal/trades.json) ----------
 const TL_CHARTS = {};
 let TL = null, TL_SEL = '', TL_PLAY = '', TL_OPEN = new Set();
@@ -2132,7 +2181,8 @@ async function openQuick(name) {
   QC.name = name; $('#qc').hidden = false; document.body.style.overflow = 'hidden'; drawQuick();
 }
 function closeQuick() { $('#qc').hidden = true; document.body.style.overflow = ''; }
-function drawQuick() {
+function drawQuick() { drawQuickMain(); try { drawVP(); } catch (e) { console.log('vp', e); } }
+function drawQuickMain() {
   const name = QC.name, rows = DATA[name] || []; if (!rows.length) return;
   $('#qcTitle').textContent = name;
   const cc = catOf(name); $('#qcCat').innerHTML = ''; if (cc) $('#qcCat').append(dotEl(cc), document.createTextNode(cc));
