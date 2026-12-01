@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { const t = localStorage.getItem('ah-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <title>WoW Forever AH tracker</title>
 <style>
 :root{color-scheme:light;--bg:#f5f5f3;--surface:#ffffff;--raised:#fafaf8;--text:#1a1a19;--text2:#5c5b57;--muted:#8b8a84;--border:rgba(15,15,15,.09);--border2:rgba(15,15,15,.16);--grid:#ecebe6;--accent:#2a78d6;--s1:#2a78d6;--s2:#eb6834;--s3:#1a9a8a;--s4:#8a5cd1;--good:#0a8a0a;--warn:#b77900;--bad:#d03b3b;--chip:#eaf2fc;--chiptext:#1d5aa6;--shadow:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.02);--hdr:rgba(245,245,243,.86)}
@@ -12,11 +13,39 @@ html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 
+
+/* themes: series colors stay on the validated light/dark sets; surfaces and accents change */
+html[data-theme="light"]{color-scheme:light;--bg:#f5f5f3;--surface:#ffffff;--raised:#fafaf8;--text:#1a1a19;--text2:#5c5b57;--muted:#8b8a84;--border:rgba(15,15,15,.09);--border2:rgba(15,15,15,.16);--grid:#ecebe6;--accent:#2a78d6;--s1:#2a78d6;--s2:#eb6834;--s3:#1a9a8a;--s4:#8a5cd1;--good:#0a8a0a;--warn:#b77900;--bad:#d03b3b;--chip:#eaf2fc;--chiptext:#1d5aa6;--shadow:0 1px 2px rgba(0,0,0,.04);--hdr:rgba(245,245,243,.86);--logo1:#2a78d6;--logo2:#8a5cd1}
+html[data-theme="beige"]{color-scheme:light;--bg:#efe8dc;--surface:#fbf8f1;--raised:#f5efe4;--text:#2a241d;--text2:#665c50;--muted:#968a7b;--border:rgba(70,50,25,.12);--border2:rgba(70,50,25,.22);--grid:#e7dece;--accent:#9a5b22;--s1:#2a78d6;--s2:#eb6834;--s3:#1a9a8a;--s4:#8a5cd1;--good:#2f7d1f;--warn:#a86a00;--bad:#c23b2e;--chip:#f0e2cc;--chiptext:#7a4512;--shadow:0 1px 2px rgba(70,50,25,.06);--hdr:rgba(239,232,220,.88);--logo1:#c58a4a;--logo2:#8a5a2b}
+html[data-theme="sage"]{color-scheme:light;--bg:#e9eee7;--surface:#f8fbf7;--raised:#f0f4ee;--text:#1d241c;--text2:#56614f;--muted:#869080;--border:rgba(30,50,25,.11);--border2:rgba(30,50,25,.2);--grid:#e0e7dc;--accent:#3c7a4e;--s1:#2a78d6;--s2:#eb6834;--s3:#1a9a8a;--s4:#8a5cd1;--good:#2f7d1f;--warn:#a86a00;--bad:#c23b2e;--chip:#dcebdc;--chiptext:#285c37;--shadow:0 1px 2px rgba(30,50,25,.06);--hdr:rgba(233,238,231,.88);--logo1:#5f9a6a;--logo2:#2f6b4a}
+html[data-theme="dark"]{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--raised:#222221;--text:#ededeb;--text2:#b5b4ad;--muted:#87867f;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.16);--grid:#2a2a28;--accent:#4a93ea;--s1:#3987e5;--s2:#d95926;--s3:#2fb3a1;--s4:#a07ce0;--good:#3fbf3f;--warn:#e0a32e;--bad:#e66767;--chip:#1c2a3c;--chiptext:#8db8ef;--shadow:none;--hdr:rgba(18,18,18,.86);--logo1:#3987e5;--logo2:#a07ce0}
+html[data-theme="midnight"]{color-scheme:dark;--bg:#0d121c;--surface:#161c2b;--raised:#1b2234;--text:#e6eaf2;--text2:#a9b2c3;--muted:#7a8498;--border:rgba(160,180,220,.10);--border2:rgba(160,180,220,.2);--grid:#232b3e;--accent:#6aa5f5;--s1:#3987e5;--s2:#d95926;--s3:#2fb3a1;--s4:#a07ce0;--good:#45c46a;--warn:#e3aa3a;--bad:#ef6b6b;--chip:#1d2d4a;--chiptext:#9cc3fb;--shadow:none;--hdr:rgba(13,18,28,.86);--logo1:#3987e5;--logo2:#2fb3a1}
+
+/* tabs and page bar */
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:none;background:none;color:var(--text2);font-size:13px;font-weight:550;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.tabs button:hover{background:var(--surface);color:var(--text)}
+.tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border2)}
+#theme{font-size:12.5px;padding:6px 8px;flex:none}
+.pagebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 2px 0}
+.pagebar h2{font-size:20px;font-weight:650;letter-spacing:-.015em}
+.viewpick{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12.5px;color:var(--text2)}
+.viewpick select{font-size:13.5px;font-weight:550;padding:7px 34px 7px 12px;border-radius:9px;appearance:none;-webkit-appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;min-width:200px}
+.pagedesc{flex-basis:100%;margin:0;color:var(--text2);font-size:13px}
+.card[data-page]{display:none}
+.card[data-page].shown{display:block}
+button.fold,#foldAll{display:none !important}
+.card-head{margin-bottom:10px}
+.card.solo .fold-head > h2{display:none}
+.card.solo > .card-head{margin-bottom:0}
+@media (max-width:760px){.tabs{margin-left:0;order:3;flex-basis:100%}.top-in{flex-wrap:wrap}.brand{flex:1}.viewpick{margin-left:0;width:100%}.viewpick select{flex:1}}
+
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
 .top-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:30px;height:30px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--s1),var(--s4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.logo{width:30px;height:30px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--logo1,var(--s1)),var(--logo2,var(--s4)));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 h1{font-size:16px;font-weight:650;margin:0;letter-spacing:-.01em;white-space:nowrap}
 .brand .sub{margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;gap:2px;margin-left:auto}
@@ -147,15 +176,17 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
 <header class="top">
   <div class="top-in">
     <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Forever AH Tracker</h1><p class="sub" id="meta">Loading…</p></div></div>
-    <nav class="nav" aria-label="Sections"><a href="#sec-market">Market</a><a href="#sec-trading">Trading</a><a href="#sec-you">You</a><a href="#sec-news">News</a></nav>
+    <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+    <select id="theme" aria-label="Color theme">
+      <option value="">Theme: system</option><option value="light">Light</option><option value="beige">Beige</option><option value="sage">Sage</option><option value="dark">Dark</option><option value="midnight">Midnight</option>
+    </select>
     <button id="foldAll" type="button">Collapse all</button>
   </div>
 </header>
 <main>
   <div id="health" role="status" style="display:none"></div>
-
-  <div class="group-title" id="sec-market">Market</div>
-  <div class="card" id="bmCard" data-fold="bigmovers">
+  <div class="pagebar"><h2 id="pageTitle"></h2><label class="viewpick" id="viewPick"><span>View</span><select id="viewSel" aria-label="Choose a view"></select></label><p class="pagedesc" id="pageDesc"></p></div>
+  <div class="card" id="bmCard" data-fold="bigmovers" data-page="market">
     <h2>Big movers</h2>
     <p class="sub" style="margin:6px 0 0">Items whose price or units listed in the latest snapshot are far from their usual level (the median over the period you compare with). Click a row to open its chart.</p>
     <div class="vctl">
@@ -184,7 +215,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     <p class="sub" id="bmNote" style="margin-top:8px"></p>
   </div>
 
-  <div class="card" data-fold="chart">
+  <div class="card" data-fold="chart" data-page="market">
     <div class="card-head"><h2>Price and supply</h2></div>
     <div class="row">
       <select id="item" aria-label="Item"></select>
@@ -216,7 +247,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     <div class="chart small"><canvas id="supply" role="img" aria-label="Supply history for the selected item"></canvas></div>
   </div>
 
-  <div class="card" id="bookCard" data-fold="book">
+  <div class="card" id="bookCard" data-fold="book" data-page="market">
     <div class="row" style="justify-content:space-between">
       <h2>Order book</h2>
       <div class="row">
@@ -241,7 +272,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     </div>
   </div>
 
-  <div class="card" id="volCard" data-fold="volume">
+  <div class="card" id="volCard" data-fold="volume" data-page="market">
     <div class="row" style="justify-content:space-between">
       <h2>Volume: units listed</h2>
       <label class="sub" style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="volBg"> Include background items</label>
@@ -274,7 +305,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     <p class="sub" id="volNote" style="margin-top:8px"></p>
   </div>
 
-  <div class="card" data-fold="items">
+  <div class="card" data-fold="items" data-page="market">
     <h2>All items</h2>
     <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
     <div class="tablewrap" style="margin-top:10px">
@@ -284,28 +315,24 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
       </tr></thead><tbody></tbody></table>
     </div>
   </div>
-
-  <div class="group-title" id="sec-trading">Trading</div>
-  <div class="card" id="txCard" data-fold="transmute">
+  <div class="card" id="txCard" data-fold="transmute" data-page="trading">
     <h2>Transmute monitor</h2>
     <p class="sub" style="margin:6px 0 0">Profit per transmute at lowest buyouts, after the auction house cut (set in Inventory). The gap between the two lines is your profit.</p>
     <div id="txBody"></div>
   </div>
 
-  <div class="card" id="botCard" data-fold="bots">
-    <h2>Bots and signal accuracy</h2>
-    <p class="sub">Paper trading with fake gold on real snapshot prices, plus a scorecard for the market-state labels. Updated every hour; history replayed from 25 Nov.</p>
+  <div class="card" id="botCard" data-fold="bots" data-page="bots">
+    <h2>Bots</h2>
+    
     <div id="botBody"><p class="empty">Loading…</p></div>
   </div>
 
-  <div class="card" data-fold="craft">
+  <div class="card" data-fold="craft" data-page="trading">
     <h2>Craft or buy</h2>
     <p class="sub" style="margin:-6px 0 10px">Materials at lowest buyout vs the finished item</p>
     <div class="tablewrap"><table id="craft"><thead><tr><th>Item</th><th>Materials</th><th>Buy</th><th>Saving</th></tr></thead><tbody></tbody></table></div>
   </div>
-
-  <div class="group-title" id="sec-you">You</div>
-  <div class="card" id="invCard" data-fold="inventory">
+  <div class="card" id="invCard" data-fold="inventory" data-page="inventory">
     <h2>Inventory</h2>
     <p class="sub" style="margin:6px 0 0">Log what you buy, harvest and sell. Harvested items are valued at the current lowest buyout (what you could have sold them for), so profit only counts what you made by holding or crafting. Your average cost updates with every buy, and value uses the current lowest buyout. Saved in this browser; use Export to back it up or move it to another device.</p>
     <form id="invForm" class="vctl" autocomplete="off" novalidate>
@@ -334,7 +361,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     </div>
   </div>
 
-  <div class="card" id="playCard" data-fold="playbook">
+  <div class="card" id="playCard" data-fold="playbook" data-page="playbook">
     <h2>Playbook: reading supply and price</h2>
     <div class="play">
       <p class="sub" style="margin:6px 0 14px">Your rules of thumb, kept next to the data. Supply here means units listed on the auction house.</p>
@@ -356,9 +383,7 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
       <p>From two weeks of EU materials data: prices are cheapest late in the evening when farmers list after playing, and highest around midday. Weekends were about 3% cheaper for materials and Monday the priciest. Not confirmed for your server yet; your own data will tell.</p>
     </div>
   </div>
-
-  <div class="group-title" id="sec-news">News</div>
-  <div class="card" data-fold="events">
+  <div class="card" data-fold="events" data-page="news">
     <h2>Events</h2>
     <ul class="events" id="events"></ul>
   </div>
@@ -618,7 +643,7 @@ function drawMovers() {
         td.prepend(st);
       }
       if (i === 3) td.className = cls(r.d1); if (i === 4) td.className = cls(r.d7); if (i === 8) td.className = 'flag-cell ' + ({buy: 'up', risk: 'down', sell: ''}[r.sigc] || ''); tr.append(td); });
-    tr.onclick = () => { CUR = r.name; $('#item').value = r.name; draw(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+    tr.onclick = () => { CUR = r.name; $('#item').value = r.name; draw(); openChart(); };
     tb.append(tr);
   }
 }
@@ -633,7 +658,7 @@ function drawCraft() {
     const save = c && b ? 1 - c / b : null;
     [name, money(c), money(b), save === null ? '–' : pct(save)].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i === 3 && save !== null) td.className = save > 0 ? 'up' : 'down'; tr.append(td); });
     tr.title = Object.entries(rec).map(([m, n]) => n + '× ' + m).join(', ');
-    tr.onclick = () => { CUR = name; $('#item').value = name; draw(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+    tr.onclick = () => { CUR = name; $('#item').value = name; draw(); openChart(); };
     tb.append(tr);
   }
 }
@@ -714,7 +739,7 @@ async function drawVol() {
       if (i === 10) td.className = cls(r.p3);
       if (i === 11) td.className = STATE_CLASS[r.state] || '';
       tr.append(td); });
-    if (shown.has(r.name)) tr.onclick = () => { CUR = r.name; $('#item').value = r.name; draw(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+    if (shown.has(r.name)) tr.onclick = () => { CUR = r.name; $('#item').value = r.name; draw(); openChart(); };
     else tr.style.cursor = 'default';
     tb.append(tr);
   }
@@ -983,7 +1008,7 @@ async function drawInv() {
       if (i === 6 || i === 7) td.className = pl === null || !x.qty ? '' : pl < 0 ? 'down' : pl > 0 ? 'up' : '';
       if (i === 8) td.className = x.realized < 0 ? 'down' : x.realized > 0 ? 'up' : '';
       tr.append(td); });
-    tr.onclick = () => selectItem(n).then(() => window.scrollTo({top: 0, behavior: 'smooth'}));
+    tr.onclick = () => selectItem(n).then(() => openChart());
     const etd = document.createElement('td'); const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'edit'; eb.textContent = 'Edit';
     eb.ariaLabel = 'Edit holding and average cost for ' + n;
     eb.onclick = ev => { ev.stopPropagation(); editHolding(tr, n, x); }; etd.append(eb); tr.append(etd);
@@ -1258,7 +1283,7 @@ async function drawBigMovers() {
       if (i === 4) td.className = cls(r.dp);
       if (i === 7) td.className = cls(r.qNow === 0 && r.bq > 0 ? -1 : r.dq);
       tr.append(td); });
-    tr.onclick = async () => { await selectItem(r.name); document.querySelector('[data-fold="chart"]').scrollIntoView({behavior: 'smooth'}); };
+    tr.onclick = async () => { await selectItem(r.name); openChart(); };
     tb.append(tr);
   }
   if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9; td.className = 'sub'; td.style.textAlign = 'left'; td.textContent = 'Nothing moved that much. Lower the % or widen the scan.'; tr.append(td); tb.append(tr); }
@@ -1276,7 +1301,7 @@ function setupBigMovers() {
 
 // ---------- bots and signal accuracy ----------
 const BOT_COLORS = {'Squeeze rider': '--s1', 'Drain & refill': '--s2', 'Dip buyer': '--s3', 'Raid prep': '--s4', 'Coin flip': '--muted'};
-let BOT_SEL = null, BOT_CHART = null, BOT_DATA = null;
+let BOT_SEL = null, BOT_CHART = null, BOT_DATA = null, BOT_DETAILS = false;
 const gold1 = c => (c / 10000).toLocaleString(undefined, {maximumFractionDigits: 1}) + 'g';
 function mk(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) if (k !== null && k !== undefined) e.append(k); return e; }
 function simpleTable(head, rows, opts = {}) {
@@ -1302,7 +1327,6 @@ async function drawBots() {
   const {sum, eq, trades} = BOT_DATA;
   body.innerHTML = '';
   const start = sum.start_cash;
-  body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, `Each bot started with ${gold1(start)} on 25 Nov. They buy at the lowest buyout + 2%, pay the 5% auction cut when selling, can only buy 10% of what's listed, and sell no faster than a quarter of what buyers take each hour. Value = cash + holdings at today's lowest buyout after the cut. Click a bot for its trades.`));
   // leaderboard
   const grid = mk('div', {class: 'botgrid'});
   const bots = [...sum.bots].sort((a, b) => b.equity - a.equity);
@@ -1317,6 +1341,14 @@ async function drawBots() {
     grid.append(card);
   }
   body.append(grid);
+  if (!BOT_DETAILS) {
+    if (BOT_CHART) { BOT_CHART.destroy(); BOT_CHART = null; }
+    const more = mk('button', {type: 'button', style: 'margin-top:14px'}, 'Show early results');
+    more.onclick = () => { BOT_DETAILS = true; drawBots(); };
+    body.append(mk('p', {class: 'sub', style: 'margin:14px 0 0'}, 'Placeholder for now. Five paper-trading bots trade with fake gold in the background every hour, and the results only start to mean something after a few weeks of data.'), more);
+    return;
+  }
+  body.append(mk('p', {class: 'sub', style: 'margin:14px 0 4px'}, `Each bot started with ${gold1(start)} on 25 Nov. They buy at the lowest buyout + 2%, pay the 5% auction cut when selling, can only buy 10% of what's listed, and sell no faster than a quarter of what buyers take each hour. Value = cash + holdings at today's lowest buyout after the cut. Click a bot for its trades.`));
   // equity chart
   const legend = mk('div', {class: 'legend'});
   bots.forEach(b => legend.append(mk('span', {}, mk('i', {class: 'sw', style: 'border-color:' + css(BOT_COLORS[b.name] || '--muted') + (b.name === 'Coin flip' ? ';border-top-style:dashed' : '')}), b.name)));
@@ -1359,6 +1391,73 @@ async function drawBots() {
     sum.recent_signals.slice(0, 12).map(r => [fmtTime(Date.parse(r.ts)), r.item, r.state, money(r.p0),
       r.res24 ? {v: (r.res24 === 'hit' ? 'Right ' : r.res24 === 'miss' ? 'Wrong ' : 'Flat ') + pctS(r.r24, 1), cls: r.res24 === 'hit' ? 'up' : r.res24 === 'miss' ? 'down' : ''} : 'Waiting']),
     {empty: 'No signals yet.', left: [0, 1, 2]}));
+}
+
+// ---------- pages, views and theme ----------
+const PAGES = [
+  {id: 'market', name: 'Market', desc: 'Prices, supply and order books for everything tracked.'},
+  {id: 'trading', name: 'Trading', desc: 'Profit calculators for crafting and transmutes.'},
+  {id: 'inventory', name: 'Inventory', desc: 'What you hold, what it cost, what it is worth now.'},
+  {id: 'playbook', name: 'Playbook', desc: 'How to read supply and price.'},
+  {id: 'news', name: 'News', desc: 'Patch notes and market-relevant posts.'},
+  {id: 'bots', name: 'Bots', desc: 'Paper-trading bots, running in the background.'},
+];
+let PAGE = 'market', VIEW = {};
+try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
+const cardsOf = pg => [...document.querySelectorAll('.card[data-page="' + pg + '"]')];
+const cardName = c => c.querySelector('h2').textContent.trim();
+function afterShow(card) {
+  const f = card.dataset.fold;
+  if (f === 'book') paintBook();
+  if (f === 'transmute') Object.values(TX_CHARTS).forEach(c => c.resize());
+  if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
+  if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); }
+}
+function showView(pg, view, push = true) {
+  if (!PAGES.some(p => p.id === pg)) pg = 'market';
+  PAGE = pg;
+  const cards = cardsOf(pg);
+  if (view) VIEW[pg] = view;
+  let v = VIEW[pg];
+  if (v !== 'all' && !cards.some(c => c.dataset.fold === v)) v = cards[0] && cards[0].dataset.fold;
+  VIEW[pg] = v;
+  try { localStorage.setItem('ah-views', JSON.stringify(VIEW)); localStorage.setItem('ah-page', pg); } catch {}
+  document.querySelectorAll('.card[data-page]').forEach(c => c.classList.toggle('solo', cardsOf(c.dataset.page).length === 1));
+  document.querySelectorAll('.card[data-page]').forEach(c => c.classList.toggle('shown', c.dataset.page === pg && (v === 'all' || c.dataset.fold === v)));
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.p === pg; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+  const meta = PAGES.find(p => p.id === pg);
+  $('#pageTitle').textContent = meta.name;
+  $('#pageDesc').textContent = meta.desc;
+  const sel = $('#viewSel'); sel.innerHTML = '';
+  cards.forEach(c => sel.append(new Option(cardName(c), c.dataset.fold)));
+  if (cards.length > 1) sel.append(new Option('Show all on this page', 'all'));
+  sel.value = v;
+  $('#viewPick').style.display = cards.length > 1 ? '' : 'none';
+  if (push) history.replaceState(null, '', '#' + pg + (cards.length > 1 ? '/' + v : ''));
+  cards.filter(c => c.classList.contains('shown')).forEach(c => { c.classList.remove('folded'); afterShow(c); });
+}
+function openChart() { showView('market', 'chart'); window.scrollTo({top: 0}); }
+function setupPages() {
+  const tabs = $('#tabs');
+  PAGES.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p.id; b.textContent = p.name; b.setAttribute('role', 'tab');
+    b.onclick = () => { showView(p.id); window.scrollTo({top: 0}); }; tabs.append(b); });
+  tabs.setAttribute('role', 'tablist');
+  $('#viewSel').onchange = e => showView(PAGE, e.target.value);
+  document.querySelectorAll('.card[data-page]').forEach(c => c.classList.remove('folded'));
+  const [hp, hv] = location.hash.slice(1).split('/');
+  let sp = null; try { sp = localStorage.getItem('ah-page'); } catch {}
+  showView(hp || sp || 'market', hv || null, true);
+  addEventListener('hashchange', () => { const [p, v] = location.hash.slice(1).split('/'); if (p) showView(p, v || null, false); });
+  const th = $('#theme'); th.value = document.documentElement.dataset.theme || '';
+  th.onchange = () => { const v = th.value; if (v) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
+    try { v ? localStorage.setItem('ah-theme', v) : localStorage.removeItem('ah-theme'); } catch {} redrawAll(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!document.documentElement.dataset.theme) redrawAll(); });
+}
+function redrawAll() {
+  try { draw(); } catch {}
+  try { drawTransmute(); } catch {}
+  try { drawBook(); } catch {}
+  try { drawBots(); } catch {}
 }
 
 // ---------- health warning ----------
@@ -1422,6 +1521,7 @@ async function getJSON(u, d) { try { const r = await fetch(u + '?v=' + Date.now(
 
 async function init() {
   setupFolds();
+  setupPages();
   M = await getJSON('data/manifest.json', null);
   if (!M) { $('#meta').textContent = 'No data yet. The first hourly run hasn\'t finished. Check the Actions tab on GitHub.'; return; }
   NOTES = await getJSON('notes.json', []);

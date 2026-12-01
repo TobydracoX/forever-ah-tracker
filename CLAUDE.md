@@ -117,14 +117,16 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
   units (Bought view: ≥ 4× and ≥ 30%).
 
 ## Dashboard sections (index.html)
-Layout (Dec 1 redesign): sticky header (title, market/snapshot line, nav links, Collapse all),
-then four groups: **Market** (Big movers, Price and supply, Order book, Volume, All items),
-**Trading** (Transmute monitor, Bots and signal accuracy, Craft or buy), **You** (Inventory,
-Playbook), **News** (Events). Fold buttons are a chevron only. Chart series colors:
-`--s1` blue, `--s2` orange, `--s3` teal, `--s4` purple (validated for colorblind safety),
-gray dashed for controls/baselines.
+Layout (Dec 1): sticky header with **tabs** (Market, Trading, Inventory, Playbook, News,
+Bots) and a **theme picker** (system, Light, Beige, Sage, Dark, Midnight; localStorage
+`ah-theme`, set on `<html data-theme>`). Each tab shows one section at a time, chosen from
+a **View** dropdown (plus "Show all on this page"); the URL hash is `#page/view` and the
+last page/view is remembered (`ah-page`, `ah-views`). Cards carry `data-page`; clicking an
+item row anywhere opens Market → Price and supply. Fold buttons are hidden. Chart series
+colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
+surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
-**Bots and signal accuracy** (`data/brain/`): five paper-trading bots, each started with
+**Bots** tab (`data/brain/`), shown as a placeholder (bot cards + "Show early results" button that reveals the full view below): five paper-trading bots, each started with
 100g on 25 Nov (history replayed): Squeeze rider, Drain & refill, Dip buyer, Raid prep
 (basket + dates in `config.json` → `bot_events`), Coin flip (random control). Rules: buy at
 lowest buyout + 2%, at most 10% of units listed, 20g per trade, max 6 open; sell at the
@@ -269,3 +271,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-11-30: Owner rule: no up/down price signals; recommendations must come from supply/demand mechanics and upcoming events.
 - 2026-11-30: Demand means measured numbers first: listed, bought per hour/day, days of supply, refill speed.
 - 2026-12-01: Dashboard redesign (sticky header with nav, Market/Trading/You/News groups, cleaner cards/tables/controls). `brain.py`: signal scorecard + five paper-trading bots in `data/brain/`, run after every snapshot; new Bots and signal accuracy section; `config.json` → `bot_events`.
+- 2026-12-01: Tabbed layout with a View dropdown per tab (one section at a time), color themes (Beige, Sage, Midnight, Light, Dark, system), Bots moved to its own tab as a placeholder.
