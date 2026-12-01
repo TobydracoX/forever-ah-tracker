@@ -1075,6 +1075,12 @@ def run(rebuild=False):
         json.dump(st, fh, separators=(",", ":"))
     write_summary(st, series)
     live_save(ls, series, st["last_ts"], live_trades, live_equity)
+    # squeeze watch (owner, 1 Dec): thin books set up for a squeeze, and books just lifted
+    try:
+        import squeeze
+        squeeze.main()
+    except Exception as e:
+        print("squeeze step failed:", e)
     # re-run the strategy lab about once a day (~30s) so its results keep up with new history
     try:
         res = os.path.join(DATA, "lab", "results.json")
