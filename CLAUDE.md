@@ -426,3 +426,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Owner's trading logic: Black Pearl squeeze / undercut cascade notes (live trade).
 - 2026-12-01: Trade journal `notes/trade_journal.md` (not on the dashboard): Black Pearl squeeze, +11g 50s 73c on 20 pearls.
 - 2026-12-01: Trade log tab (owner's real trades: result, play type, speed, price chart with sales, timeline, sales, lessons) from `data/journal/trades.json`. Black Pearl profit corrected to ≈10g 81s 69c (mail amounts are before the 5% cut).
+- 2026-12-01: Trade log: dashboard over all trades (P/L, W/L, win rate, return on gold, avg return, profit factor, best/worst, avg hold, cumulative profit chart, by-play table), trade picker dropdown + play filter, each trade expandable (details built on open).

@@ -202,6 +202,10 @@ html[data-page="tradelog"]{--pa:#c98a1b;--pa2:var(--s2)}
 .tl-trade{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--pa) 10%,var(--surface)),var(--surface) 60%)}
 .tl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tl-head h3{margin:0;font-size:18px}
+.tl-head::-webkit-details-marker{display:none}
+.tl-caret{display:inline-block;transition:transform .15s;color:var(--text2)}
+details[open]>.tl-head .tl-caret{transform:rotate(90deg)}
+details.tl-trade[open]>.tl-head{margin-bottom:6px}
 .tl-steps{list-style:none;margin:8px 0 0;padding:0;border-left:2px solid color-mix(in srgb,var(--pa) 50%,var(--border))}
 .tl-steps li{position:relative;padding:4px 0 6px 16px;font-size:13px;line-height:1.45}
 .tl-steps li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--pa)}
@@ -1668,61 +1672,123 @@ function redrawAll() {
 
 // ---------- trade log (owner's real trades, data/journal/trades.json) ----------
 const TL_CHARTS = {};
+let TL = null, TL_SEL = '', TL_PLAY = '', TL_OPEN = new Set();
 const hm = t => new Date(t).toLocaleString('en-US', {timeZone: 'America/Halifax', weekday: 'short', hour: 'numeric', minute: '2-digit'});
+const dayOf = t => new Date(t).toLocaleDateString('en-US', {timeZone: 'America/Halifax', month: 'short', day: 'numeric'});
+const tClose = t => Math.max(...t.sales.map(x => Date.parse(x.ts)));
+const signedMoney = c => (c < 0 ? '−' : '+') + money(Math.abs(c));
+function tradeDetail(t, box) {
+  const tiles = mk('div', {class: 'livestats', style: 'margin-top:6px'});
+  const tl = (l, v, cls) => tiles.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  tl('Units', String(t.units)); tl('Avg cost', money(t.avg_cost)); tl('Avg sale', money(Math.round(t.gross / t.units)));
+  tl('Cost', money(t.cost)); tl('Sold for', money(t.gross)); tl('After 5% cut', money(t.net)); tl('Profit', signedMoney(t.profit), bsc(t.profit)); tl('Return', pctS(t.profit / t.cost, 0) + ' (' + (t.net / t.cost).toFixed(1) + '×)', bsc(t.profit));
+  box.append(tiles);
+  const sp = t.speed || {};
+  const sp2 = mk('div', {class: 'livestats', style: 'margin-top:8px'});
+  const sv = (l, v) => sp2.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v'}, v)));
+  if (sp.held_hours != null) sv('Buy to last sale', sp.held_hours + ' h');
+  if (sp.sell_window_min != null) sv('All ' + t.units + ' sold within', sp.sell_window_min + ' min');
+  if (sp.cascade_min) sv('Squeeze to cascade', '≈' + sp.cascade_min + ' min, 80s → ' + sp.top_to);
+  const before = (t.snapshots || []).filter(x => Date.parse(x.ts) < Date.parse(t.sales[0].ts) - 3600e3).slice(-1)[0], after = (t.snapshots || []).find(x => before && x.floor > 3 * before.floor);
+  if (before && after) sv('Floor before / after', money(before.floor) + ' → ' + money(after.floor));
+  box.append(sp2);
+  box.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, t.play_detail || ''));
+  let cv = null;
+  if ((t.snapshots || []).length) {
+    box.append(mk('h3', {class: 'subhead'}, 'Price per unit'));
+    box.append(mk('div', {class: 'legend'}, mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--s1)'}), 'Floor, hourly snapshots'), mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--s2);border-top-width:6px;border-radius:50%;width:8px'}), 'Your sales'), mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--text2);border-top-style:dashed'}), 'Your cost')));
+    const cw = mk('div', {class: 'chart', style: 'height:240px'}); cv = mk('canvas', {role: 'img', 'aria-label': t.item + ' floor price and sales'}); cw.append(cv); box.append(cw);
+  }
+  box.append(mk('h3', {class: 'subhead'}, 'How it happened'));
+  const ol = mk('ol', {class: 'tl-steps'});
+  (t.timeline || []).forEach(e => ol.append(mk('li', {class: e.src}, mk('span', {class: 'tm'}, hm(Date.parse(e.ts))), e.text, mk('span', {class: 'src'}, e.src === 'snapshot' ? '(snapshot)' : e.src === 'mail' ? '(mailbox)' : '(your notes)'))));
+  box.append(ol);
+  box.append(mk('h3', {class: 'subhead'}, 'Sales'));
+  box.append(simpleTable(['Sold at (≈)', 'Units', 'Each', 'Total', 'vs cost'], t.sales.map(x => [hm(Date.parse(x.ts)), x.units, money(x.each), money(x.amount), {v: (x.each / t.avg_cost).toFixed(1) + '×', cls: x.each >= t.avg_cost ? 'up' : 'down'}]), {left: [0]}));
+  box.append(mk('h3', {class: 'subhead'}, 'Lessons'));
+  const ul = mk('ul', {style: 'margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.55'}); (t.lessons || []).forEach(l => ul.append(mk('li', {}, l))); box.append(ul);
+  if (t.note_on_cut) box.append(mk('p', {class: 'sub', style: 'margin:10px 0 0;font-size:11.5px'}, t.note_on_cut));
+  if (cv) requestAnimationFrame(() => {
+    if (TL_CHARTS[t.id]) TL_CHARTS[t.id].destroy();
+    const fl = t.snapshots.map(x => ({x: Date.parse(x.ts), y: x.floor / 100}));
+    const sales = t.sales.map(x => ({x: Date.parse(x.ts), y: x.each / 100, u: x.units}));
+    const xs = fl.map(p => p.x).concat(sales.map(p => p.x));
+    const c1 = css('--s1'), c2 = css('--s2'), tx = css('--text2'), surf = css('--surface');
+    TL_CHARTS[t.id] = new Chart(cv, {type: 'line', data: {datasets: [
+        {label: 'Floor', data: fl, borderColor: c1, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0},
+        {label: 'Your sale', type: 'scatter', data: sales, pointRadius: sales.map(p => 4 + p.u * 1.5), pointHoverRadius: sales.map(p => 6 + p.u * 1.5), pointBackgroundColor: c2, pointBorderColor: surf, pointBorderWidth: 2},
+        {label: 'Your cost', data: [{x: Math.min(...xs), y: t.avg_cost / 100}, {x: Math.max(...xs), y: t.avg_cost / 100}], borderColor: tx, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0}]},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'nearest', intersect: false},
+        plugins: {legend: {display: false}, tooltip: {filter: i => i.datasetIndex !== 2, callbacks: {title: i => hm(i[0].parsed.x), label: c => c.datasetIndex === 1 ? ' Sold ' + sales[c.dataIndex].u + ' @ ' + c.parsed.y.toFixed(2) + 's' : ' Floor ' + c.parsed.y.toFixed(2) + 's'}}},
+        scales: {x: {type: 'linear', ticks: {callback: v => hm(v), maxTicksLimit: 7, color: tx}, grid: {display: false}}, y: {beginAtZero: true, ticks: {callback: v => v + 's', color: tx}}}}});
+  });
+}
 async function drawTradeLog() {
   const body = $('#tlBody');
-  let J = null; try { const r = await fetch('data/journal/trades.json?v=' + Date.now()); J = r.ok ? await r.json() : null; } catch {}
-  if (!J || !J.trades.length) { body.innerHTML = '<p class="empty">No trades logged yet.</p>'; return; }
+  if (!TL) { try { const r = await fetch('data/journal/trades.json?v=' + Date.now()); TL = r.ok ? await r.json() : null; } catch {} }
+  if (!TL || !TL.trades.length) { body.innerHTML = '<p class="empty">No trades logged yet.</p>'; return; }
   body.innerHTML = '';
-  const T = J.trades, tot = T.reduce((a, t) => ({profit: a.profit + t.profit, cost: a.cost + t.cost, net: a.net + t.net}), {profit: 0, cost: 0, net: 0});
+  const T = TL.trades.slice().sort((a, b) => tClose(a) - tClose(b));
+  // ---- dashboard over every trade ----
+  const sum = (k, arr = T) => arr.reduce((a, t) => a + (t[k] || 0), 0);
+  const wins = T.filter(t => t.profit > 0), losses = T.filter(t => t.profit < 0);
+  const grossWin = sum('profit', wins), grossLoss = -sum('profit', losses);
+  const best = T.reduce((a, t) => t.profit > a.profit ? t : a, T[0]), worst = T.reduce((a, t) => t.profit < a.profit ? t : a, T[0]);
+  const avgRet = T.reduce((a, t) => a + t.profit / t.cost, 0) / T.length;
+  const holdH = T.filter(t => t.speed && t.speed.held_hours != null).map(t => t.speed.held_hours);
+  body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, 'Real trades from the game, not the paper bots. Times are Halifax. Sale times come from the mailbox timers (a sale mail arrives 60 minutes after the sale); market context from the hourly snapshots.'));
   const stats = mk('div', {class: 'livestats'});
-  const stat = (l, v, cls) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
-  stat('Trades logged', String(T.length)); stat('Total profit', '+' + money(tot.profit), bsc(tot.profit)); stat('Gold put in', money(tot.cost)); stat('Return on gold', pctS(tot.profit / tot.cost, 0), bsc(tot.profit));
-  stat('Win rate', Math.round(T.filter(t => t.profit > 0).length / T.length * 100) + '%');
-  body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, 'Real trades from the game, not the paper bots. Times are Halifax. Speed comes from the hourly snapshots plus the mailbox timers (a sale mail arrives 60 minutes after the sale).'), stats);
-  T.slice().reverse().forEach(t => {
-    const box = mk('div', {class: 'tl-trade'});
-    box.append(mk('div', {class: 'tl-head'}, mk('h3', {}, t.item), mk('span', {class: 'pill ' + bsc(t.profit)}, (t.profit >= 0 ? '+' : '−') + money(Math.abs(t.profit))), mk('span', {class: 'tag setup'}, t.play), mk('span', {class: 'sub', style: 'margin:0'}, t.status + ' · ' + hm(Date.parse(t.sales[0].ts)).split(' ')[0] + ' ' + new Date(Date.parse(t.sales[0].ts)).toLocaleDateString('en-US', {timeZone: 'America/Halifax', month: 'short', day: 'numeric'}))));
-    const tiles = mk('div', {class: 'livestats', style: 'margin-top:10px'});
-    const tl = (l, v, cls) => tiles.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
-    tl('Units', String(t.units)); tl('Avg cost', money(t.avg_cost)); tl('Avg sale', money(Math.round(t.gross / t.units)));
-    tl('Cost', money(t.cost)); tl('Sold for', money(t.gross)); tl('After 5% cut', money(t.net)); tl('Profit', '+' + money(t.profit), bsc(t.profit)); tl('Return', pctS(t.profit / t.cost, 0) + ' (' + (t.net / t.cost).toFixed(1) + '×)', bsc(t.profit));
-    box.append(tiles);
-    const sp = t.speed;
-    const sp2 = mk('div', {class: 'livestats', style: 'margin-top:8px'});
-    const sv = (l, v) => sp2.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v'}, v)));
-    sv('Buy to last sale', sp.held_hours + ' h'); sv('All 20 sold within', sp.sell_window_min + ' min'); sv('Squeeze to cascade', '≈' + sp.cascade_min + ' min, 80s → ' + sp.top_to); sv('Floor before / after lift', money(t.snapshots.filter(x => Date.parse(x.ts) < Date.parse(t.sales[0].ts) - 3600e3).slice(-1)[0].floor) + ' → ' + money(t.snapshots.find(x => x.floor > 5000)?.floor || 0));
-    box.append(sp2);
-    box.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, t.play_detail));
-    // chart: hourly floor (line) + each sale (dots) + cost line
-    box.append(mk('h3', {class: 'subhead'}, 'Price per pearl'));
-    box.append(mk('div', {class: 'legend'}, mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--s1)'}), 'Floor, hourly snapshots'), mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--s2);border-top-width:6px;border-radius:50%;width:8px'}), 'Your sales'), mk('span', {}, mk('i', {class: 'sw', style: 'border-color:var(--text2);border-top-style:dashed'}), 'Your cost')));
-    const cw = mk('div', {class: 'chart', style: 'height:240px'}); const cv = mk('canvas', {role: 'img', 'aria-label': t.item + ' floor price and sales'}); cw.append(cv); box.append(cw);
-    // timeline
-    box.append(mk('h3', {class: 'subhead'}, 'How it happened'));
-    const ol = mk('ol', {class: 'tl-steps'});
-    t.timeline.forEach(e => ol.append(mk('li', {class: e.src}, mk('span', {class: 'tm'}, hm(Date.parse(e.ts))), e.text, mk('span', {class: 'src'}, e.src === 'snapshot' ? '(snapshot)' : e.src === 'mail' ? '(mailbox)' : '(your notes)'))));
-    box.append(ol);
-    box.append(mk('h3', {class: 'subhead'}, 'Sales'));
-    box.append(simpleTable(['Sold at (≈)', 'Units', 'Each', 'Total', 'vs cost'], t.sales.map(x => [hm(Date.parse(x.ts)), x.units, money(x.each), money(x.amount), {v: (x.each / t.avg_cost).toFixed(1) + '×', cls: 'up'}]), {left: [0]}));
-    box.append(mk('h3', {class: 'subhead'}, 'Lessons'));
-    const ul = mk('ul', {style: 'margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.55'}); t.lessons.forEach(l => ul.append(mk('li', {}, l))); box.append(ul);
-    box.append(mk('p', {class: 'sub', style: 'margin:10px 0 0;font-size:11.5px'}, t.note_on_cut));
-    body.append(box);
-    requestAnimationFrame(() => {
-      if (TL_CHARTS[t.id]) TL_CHARTS[t.id].destroy();
-      const fl = t.snapshots.map(x => ({x: Date.parse(x.ts), y: x.floor / 100}));
-      const sales = t.sales.map(x => ({x: Date.parse(x.ts), y: x.each / 100, u: x.units}));
-      const xs = fl.map(p => p.x).concat(sales.map(p => p.x));
-      const c1 = css('--s1'), c2 = css('--s2'), tx = css('--text2'), surf = css('--surface');
-      TL_CHARTS[t.id] = new Chart(cv, {type: 'line', data: {datasets: [
-          {label: 'Floor', data: fl, borderColor: c1, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, stepped: false, tension: 0},
-          {label: 'Your sale', type: 'scatter', data: sales, pointRadius: sales.map(p => 4 + p.u * 1.5), pointHoverRadius: sales.map(p => 6 + p.u * 1.5), pointBackgroundColor: c2, pointBorderColor: surf, pointBorderWidth: 2},
-          {label: 'Your cost', data: [{x: Math.min(...xs), y: t.avg_cost / 100}, {x: Math.max(...xs), y: t.avg_cost / 100}], borderColor: tx, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0}]},
-        options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'nearest', intersect: false},
-          plugins: {legend: {display: false}, tooltip: {filter: i => i.datasetIndex !== 2, callbacks: {title: i => hm(i[0].parsed.x), label: c => c.datasetIndex === 1 ? ' Sold ' + sales[c.dataIndex].u + ' @ ' + c.parsed.y.toFixed(2) + 's' : ' Floor ' + c.parsed.y.toFixed(2) + 's'}}},
-          scales: {x: {type: 'linear', ticks: {callback: v => hm(v), maxTicksLimit: 7, color: tx}, grid: {display: false}}, y: {beginAtZero: true, ticks: {callback: v => v + 's', color: tx}}}}});
-    });
+  const stat = (l, v, cls, title) => stats.append(mk('div', {class: 'ls', title: title || ''}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  stat('Total profit / loss', signedMoney(sum('profit')), bsc(sum('profit')));
+  stat('Trades', `${T.length} (${wins.length}W · ${losses.length}L)`);
+  stat('Win rate', Math.round(wins.length / T.length * 100) + '%');
+  stat('Gold put in', money(sum('cost')));
+  stat('Return on gold', pctS(sum('profit') / sum('cost'), 0), bsc(sum('profit')), 'Total profit ÷ total cost');
+  stat('Avg return per trade', pctS(avgRet, 0), bsc(avgRet));
+  stat('Profit factor', grossLoss ? (grossWin / grossLoss).toFixed(2) : (grossWin ? '∞ (no losses)' : '–'), '', 'Gold won ÷ gold lost');
+  stat('Best trade', best.item + ' ' + signedMoney(best.profit), bsc(best.profit));
+  stat('Worst trade', worst.item + ' ' + signedMoney(worst.profit), bsc(worst.profit));
+  stat('Avg hold', holdH.length ? (holdH.reduce((a, b) => a + b, 0) / holdH.length).toFixed(1) + ' h' : '–');
+  body.append(stats);
+  // cumulative profit
+  body.append(mk('h3', {class: 'subhead'}, 'Cumulative profit'));
+  const cw = mk('div', {class: 'chart', style: 'height:180px'}); const cv = mk('canvas', {role: 'img', 'aria-label': 'Cumulative profit by trade'}); cw.append(cv); body.append(cw);
+  let run = 0; const cum = T.map(t => ({x: tClose(t), y: (run += t.profit) / 10000, t}));
+  requestAnimationFrame(() => { if (TL_CHARTS._cum) TL_CHARTS._cum.destroy(); const c = css('--pa'), tx = css('--text2');
+    TL_CHARTS._cum = new Chart(cv, {type: 'line', data: {datasets: [{data: [{x: cum[0].x - 3600e3, y: 0}].concat(cum), borderColor: c, backgroundColor: c + '22', fill: true, borderWidth: 2, pointRadius: [0].concat(cum.map(() => 5)), pointBackgroundColor: c, tension: 0}]},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => hm(i[0].parsed.x), label: c => c.dataIndex ? ' ' + cum[c.dataIndex - 1].t.item + ': ' + signedMoney(cum[c.dataIndex - 1].t.profit) + ' · total ' + c.parsed.y.toFixed(2) + 'g' : ' Start'}}},
+        scales: {x: {type: 'linear', ticks: {callback: v => dayOf(v), maxTicksLimit: 6, color: tx}, grid: {display: false}}, y: {ticks: {callback: v => v + 'g', color: tx}}}}}); });
+  // by play type
+  const plays = {}; T.forEach(t => { const p = plays[t.play] = plays[t.play] || {n: 0, w: 0, profit: 0, cost: 0}; p.n++; p.w += t.profit > 0; p.profit += t.profit; p.cost += t.cost; });
+  body.append(mk('h3', {class: 'subhead'}, 'By type of play'));
+  const pt = simpleTable(['Play', 'Trades', 'Win rate', 'Profit', 'Return on gold'], Object.entries(plays).sort((a, b) => b[1].profit - a[1].profit).map(([k, p]) => [k, p.n, Math.round(p.w / p.n * 100) + '%', {v: signedMoney(p.profit), cls: bsc(p.profit)}, {v: pctS(p.profit / p.cost, 0), cls: bsc(p.profit)}]), {left: [0]});
+  pt.querySelectorAll('tbody tr').forEach(tr => { const k = tr.firstChild.textContent; tr.style.cursor = 'pointer'; tr.title = 'Show only this play'; tr.onclick = () => { TL_PLAY = TL_PLAY === k ? '' : k; TL_SEL = ''; drawTradeLog(); }; if (k === TL_PLAY) tr.style.background = 'color-mix(in srgb,var(--pa) 10%,transparent)'; });
+  body.append(pt);
+  // ---- trade picker ----
+  body.append(mk('h3', {class: 'subhead'}, 'Trades'));
+  const ctl = mk('div', {class: 'controls', style: 'display:flex;gap:8px;flex-wrap:wrap;margin:6px 0'});
+  const sel = mk('select', {'aria-label': 'Choose a trade'}); sel.append(new Option('All trades (' + T.length + ')', ''));
+  T.slice().reverse().forEach(t => sel.append(new Option(`${dayOf(tClose(t))} · ${t.item} · ${t.play} · ${signedMoney(t.profit)}`, t.id)));
+  sel.value = TL_SEL; sel.onchange = () => { TL_SEL = sel.value; if (TL_SEL) TL_OPEN.add(TL_SEL); drawTradeLog(); };
+  const psel = mk('select', {'aria-label': 'Filter by play'}); psel.append(new Option('Every play', '')); Object.keys(plays).forEach(k => psel.append(new Option(k, k)));
+  psel.value = TL_PLAY; psel.onchange = () => { TL_PLAY = psel.value; TL_SEL = ''; drawTradeLog(); };
+  const all = mk('button', {type: 'button'}, 'Expand all'); all.onclick = () => { list.forEach(t => TL_OPEN.add(t.id)); drawTradeLog(); };
+  const none = mk('button', {type: 'button'}, 'Collapse all'); none.onclick = () => { TL_OPEN.clear(); drawTradeLog(); };
+  ctl.append(sel, psel, all, none); body.append(ctl);
+  const list = T.slice().reverse().filter(t => (!TL_SEL || t.id === TL_SEL) && (!TL_PLAY || t.play === TL_PLAY));
+  if (!list.length) body.append(mk('p', {class: 'empty'}, 'No trades match.'));
+  list.forEach(t => {
+    const det = mk('details', {class: 'tl-trade'}); if (TL_OPEN.has(t.id) || TL_SEL === t.id) det.open = true;
+    const sm = mk('summary', {class: 'tl-head', style: 'cursor:pointer;list-style:none'},
+      mk('span', {class: 'tl-caret'}, '▸'), mk('h3', {}, t.item), mk('span', {class: 'pill ' + bsc(t.profit)}, signedMoney(t.profit)), mk('span', {class: 'pill ' + bsc(t.profit)}, pctS(t.profit / t.cost, 0)),
+      mk('span', {class: 'tag setup'}, t.play), mk('span', {class: 'sub', style: 'margin:0'}, `${t.status} · ${dayOf(tClose(t))} · ${t.units} units · ${t.speed && t.speed.held_hours != null ? t.speed.held_hours + 'h held' : ''}`));
+    det.append(sm);
+    const inner = mk('div'); det.append(inner);
+    let built = false;
+    const build = () => { if (built) return; built = true; tradeDetail(t, inner); };
+    if (det.open) build();
+    det.addEventListener('toggle', () => { if (det.open) { TL_OPEN.add(t.id); build(); } else TL_OPEN.delete(t.id); });
+    body.append(det);
   });
 }
 
