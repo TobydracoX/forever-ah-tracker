@@ -225,6 +225,26 @@ before answering any "what's happening in the market" question.
   (cheapest late evening when farmers list, priciest around midday); weekends ~3% cheaper
   for materials, Monday priciest. Two weeks only: unconfirmed for US and for single items.
 
+## Bot liquidity rules (owner's requirement, 1 Dec 2026)
+Every simulated bot trade must be one the real market could fill, even though no real
+auctions happen. Apply these to every bot (live and backtest) when strategies are built:
+- **Buys walk the real order book.** Use that snapshot's ladder (`data/ladders/`): fill
+  level by level at the listed prices, never more units than are listed, and at most ~10%
+  of the units within 5% of the floor. Fill price = weighted average of the levels taken,
+  not "lowest + 2%". Items without a ladder (whole-market scan only): don't trade them.
+- **Sells are capped by measured buying.** Per hour, sell at most ~25% of that hour's
+  est. sold units, only at or under the current lowest buyout (undercut by 1c), never
+  more than the market actually took. Zero buyers that hour = zero fills.
+- **Entry filter: only buy what can be sold back.** Position size ≤ ~5% of the item's
+  units bought per day (so the exit takes about a day at the sell cap); skip items with
+  fewer than ~50 bought/day or where days of supply (listed ÷ bought per day) is very
+  high (sellers already piled up).
+- Costs: 5% auction cut on every sale (deposit fees ignored for now).
+Note: the current backtest (`brain.py`) still uses the simpler "lowest + 2%, ≤10% of units
+listed" fill; switch it to these rules when the live strategies are built.
+Live bot strategies and a possible daily salary are still being brainstormed with the
+owner: don't build or document them as decided until asked.
+
 ## What the bots/scorecard showed so far (replay 25 Nov – 1 Dec, early!)
 Dip buyer +48%, Drain & refill +40%, Raid prep +19% (unsold basket), Coin flip −12%,
 Squeeze rider −57%. Labels vs random at 24h: Sellers backing off +7 pts, Sellers chasing
@@ -278,3 +298,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Tabbed layout with a View dropdown per tab (one section at a time), color themes (Beige, Sage, Midnight, Light, Dark, system), Bots moved to its own tab as a placeholder.
 - 2026-12-01: Removed the Transmute monitor section (config `recipes` and the Transmute watchlist group stay). Price and supply chart now sits under Big movers and is the first view in Trading.
 - 2026-12-01: Four blank live bots (Bot A–D, 25g each, no strategy) in `data/live/`, shown in Bots → Live trading; backtest moved to its own hidden view. Color layer: per-tab accent colors, banner page headers, colored cards/tiles/pills.
+- 2026-12-01: Bot liquidity rules (order-book fills, sells capped by measured buying, entry filter). Strategies/salary still being brainstormed, not recorded as decided.
