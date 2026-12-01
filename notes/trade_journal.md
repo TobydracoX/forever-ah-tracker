@@ -10,7 +10,7 @@ Mail "Incoming Amount" matches the listed prices, so it's treated as the sale pr
 | Item | Avg cost | Play | Units |
 |---|---|---|---|
 | Elixir of the Sages | 42s 77c | Raid prep hold | 23 (in for 9g 83s 71c) |
-| Elixir of the Mongoose | 74s 00c | Raid prep hold | 5 (in for 3g 70s) |
+| Elixir of the Mongoose | 78s 67c (5 @ 74s + 10 @ 81s, 17:22) | Raid prep hold | 15 (in for 11g 80s) |
 | Major Mana Potion (owner said "major mana") | 1g 15s 00c | Raid prep hold | 5 (in for 5g 75s) |
 
 ---
