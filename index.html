@@ -181,7 +181,7 @@ html[data-page="inventory"]{--pa:var(--s3);--pa2:var(--s1)}
 html[data-page="playbook"]{--pa:var(--s4);--pa2:var(--s2)}
 html[data-page="news"]{--pa:#d4941f;--pa2:var(--s2)}
 html[data-page="bots"]{--pa:#d0488f;--pa2:var(--s4)}
-html[data-page="setups"]{--pa:#2e9e6a;--pa2:var(--s1)}
+html[data-page="watchlist"]{--pa:#2e9e6a;--pa2:var(--s1)}
 .chk{list-style:none;margin:0;padding:6px 0 4px 18px;font-size:12.5px;white-space:normal}
 .chk li{display:flex;gap:8px;align-items:baseline;padding:2px 0;text-align:left}
 .chk .ok{color:var(--good);font-weight:700;width:14px} .chk .no{color:var(--bad);font-weight:700;width:14px}
@@ -391,8 +391,8 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     </div>
   </div>
 
-  <div class="card" id="setupCard" data-fold="setups" data-page="setups">
-    <h2>Setups and watchlist</h2>
+  <div class="card" id="setupCard" data-fold="setups" data-page="watchlist">
+    <h2>Watchlist</h2>
     <p class="sub">What each strategy's checklist says right now. <b>Setup</b> = every check passes (a bot may buy it). <b>Watch</b> = one check short. When several strategies agree on the same item, that's confluence. Click a row to see the checklist. Bots never have to buy: no setup, no trade, so they can sit on their gold waiting for better deals.</p>
     <div class="vctl">
       <label>Strategy <select id="suStrat"><option value="">All strategies</option></select></label>
@@ -1512,7 +1512,7 @@ const PAGES = [
   {id: 'inventory', name: 'Inventory', desc: 'What you hold, what it cost, what it is worth now.'},
   {id: 'playbook', name: 'Playbook', desc: 'How to read supply and price.'},
   {id: 'news', name: 'News', desc: 'Patch notes and market-relevant posts.'},
-  {id: 'setups', name: 'Setups', desc: 'Items to buy and items to watch, and which strategies agree.'},
+  {id: 'watchlist', name: 'Watchlist', desc: 'Items to buy and items to watch, which strategies agree, and why.'},
   {id: 'bots', name: 'Bots', desc: 'Paper-trading bots with fake gold, trading on real auction house prices every hour.'},
 ];
 // Each view lists the cards it shows (a card can appear in several views).
@@ -1523,7 +1523,7 @@ const VIEWS = {
   inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
-  setups: [{id: 'setups', name: 'Setups and watchlist', cards: ['setups']}],
+  watchlist: [{id: 'setups', name: 'Watchlist', cards: ['setups']}],
   bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};

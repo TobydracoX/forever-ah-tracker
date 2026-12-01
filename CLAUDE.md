@@ -77,13 +77,13 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/events.json` | Market-relevant news (Wowhead RSS, filtered). |
 | `data/recipes.json` | Every profession recipe in Forever (2,495): profession, skill category, crafted item, reagents with quantities. From `recipes.py`. |
 | `data/reagent_uses.json` | Item name → `{recipes, by_profession, used_in[]}`: how many recipes use it and which. 588 reagents. |
-| `brain.py` | Signal scoring + paper-trading bots (standard library). `collect.py` calls `brain.run()` after each new snapshot; it replays every snapshot newer than `data/brain/state.json` → `last_ts`. `python brain.py --rebuild` wipes `data/brain/` and replays all history (do this after changing bot or signal rules, then commit `data/brain/`). |
+| `brain.py` | Signal scoring + paper-trading bots (standard library). `collect.py` calls `brain.run()` after each new snapshot; it replays every snapshot newer than `data/brain/state.json` → `last_ts`. `python brain.py --rebuild` wipes `data/brain/` and replays all history (do this after changing bot or signal rules, then commit `data/brain/`). `python brain.py --scan` rewrites only `data/live/setups_now.json` for the newest snapshot without trading. |
 | `data/brain/summary.json` | What the dashboard's Bots section reads: each bot's value, return, closed trades, win rate, open positions; signal scorecard per market state (24h/72h right/wrong rates, average move); random-item baseline; latest 40 signals. |
 | `data/brain/trades.csv` | Every bot trade: `ts,bot,side,item,qty,price,value,reason,pnl` (copper). |
 | `data/brain/equity.csv` | Each bot's value every snapshot: `ts,bot,equity,cash,open`. |
 | `data/brain/signals.csv` | Fully scored signals (after 72h): state, expected direction, price at signal, units listed/usual, bought/posted 24h, price and result at 24h and 72h. Open signals live in `state.json`. |
 | `data/live/` | **Live bots** (`config.json` → `live_bots`: name, `start_gold`, `strategy`). Same files as `data/brain/` (state.json, summary.json, equity.csv, trades.csv). Created 1 Dec 2026 06:26 UTC with 25g each and no strategy. `--rebuild` never touches it; a live bot only acts on snapshots after its `created` time. Add a strategy by writing a function in `brain.py` → `LIVE_STRATEGIES` and putting its name in the bot's `strategy`. |
-| `data/live/setups_now.json` | What the **Setups** tab reads (rewritten every snapshot): for each strategy, items where every check passes (setup) or all but one (watch), with the checklist `[label, passed, value]`, depth floor, strength; `confluence` = item → number of strategies with a full setup; `open` = latest logged setups with 24h/72h results so far. |
+| `data/live/setups_now.json` | What the **Watchlist** tab reads (rewritten every snapshot): for each strategy, items where every check passes (setup) or all but one (watch), with the checklist `[label, passed, value]`, depth floor, strength; `confluence` = item → number of strategies with a full setup; `open` = latest logged setups with 24h/72h results so far. |
 | `data/live/setups.csv` | Every new full setup (once per strategy + item per 24h), taken by a bot or not, with its numbers (floor, z, z_prev, listed_vs_usual, sell-through by day, wall clear hours, days of supply, price vs 7-day VWAP, bought 24h) and the price/return 24h and 72h later. Rows are written once the 72h result is in; open ones live in `state.json`. **Use this to grade setups.** |
 | `data/live/positions.csv` | Every closed live-bot position: bot, strategy, item, entry/exit time, hold hours, units, cost, proceeds, P/L, return, exit and entry reason, plus the same entry numbers (`f_*`). For grading similar positions later. |
 | `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
@@ -165,7 +165,7 @@ labels are colored pills. Chart series
 colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
 surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
-**Setups** tab (`data/live/setups_now.json`): stats strip (buy setups, watch, confluence),
+**Watchlist** tab (URL `#watchlist`, card `setups`, `data/live/setups_now.json`): stats strip (buy setups, watch, confluence),
 table of setups and watch items per strategy (status, checks passed, how many strategies
 agree, depth floor, which checks are missing, which bot holds it); click a row for the full
 checklist with values; filters by strategy, setups/watch, search; plus the log of recent
@@ -376,3 +376,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Live bots start trading: A raid prep holder, B drain & refill, C dip buyer, D bottom catcher; order-book fills, next-hour sell fills, no buying into spikes; no salary for now.
 - 2026-12-01: Setups tab (setups + watchlist, checklists, confluence, setup log); bots never have to buy: checklist-based, max one new position per snapshot; setups.csv and positions.csv logged for grading; exits/asks on 3h median floor; z-score MAD floor.
 - 2026-12-01: Removed the one-buy-per-snapshot cap (owner); bots still only buy full setups and never have to spend.
+- 2026-12-01: Setups tab renamed **Watchlist**; `brain.py --scan` refreshes the watchlist without trading.

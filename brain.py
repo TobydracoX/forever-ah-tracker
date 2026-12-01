@@ -984,5 +984,26 @@ def write_summary(st, series):
         json.dump(summary, fh, indent=1)
 
 
+def scan_only():
+    """Refresh data/live/setups_now.json for the newest snapshot without trading (python brain.py --scan)."""
+    cfg = json.load(open("config.json"))
+    series, times = load()
+    t = max(times)
+    feats = {k: f for k, s in series.items() if (f := features(s, t))}
+    flows = {k: flow(series[k], t) for k in feats}
+    setups = scan_setups(feats, flows, cfg)
+    ls = live_load(cfg, t)
+    ls["last_setups"] = {strat: {item: {"met": v["met"], "total": v["total"], "full": v["full"], "strength": round(v["strength"], 3),
+                                        "checks": v["checks"], "floor": feats[item]["price"]}
+                                 for item, v in res.items() if v["met"] >= v["total"] - 1}
+                         for strat, res in setups.items()}
+    ls["last_setups_t"] = t
+    live_save(ls, series, ls.get("last_ts", t), [], [])
+    print("brain: setups refreshed for", iso(t))
+
+
 if __name__ == "__main__":
-    run(rebuild="--rebuild" in sys.argv)
+    if "--scan" in sys.argv:
+        scan_only()
+    else:
+        run(rebuild="--rebuild" in sys.argv)
