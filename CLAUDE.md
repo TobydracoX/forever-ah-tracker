@@ -478,3 +478,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Squeeze watch (`squeeze.py`, `data/live/squeeze.json`, Watchlist → Squeeze watch view): lifted now / unwinding / loaded across the whole market.
 - 2026-12-01: Squeeze watch: Loaded list first, Total supply column (units listed / auctions).
 - 2026-12-01: Squeeze watch shows what each item is (`kind` in squeeze.json: raid consumable/ingredient, high-end/gear/low-tier crafting, levelling mat, scroll, quest/collectible, potion, food, consumable, crafting mat). CLAUDE.md caught up: owner context (level 40, trading style, positions, TSM advice), snapshot time now ~:04 UTC, tab list, squeeze notes, market notes from the 1 Dec conversation.
+- 2026-12-01: Squeeze watch skips scrolls (owner: volume too low).

@@ -149,6 +149,8 @@ def build():
         usage = {}
     lifted, unwinding, loaded = [], [], []
     for name, rows in series.items():
+        if name.lower().startswith("scroll of"):  # owner: scrolls trade too little to bother
+            continue
         rows.sort()
         if len(rows) < 30 or rows[-1][0] < end - 1800:
             continue
