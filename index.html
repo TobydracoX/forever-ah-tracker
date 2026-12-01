@@ -33,8 +33,8 @@ html[data-theme="midnight"]{color-scheme:dark;--bg:#0d121c;--surface:#161c2b;--r
 .viewpick{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12.5px;color:var(--text2)}
 .viewpick select{font-size:13.5px;font-weight:550;padding:7px 34px 7px 12px;border-radius:9px;appearance:none;-webkit-appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;min-width:200px}
 .pagedesc{flex-basis:100%;margin:0;color:var(--text2);font-size:13px}
-.card[data-page]{display:none}
-.card[data-page].shown{display:block}
+.card[data-fold]{display:none}
+.card[data-fold].shown{display:block}
 button.fold,#foldAll{display:none !important}
 .card-head{margin-bottom:10px}
 .card.solo .fold-head > h2{display:none}
@@ -314,11 +314,6 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
         <th data-k="qty">Supply</th><th data-k="q7">Supply 7d</th><th data-k="sold">Sold 24h</th><th data-k="sig">Signal</th>
       </tr></thead><tbody></tbody></table>
     </div>
-  </div>
-  <div class="card" id="txCard" data-fold="transmute" data-page="trading">
-    <h2>Transmute monitor</h2>
-    <p class="sub" style="margin:6px 0 0">Profit per transmute at lowest buyouts, after the auction house cut (set in Inventory). The gap between the two lines is your profit.</p>
-    <div id="txBody"></div>
   </div>
 
   <div class="card" id="botCard" data-fold="bots" data-page="bots">
@@ -1114,87 +1109,10 @@ function setupInv() {
     INV.tx.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), item: known.value, type: INV_TYPE, qty, price, ts});
     saveInv(); $('#invQty').value = ''; $('#invPrice').value = ''; $('#invWhen').value = now(); err(''); drawInv();
   };
-  $('#invCut').oninput = () => { const v = parseFloat($('#invCut').value); if (!isNaN(v) && v >= 0 && v <= 50) { INV.cut = v; saveInv(); drawInv(); drawTransmute(); } };
+  $('#invCut').oninput = () => { const v = parseFloat($('#invCut').value); if (!isNaN(v) && v >= 0 && v <= 50) { INV.cut = v; saveInv(); drawInv(); } };
   $('#invExport').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(INV, null, 1)], {type: 'application/json'})); a.download = 'ah-inventory.json'; a.click(); };
   $('#invImport').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const v = JSON.parse(await f.text()); if (!Array.isArray(v.tx)) throw 0; INV = Object.assign({cut: 5}, v); saveInv(); $('#invCut').value = INV.cut; drawInv(); err(''); } catch { err('That file isn\'t an inventory export.'); } e.target.value = ''; };
   drawInv();
-}
-
-// ---------- transmute monitor ----------
-const TX_CHARTS = {};
-async function latestDashLadder() {
-  const files = M.ladders || []; if (!files.length) return null;
-  return loadLadder(files[files.length - 1]);
-}
-function wallStats(l) {
-  if (!l || !l.length) return null;
-  const lo = l[0][0], tot = l.reduce((a, x) => a + x[1], 0);
-  const atFloor = l.filter(x => x[0] <= lo * 1.001), u = atFloor.reduce((a, x) => a + x[1], 0), n = atFloor.reduce((a, x) => a + x[2], 0);
-  const w5 = l.filter(x => x[0] <= lo * 1.05).reduce((a, x) => a + x[1], 0);
-  return {floorUnits: u, floorSellers: n, within5: w5, total: tot, share5: tot ? w5 / tot : 0};
-}
-async function drawTransmute() {
-  const recs = Object.entries(M.recipes || {}).filter(([out]) => /Bar$/.test(out));
-  const body = $('#txBody'); if (!recs.length) { body.innerHTML = '<p class="sub">No transmute recipes in config.json.</p>'; return; }
-  await loadBackground();
-  const names = new Set(recs.flatMap(([o, r]) => [o, ...Object.keys(r)]));
-  await Promise.all([...names].map(loadMarketItem));
-  const lad = await latestDashLadder();
-  const cut = (INV && INV.cut != null ? INV.cut : 5) / 100;
-  body.innerHTML = '';
-  for (const [out, rec] of recs) {
-    // profit series: for every snapshot where the bar and all materials have a price
-    const series = {};
-    const add = (n, f) => (DATA[n] || []).forEach(r => { if (r.min === null) return; (series[r.t] = series[r.t] || {})[n] = r.min; });
-    add(out); Object.keys(rec).forEach(n => add(n));
-    const pts = Object.entries(series).map(([t, v]) => ({t: +t, v})).filter(p => p.v[out] != null && Object.keys(rec).every(n => p.v[n] != null)).sort((a, b) => a.t - b.t)
-      .map(p => { const cost = Object.entries(rec).reduce((a, [n, q]) => a + p.v[n] * q, 0); return {t: p.t, bar: p.v[out], cost, profit: p.v[out] * (1 - cut) - cost}; });
-    const now = pts[pts.length - 1], st = stats(out), vs = volStats(out);
-    const ws = wallStats(lad && lad.items && lad.items[out] && lad.items[out].l);
-    const wrap = document.createElement('div'); wrap.className = 'txrow';
-    const h = document.createElement('h3'); h.textContent = out + '  (' + Object.entries(rec).map(([n, q]) => q + '× ' + n).join(' + ') + ')'; wrap.append(h);
-    const tiles = document.createElement('div'); tiles.className = 'tiles';
-    const tile = (l, v, c) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<div class="l"></div><div class="v"></div>'; d.children[0].textContent = l; d.children[1].textContent = v; if (c) d.children[1].classList.add(c); tiles.append(d); };
-    if (now) {
-      const p = now.profit;
-      tile('Bar sells for', money(now.bar)); tile('Materials cost', money(now.cost));
-      tile('Profit per transmute', (p < 0 ? '−' : '+') + money(Math.abs(p)), p < 0 ? 'down' : 'up');
-      tile('Margin', pct(p / now.cost).replace('-', '−'), p < 0 ? 'down' : 'up');
-      const day = pts.filter(x => x.t > now.t - DAY), avg = day.length ? day.reduce((a, x) => a + x.profit, 0) / day.length : null;
-      tile('Avg profit, 24h', avg === null ? '–' : (avg < 0 ? '−' : '+') + money(Math.abs(avg)));
-    } else tile('Profit per transmute', 'Collecting data');
-    tile('Bars listed', st ? st.qty.toLocaleString() : '–');
-    tile('Supply 1d', vs && vs.v1 !== null ? (vs.v1 < 0 ? '▼ ' : '▲ ') + Math.abs(Math.round(vs.v1 * 100)) + '%' : '–');
-    wrap.append(tiles);
-    const note = document.createElement('p'); note.className = 'txnote';
-    if (ws) {
-      const crowded = ws.share5 >= 0.5;
-      note.innerHTML = '';
-      const b = document.createElement('b'); b.textContent = ws.floorUnits + ' bars at the floor from ' + ws.floorSellers + (ws.floorSellers === 1 ? ' seller' : ' sellers') + '. ';
-      note.append(b, document.createTextNode(Math.round(ws.share5 * 100) + '% of all listed bars are within 5% of the lowest price. '
-        + (crowded ? 'Sellers are queued at the floor, so the price is unlikely to rise until buyers clear that pile. If you sell, expect to undercut or wait in line.'
-                   : 'Little is stacked at the floor, so a few purchases can move the price up.')));
-    } else note.textContent = 'Order book for ' + out + ' starts with the next snapshot.';
-    wrap.append(note);
-    const div = document.createElement('div'); div.className = 'chart small'; div.style.height = '190px'; div.style.marginTop = '10px';
-    const cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Bar price and material cost over time for ' + out); div.append(cv); wrap.append(div);
-    const leg = document.createElement('div'); leg.className = 'legend';
-    leg.innerHTML = '<span><i class="sw" style="border-color:var(--s1)"></i>Bar price after cut</span><span><i class="sw" style="border-color:var(--s2);border-top-style:dashed"></i>Materials cost</span>';
-    wrap.append(leg);
-    body.append(wrap);
-    if (TX_CHARTS[out]) TX_CHARTS[out].destroy();
-    if (pts.length) {
-      const grid = {color: css('--grid')}, tick = {color: css('--muted')};
-      TX_CHARTS[out] = new Chart(cv, {type: 'line', data: {datasets: [
-        {label: 'Bar price after cut', data: pts.map(p => ({x: p.t, y: p.bar * (1 - cut)})), borderColor: css('--s1'), backgroundColor: css('--s1') + '1f', fill: '+1', borderWidth: 2, pointRadius: pts.length < 30 ? 3 : 0, tension: .2},
-        {label: 'Materials cost', data: pts.map(p => ({x: p.t, y: p.cost})), borderColor: css('--s2'), borderDash: [6, 4], borderWidth: 2, pointRadius: pts.length < 30 ? 3 : 0, tension: .2}]},
-        options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
-          plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => c.dataset.label + ': ' + money(c.parsed.y),
-            footer: i => { const pr = i[0].parsed.y - i[1].parsed.y; return 'Profit: ' + (pr < 0 ? '−' : '+') + money(Math.abs(pr)); }}}},
-          scales: {x: {type: 'linear', min: pts[0].t, max: pts[pts.length - 1].t, grid: {display: false}, ticks: {...tick, maxTicksLimit: 6, callback: v => fmtDate(v)}},
-                   y: {grid, afterFit: a => { a.width = 72; }, ticks: {...tick, callback: v => money(v)}}}}});
-    }
-  }
 }
 
 // ---------- big movers ----------
@@ -1396,47 +1314,54 @@ async function drawBots() {
 // ---------- pages, views and theme ----------
 const PAGES = [
   {id: 'market', name: 'Market', desc: 'Prices, supply and order books for everything tracked.'},
-  {id: 'trading', name: 'Trading', desc: 'Profit calculators for crafting and transmutes.'},
+  {id: 'trading', name: 'Trading', desc: 'Price history for any item, and what is cheaper to craft than to buy.'},
   {id: 'inventory', name: 'Inventory', desc: 'What you hold, what it cost, what it is worth now.'},
   {id: 'playbook', name: 'Playbook', desc: 'How to read supply and price.'},
   {id: 'news', name: 'News', desc: 'Patch notes and market-relevant posts.'},
   {id: 'bots', name: 'Bots', desc: 'Paper-trading bots, running in the background.'},
 ];
+// Each view lists the cards it shows (a card can appear in several views).
+const VIEWS = {
+  market: [{id: 'bigmovers', name: 'Big movers', cards: ['bigmovers', 'chart']}, {id: 'chart', name: 'Price and supply', cards: ['chart']},
+           {id: 'book', name: 'Order book', cards: ['book']}, {id: 'volume', name: 'Volume: units listed', cards: ['volume']}, {id: 'items', name: 'All items', cards: ['items']}],
+  trading: [{id: 'chart', name: 'Price and supply', cards: ['chart']}, {id: 'craft', name: 'Craft or buy', cards: ['craft']}],
+  inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],
+  playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
+  news: [{id: 'events', name: 'Events', cards: ['events']}],
+  bots: [{id: 'bots', name: 'Bots', cards: ['bots']}],
+};
 let PAGE = 'market', VIEW = {};
 try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
-const cardsOf = pg => [...document.querySelectorAll('.card[data-page="' + pg + '"]')];
-const cardName = c => c.querySelector('h2').textContent.trim();
 function afterShow(card) {
   const f = card.dataset.fold;
   if (f === 'book') paintBook();
-  if (f === 'transmute') Object.values(TX_CHARTS).forEach(c => c.resize());
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); }
 }
 function showView(pg, view, push = true) {
-  if (!PAGES.some(p => p.id === pg)) pg = 'market';
+  if (!VIEWS[pg]) pg = 'market';
   PAGE = pg;
-  const cards = cardsOf(pg);
+  const views = VIEWS[pg];
   if (view) VIEW[pg] = view;
   let v = VIEW[pg];
-  if (v !== 'all' && !cards.some(c => c.dataset.fold === v)) v = cards[0] && cards[0].dataset.fold;
+  if (v !== 'all' && !views.some(x => x.id === v)) v = views[0].id;
   VIEW[pg] = v;
   try { localStorage.setItem('ah-views', JSON.stringify(VIEW)); localStorage.setItem('ah-page', pg); } catch {}
-  document.querySelectorAll('.card[data-page]').forEach(c => c.classList.toggle('solo', cardsOf(c.dataset.page).length === 1));
-  document.querySelectorAll('.card[data-page]').forEach(c => c.classList.toggle('shown', c.dataset.page === pg && (v === 'all' || c.dataset.fold === v)));
+  const want = new Set(v === 'all' ? views.flatMap(x => x.cards) : views.find(x => x.id === v).cards);
+  document.querySelectorAll('.card[data-fold]').forEach(c => { c.classList.toggle('shown', want.has(c.dataset.fold)); c.classList.toggle('solo', views.length === 1); });
   document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.p === pg; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const meta = PAGES.find(p => p.id === pg);
   $('#pageTitle').textContent = meta.name;
   $('#pageDesc').textContent = meta.desc;
   const sel = $('#viewSel'); sel.innerHTML = '';
-  cards.forEach(c => sel.append(new Option(cardName(c), c.dataset.fold)));
-  if (cards.length > 1) sel.append(new Option('Show all on this page', 'all'));
+  views.forEach(x => sel.append(new Option(x.name, x.id)));
+  if (views.length > 1) sel.append(new Option('Show all on this page', 'all'));
   sel.value = v;
-  $('#viewPick').style.display = cards.length > 1 ? '' : 'none';
-  if (push) history.replaceState(null, '', '#' + pg + (cards.length > 1 ? '/' + v : ''));
-  cards.filter(c => c.classList.contains('shown')).forEach(c => { c.classList.remove('folded'); afterShow(c); });
+  $('#viewPick').style.display = views.length > 1 ? '' : 'none';
+  if (push) history.replaceState(null, '', '#' + pg + (views.length > 1 ? '/' + v : ''));
+  document.querySelectorAll('.card.shown').forEach(c => { c.classList.remove('folded'); afterShow(c); });
 }
-function openChart() { showView('market', 'chart'); window.scrollTo({top: 0}); }
+function openChart() { const v = (VIEWS[PAGE] || []).find(x => x.cards.includes('chart')); showView(v ? PAGE : 'market', v && PAGE !== 'market' ? v.id : (VIEW.market === 'bigmovers' ? 'bigmovers' : 'chart')); document.querySelector('[data-fold="chart"]').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 function setupPages() {
   const tabs = $('#tabs');
   PAGES.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p.id; b.textContent = p.name; b.setAttribute('role', 'tab');
@@ -1455,7 +1380,6 @@ function setupPages() {
 }
 function redrawAll() {
   try { draw(); } catch {}
-  try { drawTransmute(); } catch {}
   try { drawBook(); } catch {}
   try { drawBots(); } catch {}
 }
@@ -1507,7 +1431,6 @@ function setFold(card, folded) {
   saveFolded(); card._sync(); syncFoldAll();
   if (!folded) { // charts measured while hidden need a redraw
     if (card.dataset.fold === 'book') paintBook();
-    if (card.dataset.fold === 'transmute') Object.values(TX_CHARTS).forEach(c => c.resize());
     if (card.dataset.fold === 'bots' && BOT_CHART) BOT_CHART.resize();
     if (card.dataset.fold === 'chart') { pc && pc.resize(); sc && sc.resize(); }
   }
@@ -1540,7 +1463,7 @@ async function init() {
   buildSelect();
   sel.onchange = () => { CUR = sel.value; draw(); };
   drawHealth(); setInterval(drawHealth, 60e3);
-  fillSearch().then(setupInv).then(drawTransmute);
+  fillSearch().then(setupInv);
   setupBigMovers();
   drawBots();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');

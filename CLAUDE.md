@@ -119,8 +119,10 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
 ## Dashboard sections (index.html)
 Layout (Dec 1): sticky header with **tabs** (Market, Trading, Inventory, Playbook, News,
 Bots) and a **theme picker** (system, Light, Beige, Sage, Dark, Midnight; localStorage
-`ah-theme`, set on `<html data-theme>`). Each tab shows one section at a time, chosen from
-a **View** dropdown (plus "Show all on this page"); the URL hash is `#page/view` and the
+`ah-theme`, set on `<html data-theme>`). Each tab shows one view at a time, chosen from a **View**
+dropdown (plus "Show all on this page"); views are defined in `VIEWS` in index.html and
+a card can appear in several (Market → Big movers shows Big movers with the Price and
+supply chart below it; Trading → Price and supply / Craft or buy); the URL hash is `#page/view` and the
 last page/view is remembered (`ah-page`, `ah-views`). Cards carry `data-page`; clicking an
 item row anywhere opens Market → Price and supply. Fold buttons are hidden. Chart series
 colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
@@ -151,12 +153,7 @@ Drying up, Sold out); top 20 with Show all; row click opens the chart. Item pick
 categories) with ☆ favorite and a **search box over every tracked item**: dashboard,
 background (loads `prices-bg`) and whole-market items (loads the last 8 days of
 `data/market` files; prices and supply only, no order book, no est. sold); tiles (lowest, median now/24h/7d, vs 7-day low, supply,
-est. sold), price chart with event lines, supply chart, **Transmute monitor** (for each
-`Bar` recipe in `config.recipes`: bar price, materials cost, profit after the AH cut,
-margin, 24h average profit, bars listed, supply 1d; a floor-wall line from the newest
-`ladders-dash` file (units and sellers at the floor, % within 5%); chart of bar price
-after cut vs materials cost; history merges dashboard, `prices-bg` and `data/market`
-rows), **Order book** heatmap
+est. sold), price chart with event lines, supply chart, **Order book** heatmap
 (Listed/Bought, 24h/3d/7d, walls in orange, floor line, "Listed now" depth bars),
 **All items** table (category chips, ★ Favorites, sortable), **Volume** table (group,
 shrinking/growing, period, min %, min listed, search, include background items),
@@ -272,3 +269,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-11-30: Demand means measured numbers first: listed, bought per hour/day, days of supply, refill speed.
 - 2026-12-01: Dashboard redesign (sticky header with nav, Market/Trading/You/News groups, cleaner cards/tables/controls). `brain.py`: signal scorecard + five paper-trading bots in `data/brain/`, run after every snapshot; new Bots and signal accuracy section; `config.json` → `bot_events`.
 - 2026-12-01: Tabbed layout with a View dropdown per tab (one section at a time), color themes (Beige, Sage, Midnight, Light, Dark, system), Bots moved to its own tab as a placeholder.
+- 2026-12-01: Removed the Transmute monitor section (config `recipes` and the Transmute watchlist group stay). Price and supply chart now sits under Big movers and is the first view in Trading.
