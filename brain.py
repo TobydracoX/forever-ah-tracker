@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 
 DATA = "data"
 OUT = os.path.join(DATA, "brain")
+LIVE = os.path.join(DATA, "live")   # live bots: never wiped by --rebuild, only trade on snapshots after they were created
 HOUR, DAY = 3600, 86400
 START_CASH = 1_000_000          # 100g per bot
 POSITION = 200_000              # 20g per trade
@@ -297,6 +298,55 @@ def step_bots(bots, feats, entered, series, t, events, log):
             buy(b, item, liquid[item], t, "Random pick", log)
 
 
+# ---------------- live bots ----------------
+# Strategies for live bots, by name (config.json -> live_bots[].strategy). A bot whose
+# strategy is null or unknown just holds its gold. Each function gets
+# (bot, feats, entered, series, t, log) and may call buy()/sell()/manage_exits().
+LIVE_STRATEGIES = {}
+
+
+def live_load(cfg, last_ts):
+    path = os.path.join(LIVE, "state.json")
+    ls = json.load(open(path)) if os.path.exists(path) else {"created": last_ts, "bots": {}}
+    for b in cfg.get("live_bots", []):
+        if b["name"] not in ls["bots"]:
+            nb = new_bot(b)
+            nb["cash"] = int(b.get("start_gold", 25) * 10000)
+            nb["start"] = nb["cash"]
+            nb["created"] = last_ts
+            ls["bots"][b["name"]] = nb
+        ls["bots"][b["name"]]["strategy"] = b.get("strategy")
+    return ls
+
+
+def live_step(ls, feats, entered, series, t, log, equity):
+    for name, b in ls["bots"].items():
+        if t <= b.get("created", 0):
+            continue
+        fn = LIVE_STRATEGIES.get(b.get("strategy") or "")
+        if fn:
+            fn(b, feats, entered, series, t, log)
+        equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
+
+
+def live_save(ls, series, t, trades, equity):
+    os.makedirs(LIVE, exist_ok=True)
+    append_csv(os.path.join(LIVE, "trades.csv"), ["ts", "bot", "side", "item", "qty", "price", "value", "reason", "pnl"], trades)
+    append_csv(os.path.join(LIVE, "equity.csv"), ["ts", "bot", "equity", "cash", "open"], equity)
+    with open(os.path.join(LIVE, "state.json"), "w") as fh:
+        json.dump(ls, fh, separators=(",", ":"))
+    bots = []
+    for name, b in ls["bots"].items():
+        eq = value_of(b, series, t) if t > b.get("created", 0) else b["cash"]
+        closed = b["wins"] + b["losses"]
+        bots.append({"name": name, "strategy": b.get("strategy"), "start": b["start"], "since": iso(b["created"]) if b.get("created") else None,
+                     "equity": int(eq), "cash": int(b["cash"]), "ret": round(eq / b["start"] - 1, 4), "realized": int(b["realized"]),
+                     "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None,
+                     "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "since": iso(p["t"]), "reason": p["reason"]} for k, p in b["pos"].items()]})
+    with open(os.path.join(LIVE, "summary.json"), "w") as fh:
+        json.dump({"updated": iso(t), "created": iso(ls["created"]) if ls["created"] else None, "bots": bots}, fh, indent=1)
+
+
 # ---------------- signals ----------------
 
 def score_signals(open_sigs, series, t, done_rows):
@@ -349,7 +399,7 @@ def score_baseline(base, series, t, agg):
 # ---------------- run ----------------
 
 def append_csv(path, header, rows):
-    if not rows:
+    if not rows and os.path.exists(path):
         return
     new = not os.path.exists(path)
     with open(path, "a", newline="") as fh:
@@ -378,11 +428,15 @@ def run(rebuild=False):
         st["bots"].setdefault(b["name"], new_bot(b))
 
     series, times = load()
+    # live bots start from the newest snapshot already known when they are first created
+    ls = live_load(cfg, max(times) if times else 0)
     todo = [t for t in times if t > st["last_ts"]]
     if not todo:
+        live_save(ls, series, max(times) if times else 0, [], [])
         print("brain: nothing new")
         return
     trades, equity, sig_rows, done_sigs = [], [], [], []
+    live_trades, live_equity = [], []
     for t in todo:
         feats = {}
         for item, s in series.items():
@@ -407,6 +461,7 @@ def run(rebuild=False):
         baseline_sample(series, feats, t, st["baseline_open"])
         st["baseline_open"] = score_baseline(st["baseline_open"], series, t, st["baseline"])
         step_bots(st["bots"], feats, entered, series, t, events, trades)
+        live_step(ls, feats, entered, series, t, live_trades, live_equity)
         for name, b in st["bots"].items():
             equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
         st["last_ts"] = t
@@ -426,6 +481,7 @@ def run(rebuild=False):
     with open(state_path, "w") as fh:
         json.dump(st, fh, separators=(",", ":"))
     write_summary(st, series)
+    live_save(ls, series, st["last_ts"], live_trades, live_equity)
     print(f"brain: processed {len(todo)} snapshots, {len(trades)} trades, {len(done_sigs)} signals fully scored")
 
 

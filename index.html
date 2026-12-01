@@ -170,6 +170,50 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
 .subhead{font-size:13px;font-weight:600;margin:22px 0 0;color:var(--text)}
 .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--border2);color:var(--text2)}
 .pill.up{border-color:color-mix(in srgb,var(--good) 45%,transparent)} .pill.down{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+
+/* ---------- color layer: each tab has its own accent (--pa), used only for decoration ---------- */
+html{--pa:var(--s1);--pa2:var(--s4)}
+html[data-page="market"]{--pa:var(--s1);--pa2:var(--s3)}
+html[data-page="trading"]{--pa:var(--s2);--pa2:#e0a32e}
+html[data-page="inventory"]{--pa:var(--s3);--pa2:var(--s1)}
+html[data-page="playbook"]{--pa:var(--s4);--pa2:var(--s2)}
+html[data-page="news"]{--pa:#d4941f;--pa2:var(--s2)}
+html[data-page="bots"]{--pa:#d0488f;--pa2:var(--s4)}
+body{background:radial-gradient(1200px 420px at 8% -120px,color-mix(in srgb,var(--pa) 13%,transparent),transparent 70%),radial-gradient(900px 380px at 100% -80px,color-mix(in srgb,var(--pa2) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;transition:background .3s}
+.logo{background:linear-gradient(135deg,var(--pa),var(--pa2)) !important;transition:background .3s}
+.tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border2),inset 0 -2px 0 var(--pa)}
+.pagebar{position:relative;overflow:hidden;margin-top:24px;padding:20px 22px;border-radius:16px;border:1px solid color-mix(in srgb,var(--pa) 22%,var(--border));background:linear-gradient(120deg,color-mix(in srgb,var(--pa) 16%,var(--surface)),color-mix(in srgb,var(--pa2) 9%,var(--surface)) 70%,var(--surface))}
+.pagebar::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pa) 22%,transparent),transparent 70%);pointer-events:none}
+.pagebar h2{display:flex;align-items:center;gap:10px;font-size:22px}
+.pagebar h2::before{content:"";width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--pa),var(--pa2))}
+.pagebar .viewpick select{border-color:color-mix(in srgb,var(--pa) 35%,var(--border2))}
+.card{border-top:3px solid color-mix(in srgb,var(--pa) 70%,transparent)}
+.card h2{color:color-mix(in srgb,var(--pa) 35%,var(--text))}
+button.on,.seg button.on,.chips button.on{background:color-mix(in srgb,var(--pa) 15%,var(--surface));color:color-mix(in srgb,var(--pa) 70%,var(--text));border-color:color-mix(in srgb,var(--pa) 50%,transparent)}
+.tile{background:linear-gradient(180deg,color-mix(in srgb,var(--pa) 7%,var(--raised)),var(--raised));border-left:3px solid color-mix(in srgb,var(--pa) 55%,transparent)}
+thead th{background:color-mix(in srgb,var(--pa) 7%,var(--raised))}
+.vctl{background:color-mix(in srgb,var(--pa) 5%,var(--raised))}
+tbody tr:hover td{background:color-mix(in srgb,var(--pa) 7%,transparent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.tag.up{color:var(--good)} .tag.down{color:var(--bad)} .tag.neutral{color:var(--text2)}
+input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,var(--pa) 50%,transparent)}
+
+/* live bots */
+.livestats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:4px}
+.ls{padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 12%,var(--raised)),var(--raised));border:1px solid var(--border)}
+.ls .l{font-size:11.5px;color:var(--text2)} .ls .v{font-size:19px;font-weight:650;margin-top:2px}
+.livegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.livebot{position:relative;border-radius:14px;padding:14px 16px 12px;border:1px solid color-mix(in srgb,var(--bc) 30%,var(--border));background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 14%,var(--surface)),var(--surface) 65%);overflow:hidden}
+.livebot::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--bc)}
+.lb-top{display:flex;align-items:center;gap:10px}
+.lb-avatar{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--bc),color-mix(in srgb,var(--bc) 60%,#000));box-shadow:0 2px 6px color-mix(in srgb,var(--bc) 35%,transparent)}
+.lb-name{font-weight:650;font-size:14px}
+.lb-strat{font-size:12px;color:var(--text2)}
+.lb-eq{font-size:24px;font-weight:700;margin-top:12px;letter-spacing:-.01em}
+.lb-eq .pill{font-size:12px;font-weight:600;vertical-align:4px}
+.lb-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.lb-spark{position:relative;height:64px;margin-top:10px}
+.lb-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);border:1px dashed var(--border2);border-radius:8px}
 </style>
 </head>
 <body>
@@ -316,8 +360,13 @@ tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;m
     </div>
   </div>
 
+  <div class="card" id="liveCard" data-fold="live" data-page="bots">
+    <h2>Live trading</h2>
+    <div id="liveBody"><p class="empty">Loading…</p></div>
+  </div>
+
   <div class="card" id="botCard" data-fold="bots" data-page="bots">
-    <h2>Bots</h2>
+    <h2>Backtest on past data</h2>
     
     <div id="botBody"><p class="empty">Loading…</p></div>
   </div>
@@ -1197,7 +1246,7 @@ async function drawBigMovers() {
     cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c;
       if (i === 0) { const ct = catOf(r.name); if (ct) td.prepend(dotEl(ct)); else { const d = document.createElement('span'); d.className = 'dot'; d.style.background = 'transparent'; d.style.border = '1px solid var(--muted)'; td.prepend(d); }
         if (r.kind !== 'dash') { const t = document.createElement('span'); t.className = 'sub'; t.style.marginLeft = '6px'; t.style.fontSize = '11px'; t.textContent = r.kind === 'bg' ? 'bg' : 'market'; t.title = r.kind === 'bg' ? 'Background item' : 'Whole-market item'; td.append(t); } }
-      if (i === 1) td.className = READ_CLASS[r.read] || '';
+      if (i === 1 && r.read) { td.textContent = ''; td.append(mk('span', {class: 'tag ' + (READ_CLASS[r.read] || 'neutral')}, r.read)); }
       if (i === 4) td.className = cls(r.dp);
       if (i === 7) td.className = cls(r.qNow === 0 && r.bq > 0 ? -1 : r.dq);
       tr.append(td); });
@@ -1219,7 +1268,7 @@ function setupBigMovers() {
 
 // ---------- bots and signal accuracy ----------
 const BOT_COLORS = {'Squeeze rider': '--s1', 'Drain & refill': '--s2', 'Dip buyer': '--s3', 'Raid prep': '--s4', 'Coin flip': '--muted'};
-let BOT_SEL = null, BOT_CHART = null, BOT_DATA = null, BOT_DETAILS = false;
+let BOT_SEL = null, BOT_CHART = null, BOT_DATA = null, BOT_DETAILS = true;
 const gold1 = c => (c / 10000).toLocaleString(undefined, {maximumFractionDigits: 1}) + 'g';
 function mk(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) if (k !== null && k !== undefined) e.append(k); return e; }
 function simpleTable(head, rows, opts = {}) {
@@ -1318,7 +1367,7 @@ const PAGES = [
   {id: 'inventory', name: 'Inventory', desc: 'What you hold, what it cost, what it is worth now.'},
   {id: 'playbook', name: 'Playbook', desc: 'How to read supply and price.'},
   {id: 'news', name: 'News', desc: 'Patch notes and market-relevant posts.'},
-  {id: 'bots', name: 'Bots', desc: 'Paper-trading bots, running in the background.'},
+  {id: 'bots', name: 'Bots', desc: 'Paper-trading bots with fake gold, trading on real auction house prices every hour.'},
 ];
 // Each view lists the cards it shows (a card can appear in several views).
 const VIEWS = {
@@ -1328,7 +1377,7 @@ const VIEWS = {
   inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
-  bots: [{id: 'bots', name: 'Bots', cards: ['bots']}],
+  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};
 try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
@@ -1336,11 +1385,13 @@ function afterShow(card) {
   const f = card.dataset.fold;
   if (f === 'book') paintBook();
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
+  if (f === 'live') Object.values(LIVE_CHARTS).forEach(c => c.resize());
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); }
 }
 function showView(pg, view, push = true) {
   if (!VIEWS[pg]) pg = 'market';
   PAGE = pg;
+  document.documentElement.dataset.page = pg;
   const views = VIEWS[pg];
   if (view) VIEW[pg] = view;
   let v = VIEW[pg];
@@ -1382,6 +1433,56 @@ function redrawAll() {
   try { draw(); } catch {}
   try { drawBook(); } catch {}
   try { drawBots(); } catch {}
+  try { drawLive(); } catch {}
+}
+
+// ---------- live bots ----------
+const LIVE_COLORS = ['--s1', '--s2', '--s3', '--s4'];
+const LIVE_CHARTS = {};
+async function drawLive() {
+  const body = $('#liveBody');
+  const get = async (u, txt) => { try { const r = await fetch(u + '?v=' + Date.now()); if (!r.ok) return null; return txt ? r.text() : r.json(); } catch { return null; } };
+  const [sum, eqTxt, trTxt] = await Promise.all([get('data/live/summary.json'), get('data/live/equity.csv', 1), get('data/live/trades.csv', 1)]);
+  if (!sum) { body.innerHTML = '<p class="empty">Live bots start with the next hourly run.</p>'; return; }
+  const rows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.split(','); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
+  const eq = rows(eqTxt), trades = rows(trTxt);
+  body.innerHTML = '';
+  const total = sum.bots.reduce((a, b) => a + b.equity, 0), start = sum.bots.reduce((a, b) => a + b.start, 0);
+  const since = sum.created ? fmtTime(Date.parse(sum.created)) : '–';
+  const stats = mk('div', {class: 'livestats'});
+  const stat = (l, v, cls) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  stat('Bots running', String(sum.bots.length));
+  stat('Combined balance', gold1(total));
+  stat('Profit / loss', (total - start < 0 ? '−' : '+') + gold1(Math.abs(total - start)), bsc(total / start - 1));
+  stat('Trades', String(trades.length));
+  stat('Live since', since);
+  body.append(stats);
+  const grid = mk('div', {class: 'livegrid'});
+  sum.bots.forEach((b, i) => {
+    const col = css(LIVE_COLORS[i % 4]);
+    const card = mk('div', {class: 'livebot', style: '--bc:' + col});
+    const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
+    card.append(
+      mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.strategy ? 'Strategy: ' + b.strategy : 'No strategy yet'))),
+      mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))),
+      mk('div', {class: 'lb-meta'}, `Started with ${gold1(b.start)} · ${b.positions.length} open · ${b.closed} closed`));
+    const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
+    if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
+    grid.append(card);
+    requestAnimationFrame(() => {
+      if (LIVE_CHARTS[b.name]) LIVE_CHARTS[b.name].destroy();
+      LIVE_CHARTS[b.name] = new Chart(cv, {type: 'line', data: {datasets: [{data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .3}]},
+        options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.parsed.y.toFixed(2) + 'g'}}},
+          scales: {x: {type: 'linear', display: false}, y: {display: false, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}});
+    });
+  });
+  body.append(grid);
+  body.append(mk('h3', {class: 'subhead'}, 'Live trades'));
+  body.append(simpleTable(['Time', 'Bot', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit'],
+    trades.slice(-20).reverse().map(t => [fmtTime(Date.parse(t.ts)), t.bot, t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
+      t.pnl === '' || t.pnl === undefined ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}]),
+    {empty: 'No trades yet. The bots have no strategy, so they are holding their gold.', left: [0, 1, 2, 3]}));
+  body.append(mk('p', {class: 'sub', style: 'margin:10px 0 0'}, 'Same rules as the backtest: buy at the lowest buyout + 2%, at most 10% of what is listed; sell at the lowest buyout minus the 5% cut, no faster than a quarter of what buyers take each hour. Balance = gold + holdings at today\'s price after the cut.'));
 }
 
 // ---------- health warning ----------
@@ -1466,6 +1567,7 @@ async function init() {
   fillSearch().then(setupInv);
   setupBigMovers();
   drawBots();
+  drawLive();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');
     if ([...$('#allItems').options].some(o => o.value === v)) { selectItem(v); e.target.value = ''; e.target.blur(); } });
   $('#itemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim().toLowerCase();

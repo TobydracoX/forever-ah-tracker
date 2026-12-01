@@ -82,6 +82,7 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/brain/trades.csv` | Every bot trade: `ts,bot,side,item,qty,price,value,reason,pnl` (copper). |
 | `data/brain/equity.csv` | Each bot's value every snapshot: `ts,bot,equity,cash,open`. |
 | `data/brain/signals.csv` | Fully scored signals (after 72h): state, expected direction, price at signal, units listed/usual, bought/posted 24h, price and result at 24h and 72h. Open signals live in `state.json`. |
+| `data/live/` | **Live bots** (`config.json` → `live_bots`: name, `start_gold`, `strategy`). Same files as `data/brain/` (state.json, summary.json, equity.csv, trades.csv). Created 1 Dec 2026 06:26 UTC with 25g each and no strategy. `--rebuild` never touches it; a live bot only acts on snapshots after its `created` time. Add a strategy by writing a function in `brain.py` → `LIVE_STRATEGIES` and putting its name in the bot's `strategy`. |
 | `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
 | `recipes.py` + `.github/workflows/recipes.yml` | Recipe crawler, run by hand (Actions → "Update recipe data") after patches. |
 
@@ -124,11 +125,17 @@ dropdown (plus "Show all on this page"); views are defined in `VIEWS` in index.h
 a card can appear in several (Market → Big movers shows Big movers with the Price and
 supply chart below it; Trading → Price and supply / Craft or buy); the URL hash is `#page/view` and the
 last page/view is remembered (`ah-page`, `ah-views`). Cards carry `data-page`; clicking an
-item row anywhere opens Market → Price and supply. Fold buttons are hidden. Chart series
+item row anywhere opens Market → Price and supply. Fold buttons are hidden. Each tab has a
+decorative accent color (`--pa`/`--pa2` on `<html data-page>`: Market blue/teal, Trading
+orange/amber, Inventory teal, Playbook purple, News amber, Bots pink): page banner, card top
+border, tab underline, selected buttons, tiles, table headers. Big movers "What happened"
+labels are colored pills. Chart series
 colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
 surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
-**Bots** tab (`data/brain/`), shown as a placeholder (bot cards + "Show early results" button that reveals the full view below): five paper-trading bots, each started with
+**Bots** tab has two views. **Live trading** (default): stats strip, one colored card per
+live bot (balance, P/L, strategy, sparkline of balance), live trades table, from
+`data/live/`. **Backtest on past data** (hidden behind the View dropdown, `data/brain/`): five paper-trading bots, each started with
 100g on 25 Nov (history replayed): Squeeze rider, Drain & refill, Dip buyer, Raid prep
 (basket + dates in `config.json` → `bot_events`), Coin flip (random control). Rules: buy at
 lowest buyout + 2%, at most 10% of units listed, 20g per trade, max 6 open; sell at the
@@ -270,3 +277,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Dashboard redesign (sticky header with nav, Market/Trading/You/News groups, cleaner cards/tables/controls). `brain.py`: signal scorecard + five paper-trading bots in `data/brain/`, run after every snapshot; new Bots and signal accuracy section; `config.json` → `bot_events`.
 - 2026-12-01: Tabbed layout with a View dropdown per tab (one section at a time), color themes (Beige, Sage, Midnight, Light, Dark, system), Bots moved to its own tab as a placeholder.
 - 2026-12-01: Removed the Transmute monitor section (config `recipes` and the Transmute watchlist group stay). Price and supply chart now sits under Big movers and is the first view in Trading.
+- 2026-12-01: Four blank live bots (Bot A–D, 25g each, no strategy) in `data/live/`, shown in Bots → Live trading; backtest moved to its own hidden view. Color layer: per-tab accent colors, banner page headers, colored cards/tiles/pills.
