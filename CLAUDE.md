@@ -77,6 +77,12 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/events.json` | Market-relevant news (Wowhead RSS, filtered). |
 | `data/recipes.json` | Every profession recipe in Forever (2,495): profession, skill category, crafted item, reagents with quantities. From `recipes.py`. |
 | `data/reagent_uses.json` | Item name → `{recipes, by_profession, used_in[]}`: how many recipes use it and which. 588 reagents. |
+| `brain.py` | Signal scoring + paper-trading bots (standard library). `collect.py` calls `brain.run()` after each new snapshot; it replays every snapshot newer than `data/brain/state.json` → `last_ts`. `python brain.py --rebuild` wipes `data/brain/` and replays all history (do this after changing bot or signal rules, then commit `data/brain/`). |
+| `data/brain/summary.json` | What the dashboard's Bots section reads: each bot's value, return, closed trades, win rate, open positions; signal scorecard per market state (24h/72h right/wrong rates, average move); random-item baseline; latest 40 signals. |
+| `data/brain/trades.csv` | Every bot trade: `ts,bot,side,item,qty,price,value,reason,pnl` (copper). |
+| `data/brain/equity.csv` | Each bot's value every snapshot: `ts,bot,equity,cash,open`. |
+| `data/brain/signals.csv` | Fully scored signals (after 72h): state, expected direction, price at signal, units listed/usual, bought/posted 24h, price and result at 24h and 72h. Open signals live in `state.json`. |
+| `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
 | `recipes.py` + `.github/workflows/recipes.yml` | Recipe crawler, run by hand (Actions → "Update recipe data") after patches. |
 
 **Nothing is ever deleted.** All history stays in the CSVs and ladder files, plus git history.
@@ -111,6 +117,27 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
   units (Bought view: ≥ 4× and ≥ 30%).
 
 ## Dashboard sections (index.html)
+Layout (Dec 1 redesign): sticky header (title, market/snapshot line, nav links, Collapse all),
+then four groups: **Market** (Big movers, Price and supply, Order book, Volume, All items),
+**Trading** (Transmute monitor, Bots and signal accuracy, Craft or buy), **You** (Inventory,
+Playbook), **News** (Events). Fold buttons are a chevron only. Chart series colors:
+`--s1` blue, `--s2` orange, `--s3` teal, `--s4` purple (validated for colorblind safety),
+gray dashed for controls/baselines.
+
+**Bots and signal accuracy** (`data/brain/`): five paper-trading bots, each started with
+100g on 25 Nov (history replayed): Squeeze rider, Drain & refill, Dip buyer, Raid prep
+(basket + dates in `config.json` → `bot_events`), Coin flip (random control). Rules: buy at
+lowest buyout + 2%, at most 10% of units listed, 20g per trade, max 6 open; sell at the
+lowest buyout minus the 5% cut, at most a quarter of that hour's est. sold (min 1); value =
+cash + holdings at the 3-hour median lowest buyout after the cut; stops/targets compare
+price to entry price. The section shows bot cards (click for holdings and last 15 trades),
+a value-over-time chart, and the **signal scorecard**: each time a liquid item (≥10s,
+≥50 est. sold/24h) ENTERS a market state (max once per item+state per 24h) it's a
+prediction (Squeeze / Sellers backing off → up; Undercut race / Sellers chasing price →
+down), scored at 24h and 72h against the 3-hour median price: right if it moved >2% the
+predicted way, wrong if >2% the other way, else flat. Baseline: every liquid item sampled
+daily at 00 UTC, so "vs random" = hit rate minus the base rate of that direction.
+
 Health warning at the top (shown if the last run is > 2h old, or the newest Blizzard
 snapshot is > 3h old). **Big movers** (first card): every dashboard and background item
 (optionally the whole market) whose latest-snapshot price or units listed differs from
@@ -192,6 +219,12 @@ before answering any "what's happening in the market" question.
   (cheapest late evening when farmers list, priciest around midday); weekends ~3% cheaper
   for materials, Monday priciest. Two weeks only: unconfirmed for US and for single items.
 
+## What the bots/scorecard showed so far (replay 25 Nov – 1 Dec, early!)
+Dip buyer +48%, Drain & refill +40%, Raid prep +19% (unsold basket), Coin flip −12%,
+Squeeze rider −57%. Labels vs random at 24h: Sellers backing off +7 pts, Sellers chasing
+price +10 pts, Squeeze 0, Undercut race −10 pts (prices kept rising). The whole market
+rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check weekly.
+
 ## Known gaps / ideas not built yet
 - Gear (armor/weapons) isn't tracked (owner said ignore for now). The market scan covers commodities only.
 - Blackwater (neutral) and Horde houses aren't recorded; discussed as a cross-faction arbitrage idea.
@@ -235,3 +268,4 @@ before answering any "what's happening in the market" question.
 - 2026-11-26: Big movers section (price/listing anomaly scanner with filters) at the top of the dashboard; supply-chain rule for demand-theme questions; fixed a race where two sections loading background data at once could see it empty.
 - 2026-11-30: Owner rule: no up/down price signals; recommendations must come from supply/demand mechanics and upcoming events.
 - 2026-11-30: Demand means measured numbers first: listed, bought per hour/day, days of supply, refill speed.
+- 2026-12-01: Dashboard redesign (sticky header with nav, Market/Trading/You/News groups, cleaner cards/tables/controls). `brain.py`: signal scorecard + five paper-trading bots in `data/brain/`, run after every snapshot; new Bots and signal accuracy section; `config.json` → `bot_events`.

@@ -611,6 +611,12 @@ def main():
         save_json(state_path, new_state)
         log(f"Recorded snapshot {snap_iso}: {len(listings)} watched listings, {len(rows)} items "
             f"({len([r for r in rows if r[0] in shown])} on the dashboard).")
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import brain  # signal scoring + paper-trading bots (data/brain/)
+            brain.run()
+        except Exception as e:
+            log(f"  brain step failed: {e}")
 
     try:
         collect_news(list(items.keys()))

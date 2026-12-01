@@ -5,105 +5,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WoW Forever AH tracker</title>
 <style>
-:root{color-scheme:light;--bg:#f7f7f5;--surface:#ffffff;--text:#191919;--text2:#5f5e5a;--muted:#898781;--border:rgba(11,11,11,.10);--grid:#e8e7e1;--accent:#2a78d6;--s1:#2a78d6;--s2:#eb6834;--good:#0a8a0a;--warn:#b77900;--bad:#d03b3b;--chip:#eef3fb;--chiptext:#1d5aa6}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151515;--surface:#1f1f1f;--text:#efefef;--text2:#b9b8b0;--muted:#8a8982;--border:rgba(255,255,255,.10);--grid:#2c2c2a;--accent:#3987e5;--s1:#3987e5;--s2:#d95926;--good:#3fbf3f;--warn:#e0a32e;--bad:#e66767;--chip:#1d2a3b;--chiptext:#8db8ef}}
+:root{color-scheme:light;--bg:#f5f5f3;--surface:#ffffff;--raised:#fafaf8;--text:#1a1a19;--text2:#5c5b57;--muted:#8b8a84;--border:rgba(15,15,15,.09);--border2:rgba(15,15,15,.16);--grid:#ecebe6;--accent:#2a78d6;--s1:#2a78d6;--s2:#eb6834;--s3:#1a9a8a;--s4:#8a5cd1;--good:#0a8a0a;--warn:#b77900;--bad:#d03b3b;--chip:#eaf2fc;--chiptext:#1d5aa6;--shadow:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.02);--hdr:rgba(245,245,243,.86)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--raised:#222221;--text:#ededeb;--text2:#b5b4ad;--muted:#87867f;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.16);--grid:#2a2a28;--accent:#4a93ea;--s1:#3987e5;--s2:#d95926;--s3:#2fb3a1;--s4:#a07ce0;--good:#3fbf3f;--warn:#e0a32e;--bad:#e66767;--chip:#1c2a3c;--chiptext:#8db8ef;--shadow:none;--hdr:rgba(18,18,18,.86)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
-h1{font-size:24px;font-weight:600;margin:0}
-h2{font-size:17px;font-weight:600;margin:0 0 10px}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:30px;height:30px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--s1),var(--s4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+h1{font-size:16px;font-weight:650;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.brand .sub{margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:var(--text2);font-size:13px;font-weight:500;padding:6px 10px;border-radius:7px}
+.nav a:hover{background:var(--surface);color:var(--text);text-decoration:none}
+#foldAll{font-size:12.5px;padding:6px 10px;white-space:nowrap;flex:none}
+@media (max-width:760px){.nav{display:none}.top-in{padding:10px 14px;gap:12px}#foldAll{margin-left:auto}.brand .sub{max-width:52vw}}
+
+main{max-width:1240px;margin:0 auto;padding:8px 24px 64px}
+@media (max-width:760px){main{padding:4px 12px 48px}}
+.group-title{display:flex;align-items:center;gap:12px;margin:34px 2px 2px;font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.group-title::after{content:"";flex:1;height:1px;background:var(--border)}
+h2{font-size:15px;font-weight:650;margin:0;letter-spacing:-.005em}
+h3{font-size:14px;font-weight:600}
 .sub{color:var(--text2);font-size:13px;margin:4px 0 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-top:16px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px 18px;margin-top:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head > .sub{flex-basis:100%;order:3;margin:0}
+.card.folded .card-head{margin-bottom:0}
+.card.folded .fold-body{display:none}
+.card.folded .fold-head > :not(h2):not(button.fold){display:none !important}
+button.fold{margin-left:auto;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;border-color:transparent;background:transparent;color:var(--muted)}
+button.fold:hover{background:var(--raised);border-color:var(--border)}
+button.fold .chev{display:inline-block;transition:transform .15s;font-size:13px}
+button.fold .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card.folded button.fold .chev{transform:rotate(-90deg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+
+/* controls */
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-select,input,button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px}
+select,input,button{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:6px 10px}
+input:focus,select:focus,button:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
 button{cursor:pointer}
-button.on{background:var(--chip);color:var(--chiptext);border-color:var(--accent)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:14px}
-.tile{background:var(--bg);border-radius:10px;padding:10px 12px}
-.tile .l{font-size:12px;color:var(--text2)}
-.tile .v{font-size:21px;font-weight:600;margin-top:2px}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--text2);margin:12px 0 6px}
+button:hover{background:var(--raised)}
+button.on{background:var(--chip);color:var(--chiptext);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0;padding:5px 10px;font-size:12.5px;background:var(--surface)}
+.seg button+button{border-left:1px solid var(--border2)}
+.seg button.on{background:var(--chip);color:var(--chiptext)}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;padding:10px 12px;background:var(--raised);border:1px solid var(--border);border-radius:10px;font-size:12.5px;color:var(--text2)}
+.vctl label{display:inline-flex;align-items:center;gap:6px}
+.vctl input,.vctl select{padding:4px 8px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{font-size:12.5px;padding:4px 10px;display:inline-flex;align-items:center;border-radius:999px}
+.chips button .dot{margin-right:6px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:14px}
+.tile{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.tile .l{font-size:11.5px;color:var(--text2);letter-spacing:.01em}
+.tile .v{font-size:19px;font-weight:650;margin-top:2px;letter-spacing:-.01em}
+
+/* charts */
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text2);margin:14px 0 6px;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:6px}
 .sw{width:16px;height:0;border-top:2px solid}
 .chart{position:relative;height:300px}
 .chart.small{height:150px}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.flag{font-size:13px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);display:inline-flex;gap:6px;align-items:center}
+.flag{font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--border2);display:inline-flex;gap:6px;align-items:center}
 .flag.buy{color:var(--good)} .flag.sell{color:var(--warn)} .flag.risk{color:var(--bad)} .flag.info{color:var(--text2)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+
+/* tables */
+.tablewrap{overflow:auto;border:1px solid var(--border);border-radius:10px;margin-top:12px;max-height:560px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-#vol td:last-child,#vol th:last-child{text-align:left}
-.vctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px;font-size:13px;color:var(--text2)}
-.vctl label{display:inline-flex;align-items:center;gap:6px}
-.vctl input,.vctl select{padding:5px 8px;font-size:13px}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.seg button{border:none;border-radius:0;padding:5px 10px;font-size:13px}
-.seg button+button{border-left:1px solid var(--border)}
-.seg button.on{background:var(--chip);color:var(--chiptext)}
-#vol th.sorted{color:var(--text)}
-th{font-weight:600;color:var(--text2);cursor:pointer;user-select:none}
+thead th{position:sticky;top:0;z-index:1;background:var(--raised);font-size:11.5px;font-weight:600;color:var(--text2);letter-spacing:.02em;cursor:pointer;user-select:none}
+th.sorted,#vol th.sorted{color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
 tbody tr{cursor:pointer}
-tbody tr:hover{background:var(--bg)}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+#vol td:last-child,#vol th:last-child{text-align:left}
+tr.group td{background:var(--raised);color:var(--text2);font-weight:600;font-size:12px;text-align:left;cursor:default;padding:6px 10px}
 .up{color:var(--good)} .down{color:var(--bad)}
-.tablewrap{overflow-x:auto}
-.events{list-style:none;padding:0;margin:0}
-.events li{padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
-.events .d{color:var(--muted);font-size:12px;margin-right:8px}
-a{color:var(--accent)}
-.empty{color:var(--text2);padding:30px 0;text-align:center}
 .cat{font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips button{font-size:13px;padding:5px 10px;display:inline-flex;align-items:center}
-.chips button .dot{margin-right:6px}
-button.star{border:none;background:none;padding:0 6px 0 0;font-size:16px;line-height:1;color:var(--muted);cursor:pointer}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px;vertical-align:0}
+.empty{color:var(--text2);padding:30px 0;text-align:center}
+.events{list-style:none;padding:0;margin:0}
+.events li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.events li:last-child{border-bottom:none}
+.events .d{color:var(--muted);font-size:12px;margin-right:8px}
+
+/* misc */
+button.star{border:none;background:none;padding:0 6px 0 0;font-size:15px;line-height:1;color:var(--muted);cursor:pointer}
 button.star.on{color:#eda100}
-#favBtn{font-size:18px;padding:4px 10px}
+#favBtn{font-size:16px;padding:3px 10px}
 #favBtn.on{color:#eda100}
-tr.group td{background:var(--bg);color:var(--text2);font-weight:600;font-size:13px;text-align:left;cursor:default;padding:6px 8px}
-button.fold{margin-left:auto;padding:4px 10px;font-size:13px;color:var(--text2);display:inline-flex;align-items:center;gap:6px;flex:none}
-button.fold .chev{display:inline-block;transition:transform .15s}
-.card.folded button.fold .chev{transform:rotate(-90deg)}
-.card.folded .fold-body{display:none}
-.card.folded .fold-head > :not(h2):not(button.fold){display:none !important}
-.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.card.folded .card-head{margin-bottom:0}
-#foldAll{font-size:13px;padding:5px 10px}
-.txrow{margin-top:16px}
-.txrow h3{font-size:15px;font-weight:600;margin:0 0 6px}
-.txnote{font-size:14px;margin:8px 0 0;color:var(--text)}
+#curCat{font-size:12.5px;color:var(--text2);display:inline-flex;align-items:center}
+.txrow{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.txrow:first-child{border-top:none;padding-top:0}
+.txrow h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.txnote{font-size:13.5px;margin:10px 0 0;color:var(--text)}
 .txnote b{font-weight:600}
-.play p{margin:4px 0 12px;font-size:14px;line-height:1.6;color:var(--text)}
-.play h3{font-size:15px;font-weight:600;margin:14px 0 2px}
+.play p{margin:4px 0 12px;font-size:13.5px;line-height:1.65;color:var(--text)}
+.play h3{font-size:14px;font-weight:600;margin:16px 0 2px}
 .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.quad > div{background:var(--bg);border-radius:10px;padding:10px 14px}
+.quad > div{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
 .quad h3{margin:0 0 4px}
 @media (max-width:700px){.quad{grid-template-columns:1fr}}
 #inv td:first-child .dot{vertical-align:0}
-button.del{border:none;background:none;color:var(--muted);cursor:pointer;padding:0 4px;font-size:16px}
-button.edit{border:none;background:none;color:var(--accent);cursor:pointer;padding:0 4px;font-size:13px}
-tr.editing td{background:var(--bg)}
-tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min-width:70px}
+button.del{border:none;background:none;color:var(--muted);cursor:pointer;padding:0 4px;font-size:15px}
+button.edit{border:none;background:none;color:var(--accent);cursor:pointer;padding:0 4px;font-size:12.5px}
+tr.editing td{background:var(--raised)}
+tr.editing input,tr.editing select{font-size:12.5px;padding:4px 6px;width:100%;min-width:70px}
 .editerr{color:var(--bad);font-size:12px}
-#health{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--warn);color:var(--text);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+#health{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:13.5px;border:1px solid var(--warn);color:var(--text);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 #health b{color:var(--warn)}
-#curCat{font-size:13px;color:var(--text2);display:inline-flex;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+#foot{margin-top:28px;text-align:center;font-size:12px}
+
+/* bots */
+.botgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:4px}
+.bot{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:11px 13px;cursor:pointer;text-align:left;display:block;width:100%}
+.bot.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:var(--chip);color:var(--text)}
+.bot .n{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.bot .eq{font-size:19px;font-weight:650;margin-top:3px}
+.bot .m{font-size:12px;color:var(--text2);margin-top:1px}
+.bot .sw2{width:10px;height:10px;border-radius:3px;display:inline-block}
+.subhead{font-size:13px;font-weight:600;margin:22px 0 0;color:var(--text)}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--border2);color:var(--text2)}
+.pill.up{border-color:color-mix(in srgb,var(--good) 45%,transparent)} .pill.down{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 </style>
 </head>
 <body>
-<main>
-  <h1>WoW Forever auction house tracker</h1>
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <p class="sub" id="meta">Loading…</p>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Forever AH Tracker</h1><p class="sub" id="meta">Loading…</p></div></div>
+    <nav class="nav" aria-label="Sections"><a href="#sec-market">Market</a><a href="#sec-trading">Trading</a><a href="#sec-you">You</a><a href="#sec-news">News</a></nav>
     <button id="foldAll" type="button">Collapse all</button>
   </div>
+</header>
+<main>
   <div id="health" role="status" style="display:none"></div>
 
+  <div class="group-title" id="sec-market">Market</div>
   <div class="card" id="bmCard" data-fold="bigmovers">
-    <h2 style="margin:0">Big movers</h2>
+    <h2>Big movers</h2>
     <p class="sub" style="margin:6px 0 0">Items whose price or units listed in the latest snapshot are far from their usual level (the median over the period you compare with). Click a row to open its chart.</p>
     <div class="vctl">
       <span class="seg" id="bmScope" role="group" aria-label="Items to scan"><button data-v="dash">Dashboard</button><button data-v="bg" class="on">+ Background</button><button data-v="all">+ Whole market</button></span>
@@ -132,7 +185,7 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
   </div>
 
   <div class="card" data-fold="chart">
-    <div class="card-head"><h2 style="margin:0">Price and supply</h2></div>
+    <div class="card-head"><h2>Price and supply</h2></div>
     <div class="row">
       <select id="item" aria-label="Item"></select>
       <input id="itemSearch" list="allItems" placeholder="Search any tracked item" aria-label="Search any tracked item" style="min-width:240px">
@@ -163,15 +216,9 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
     <div class="chart small"><canvas id="supply" role="img" aria-label="Supply history for the selected item"></canvas></div>
   </div>
 
-  <div class="card" id="txCard" data-fold="transmute">
-    <h2 style="margin:0">Transmute monitor</h2>
-    <p class="sub" style="margin:6px 0 0">Profit per transmute at lowest buyouts, after the auction house cut (set in Inventory). The gap between the two lines is your profit.</p>
-    <div id="txBody"></div>
-  </div>
-
   <div class="card" id="bookCard" data-fold="book">
     <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">Order book</h2>
+      <h2>Order book</h2>
       <div class="row">
         <div class="row" id="bookMode" role="group" aria-label="What to show">
           <button data-m="supply" class="on">Listed</button><button data-m="bought">Bought</button>
@@ -194,20 +241,9 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
     </div>
   </div>
 
-  <div class="card" data-fold="items">
-    <h2 style="margin:0">All items</h2>
-    <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
-    <div class="tablewrap" style="margin-top:10px">
-      <table id="movers"><thead><tr>
-        <th data-k="name">Item</th><th data-k="min">Lowest</th><th data-k="med24">Median 24h</th><th data-k="d1">24h</th><th data-k="d7">7d</th>
-        <th data-k="qty">Supply</th><th data-k="q7">Supply 7d</th><th data-k="sold">Sold 24h</th><th data-k="sig">Signal</th>
-      </tr></thead><tbody></tbody></table>
-    </div>
-  </div>
-
   <div class="card" id="volCard" data-fold="volume">
     <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">Volume: units listed</h2>
+      <h2>Volume: units listed</h2>
       <label class="sub" style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="volBg"> Include background items</label>
     </div>
     <p class="sub" style="margin:6px 0 0">How many units sit on the auction house, and how that's changing. Changes compare the last 24 hours' average with the 24 hours ending 1, 3 or 7 days ago (▼ shrinking, ▲ growing). Click any column to sort.</p>
@@ -238,8 +274,39 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
     <p class="sub" id="volNote" style="margin-top:8px"></p>
   </div>
 
+  <div class="card" data-fold="items">
+    <h2>All items</h2>
+    <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+    <div class="tablewrap" style="margin-top:10px">
+      <table id="movers"><thead><tr>
+        <th data-k="name">Item</th><th data-k="min">Lowest</th><th data-k="med24">Median 24h</th><th data-k="d1">24h</th><th data-k="d7">7d</th>
+        <th data-k="qty">Supply</th><th data-k="q7">Supply 7d</th><th data-k="sold">Sold 24h</th><th data-k="sig">Signal</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="group-title" id="sec-trading">Trading</div>
+  <div class="card" id="txCard" data-fold="transmute">
+    <h2>Transmute monitor</h2>
+    <p class="sub" style="margin:6px 0 0">Profit per transmute at lowest buyouts, after the auction house cut (set in Inventory). The gap between the two lines is your profit.</p>
+    <div id="txBody"></div>
+  </div>
+
+  <div class="card" id="botCard" data-fold="bots">
+    <h2>Bots and signal accuracy</h2>
+    <p class="sub">Paper trading with fake gold on real snapshot prices, plus a scorecard for the market-state labels. Updated every hour; history replayed from 25 Nov.</p>
+    <div id="botBody"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div class="card" data-fold="craft">
+    <h2>Craft or buy</h2>
+    <p class="sub" style="margin:-6px 0 10px">Materials at lowest buyout vs the finished item</p>
+    <div class="tablewrap"><table id="craft"><thead><tr><th>Item</th><th>Materials</th><th>Buy</th><th>Saving</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="group-title" id="sec-you">You</div>
   <div class="card" id="invCard" data-fold="inventory">
-    <h2 style="margin:0">Inventory</h2>
+    <h2>Inventory</h2>
     <p class="sub" style="margin:6px 0 0">Log what you buy, harvest and sell. Harvested items are valued at the current lowest buyout (what you could have sold them for), so profit only counts what you made by holding or crafting. Your average cost updates with every buy, and value uses the current lowest buyout. Saved in this browser; use Export to back it up or move it to another device.</p>
     <form id="invForm" class="vctl" autocomplete="off" novalidate>
       <span class="seg" id="invType" role="group" aria-label="Buy or sell"><button type="button" data-v="buy" class="on">Buy</button><button type="button" data-v="harvested">Harvested</button><button type="button" data-v="sell">Sell</button></span>
@@ -268,7 +335,7 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
   </div>
 
   <div class="card" id="playCard" data-fold="playbook">
-    <h2 style="margin:0">Playbook: reading supply and price</h2>
+    <h2>Playbook: reading supply and price</h2>
     <div class="play">
       <p class="sub" style="margin:6px 0 14px">Your rules of thumb, kept next to the data. Supply here means units listed on the auction house.</p>
       <div class="quad">
@@ -290,17 +357,20 @@ tr.editing input,tr.editing select{font-size:13px;padding:4px 6px;width:100%;min
     </div>
   </div>
 
-  <div class="grid2">
-    <div class="card" data-fold="craft">
-      <h2>Craft or buy</h2>
-      <p class="sub" style="margin:-6px 0 10px">Materials at lowest buyout vs the finished item</p>
-      <div class="tablewrap"><table id="craft"><thead><tr><th>Item</th><th>Materials</th><th>Buy</th><th>Saving</th></tr></thead><tbody></tbody></table></div>
-    </div>
-    <div class="card" data-fold="events">
-      <h2>Events</h2>
-      <ul class="events" id="events"></ul>
-    </div>
+  <div class="group-title" id="sec-news">News</div>
+  <div class="card" data-fold="events">
+    <h2>Events</h2>
+    <ul class="events" id="events"></ul>
   </div>
+
+
+
+
+
+
+
+
+
 
   <p class="sub" style="margin-top:20px" id="foot"></p>
 </main>
@@ -1096,7 +1166,7 @@ async function drawTransmute() {
         options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
           plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => c.dataset.label + ': ' + money(c.parsed.y),
             footer: i => { const pr = i[0].parsed.y - i[1].parsed.y; return 'Profit: ' + (pr < 0 ? '−' : '+') + money(Math.abs(pr)); }}}},
-          scales: {x: {type: 'linear', grid: {display: false}, ticks: {...tick, maxTicksLimit: 6, callback: v => fmtDate(v) + ' ' + new Date(v).toLocaleTimeString(undefined, {hour: 'numeric'})}},
+          scales: {x: {type: 'linear', min: pts[0].t, max: pts[pts.length - 1].t, grid: {display: false}, ticks: {...tick, maxTicksLimit: 6, callback: v => fmtDate(v)}},
                    y: {grid, afterFit: a => { a.width = 72; }, ticks: {...tick, callback: v => money(v)}}}}});
     }
   }
@@ -1204,6 +1274,93 @@ function setupBigMovers() {
   drawBigMovers();
 }
 
+// ---------- bots and signal accuracy ----------
+const BOT_COLORS = {'Squeeze rider': '--s1', 'Drain & refill': '--s2', 'Dip buyer': '--s3', 'Raid prep': '--s4', 'Coin flip': '--muted'};
+let BOT_SEL = null, BOT_CHART = null, BOT_DATA = null;
+const gold1 = c => (c / 10000).toLocaleString(undefined, {maximumFractionDigits: 1}) + 'g';
+function mk(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) if (k !== null && k !== undefined) e.append(k); return e; }
+function simpleTable(head, rows, opts = {}) {
+  const left = new Set(opts.left || [0]);
+  const t = mk('table'); const tr = mk('tr'); head.forEach((h, i) => tr.append(mk('th', {style: 'cursor:default' + (left.has(i) ? ';text-align:left' : '')}, h))); t.append(mk('thead', {}, tr));
+  const tb = mk('tbody'); rows.forEach(r => { const row = mk('tr', {style: 'cursor:default'}); r.forEach((c, i) => { const td = mk('td', left.has(i) ? {style: 'text-align:left'} : {}); if (c && typeof c === 'object' && c.v !== undefined) { td.textContent = c.v; if (c.cls) td.className = c.cls; if (c.title) td.title = c.title; } else td.textContent = c ?? '–'; row.append(td); }); tb.append(row); });
+  if (!rows.length) { const row = mk('tr'); row.append(mk('td', {colspan: head.length, class: 'sub', style: 'text-align:left;cursor:default'}, opts.empty || 'Nothing yet.')); tb.append(row); }
+  t.append(tb); return mk('div', {class: 'tablewrap', style: opts.maxh ? 'max-height:' + opts.maxh : ''}, t);
+}
+const pctS = (v, d = 0) => v === null || v === undefined ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(d) + '%';
+const bsc = v => v === null || v === undefined || Math.abs(v) < 0.0005 ? '' : v > 0 ? 'up' : 'down';
+async function loadBots() {
+  const get = async (u, txt) => { try { const r = await fetch(u + '?v=' + Date.now()); if (!r.ok) return null; return txt ? r.text() : r.json(); } catch { return null; } };
+  const [sum, eq, tr] = await Promise.all([get('data/brain/summary.json'), get('data/brain/equity.csv', 1), get('data/brain/trades.csv', 1)]);
+  if (!sum) return null;
+  const csvRows = t => { if (!t) return []; const [h, ...l] = t.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); };
+  return {sum, eq: csvRows(eq), trades: csvRows(tr)};
+}
+async function drawBots() {
+  const body = $('#botBody');
+  BOT_DATA = BOT_DATA || await loadBots();
+  if (!BOT_DATA) { body.innerHTML = '<p class="empty">No bot data yet. It appears after the next hourly run.</p>'; return; }
+  const {sum, eq, trades} = BOT_DATA;
+  body.innerHTML = '';
+  const start = sum.start_cash;
+  body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, `Each bot started with ${gold1(start)} on 25 Nov. They buy at the lowest buyout + 2%, pay the 5% auction cut when selling, can only buy 10% of what's listed, and sell no faster than a quarter of what buyers take each hour. Value = cash + holdings at today's lowest buyout after the cut. Click a bot for its trades.`));
+  // leaderboard
+  const grid = mk('div', {class: 'botgrid'});
+  const bots = [...sum.bots].sort((a, b) => b.equity - a.equity);
+  if (!BOT_SEL) BOT_SEL = bots[0].name;
+  for (const b of bots) {
+    const card = mk('button', {class: 'bot' + (b.name === BOT_SEL ? ' on' : ''), type: 'button', 'aria-pressed': String(b.name === BOT_SEL)});
+    const sw = mk('i', {class: 'sw2', style: 'background:' + css(BOT_COLORS[b.name] || '--muted')});
+    card.append(mk('div', {class: 'n'}, sw, b.name),
+      mk('div', {class: 'eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret), style: 'font-size:12px;font-weight:600;vertical-align:3px'}, pctS(b.ret, 1))),
+      mk('div', {class: 'm'}, `${b.closed} closed · ${b.win_rate === null ? '–' : Math.round(b.win_rate * 100) + '% won'} · ${b.positions.length} open`));
+    card.onclick = () => { BOT_SEL = b.name; drawBots(); };
+    grid.append(card);
+  }
+  body.append(grid);
+  // equity chart
+  const legend = mk('div', {class: 'legend'});
+  bots.forEach(b => legend.append(mk('span', {}, mk('i', {class: 'sw', style: 'border-color:' + css(BOT_COLORS[b.name] || '--muted') + (b.name === 'Coin flip' ? ';border-top-style:dashed' : '')}), b.name)));
+  legend.append(mk('span', {}, mk('i', {class: 'sw', style: 'border-color:' + css('--muted') + ';border-top-style:dotted'}), 'Starting gold'));
+  body.append(legend);
+  const wrap = mk('div', {class: 'chart', style: 'height:260px'}); const cv = mk('canvas', {role: 'img', 'aria-label': 'Value of each bot over time, in gold'}); wrap.append(cv); body.append(wrap);
+  const series = {}; eq.forEach(r => (series[r.bot] = series[r.bot] || []).push({x: Date.parse(r.ts), y: +r.equity / 10000}));
+  if (BOT_CHART) BOT_CHART.destroy();
+  const tick = {color: css('--muted'), font: {size: 11}};
+  const xs = eq.map(r => Date.parse(r.ts));
+  BOT_CHART = new Chart(cv, {type: 'line', data: {datasets: [
+    ...bots.map(b => ({label: b.name, data: series[b.name] || [], borderColor: css(BOT_COLORS[b.name] || '--muted'), borderWidth: b.name === BOT_SEL ? 2.5 : 1.5, borderDash: b.name === 'Coin flip' ? [5, 4] : [], pointRadius: 0, tension: .2})),
+    {label: 'Starting gold', data: xs.length ? [{x: Math.min(...xs), y: start / 10000}, {x: Math.max(...xs), y: start / 10000}] : [], borderColor: css('--muted'), borderDash: [2, 3], borderWidth: 1, pointRadius: 0}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {filter: i => i.dataset.label !== 'Starting gold', itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.dataset.label + ': ' + c.parsed.y.toFixed(1) + 'g'}}},
+      scales: {x: {type: 'linear', grid: {display: false}, ticks: {...tick, maxTicksLimit: 7, callback: v => fmtDate(v)}},
+               y: {grid: {color: css('--grid')}, border: {display: false}, ticks: {...tick, callback: v => v + 'g'}}}}});
+  // selected bot
+  const b = sum.bots.find(x => x.name === BOT_SEL);
+  body.append(mk('h3', {class: 'subhead'}, b.name), mk('p', {class: 'sub', style: 'margin:2px 0 0'}, b.desc));
+  body.append(simpleTable(['Holding', 'Units', 'Bought at', 'Now', 'Change', 'Since', 'Why'],
+    b.positions.map(p => [p.item, p.qty.toLocaleString(), money(p.entry), money(p.now), {v: pctS(p.now / p.entry - 1, 1), cls: bsc(p.now / p.entry - 1)}, fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (selling)' : '')]),
+    {empty: 'No open positions.', left: [0, 6]}));
+  const mine = trades.filter(t => t.bot === BOT_SEL).slice(-15).reverse();
+  body.append(simpleTable(['Time', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit', 'Reason'],
+    mine.map(t => [fmtTime(Date.parse(t.ts)), t.side === 'buy' ? 'Buy' : 'Sell', t.item, (+t.qty).toLocaleString(), money(+t.price), money(+t.value),
+      t.pnl === '' ? '' : {v: (+t.pnl < 0 ? '−' : '+') + money(Math.abs(+t.pnl)), cls: bsc(+t.pnl)}, t.reason]),
+    {empty: 'No trades yet.', maxh: '320px', left: [0, 1, 2, 7]}));
+  // signal scorecard
+  const base = sum.baseline;
+  body.append(mk('h3', {class: 'subhead'}, 'How accurate are the market-state labels?'));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Each time an item enters a state, that's logged as a prediction and checked 24h and 72h later. "Right" means the price moved more than ${Math.round(sum.move * 100)}% the predicted way. For comparison, a random item rose more than ${Math.round(sum.move * 100)}% in 24h ${base.up === null ? '–' : Math.round(base.up * 100) + '%'} of the time and fell more than that ${base.down === null ? '–' : Math.round(base.down * 100) + '%'} of the time (${base.n.toLocaleString()} samples, average move ${pctS(base.avg, 1)}). A label is only useful if it beats that.`));
+  const edge = r => { const h = r.hit24, b0 = r.expect === 'up' ? base.up : base.down; return h === null || b0 === null ? null : h - b0; };
+  body.append(simpleTable(['Label', 'Predicts', 'Signals', 'Checked (24h)', 'Right', 'Wrong', 'vs random', 'Avg move 24h', 'Right (72h)', 'Checked (72h)'],
+    sum.signals.map(r => [r.state, r.expect === 'up' ? 'Price up' : 'Price down', r.signals, r.scored24, r.hit24 === null ? '–' : Math.round(r.hit24 * 100) + '%', r.miss24 === null ? '–' : Math.round(r.miss24 * 100) + '%',
+      {v: edge(r) === null ? '–' : (edge(r) > 0 ? '+' : edge(r) < 0 ? '−' : '') + Math.abs(Math.round(edge(r) * 100)) + ' pts', cls: bsc(edge(r))}, pctS(r.avg24, 1), r.hit72 === null ? '–' : Math.round(r.hit72 * 100) + '%', r.scored72]), {left: [0, 1]}));
+  body.append(mk('p', {class: 'sub', style: 'margin:8px 0 0'}, 'Still early: these numbers settle down after a few weeks, and a market that is rising overall (raid prep) flatters every "price up" label.'));
+  body.append(mk('h3', {class: 'subhead'}, 'Latest signals'));
+  body.append(simpleTable(['Time', 'Item', 'Label', 'Price then', 'After 24h'],
+    sum.recent_signals.slice(0, 12).map(r => [fmtTime(Date.parse(r.ts)), r.item, r.state, money(r.p0),
+      r.res24 ? {v: (r.res24 === 'hit' ? 'Right ' : r.res24 === 'miss' ? 'Wrong ' : 'Flat ') + pctS(r.r24, 1), cls: r.res24 === 'hit' ? 'up' : r.res24 === 'miss' ? 'down' : ''} : 'Waiting']),
+    {empty: 'No signals yet.', left: [0, 1, 2]}));
+}
+
 // ---------- health warning ----------
 function drawHealth() {
   const box = $('#health'), now = Date.now();
@@ -1252,6 +1409,7 @@ function setFold(card, folded) {
   if (!folded) { // charts measured while hidden need a redraw
     if (card.dataset.fold === 'book') paintBook();
     if (card.dataset.fold === 'transmute') Object.values(TX_CHARTS).forEach(c => c.resize());
+    if (card.dataset.fold === 'bots' && BOT_CHART) BOT_CHART.resize();
     if (card.dataset.fold === 'chart') { pc && pc.resize(); sc && sc.resize(); }
   }
 }
@@ -1284,6 +1442,7 @@ async function init() {
   drawHealth(); setInterval(drawHealth, 60e3);
   fillSearch().then(setupInv).then(drawTransmute);
   setupBigMovers();
+  drawBots();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');
     if ([...$('#allItems').options].some(o => o.value === v)) { selectItem(v); e.target.value = ''; e.target.blur(); } });
   $('#itemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim().toLowerCase();

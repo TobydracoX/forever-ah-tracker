@@ -1,0 +1,486 @@
+"""Signal scoring and paper-trading bots. Standard library only.
+
+collect.py calls run() after each new snapshot. It replays every snapshot it hasn't
+processed yet, so it also catches up after missed runs.
+
+    python brain.py            process new snapshots
+    python brain.py --rebuild  wipe data/brain and replay all history from the start
+
+What it does for every snapshot:
+  1. Labels each liquid item with the dashboard's market state (Squeeze, Sellers backing
+     off, Undercut race, Sellers chasing price, Steady), using the same rules as index.html.
+  2. When an item ENTERS one of the four named states, logs a prediction (Squeeze and
+     Sellers backing off predict price up; Undercut race and Sellers chasing price predict
+     price down) and scores it 24h and 72h later.
+  3. Runs a few paper-trading bots with fake gold against the real snapshot prices.
+
+Holdings are valued at the median lowest buyout of the last 3 hours (so one buyout spike
+doesn't swing a bot's value). All money is in copper. Bots pay the 5% auction house cut on every sale, buy at the
+lowest buyout plus 2% slippage, can buy at most 10% of the units listed, and can sell at
+most a quarter of the units bought in that hour (at least 1), so thin items sell slowly.
+"""
+import bisect
+import csv
+import glob
+import json
+import os
+import random
+import shutil
+import statistics
+import sys
+from datetime import datetime, timezone
+
+DATA = "data"
+OUT = os.path.join(DATA, "brain")
+HOUR, DAY = 3600, 86400
+START_CASH = 1_000_000          # 100g per bot
+POSITION = 200_000              # 20g per trade
+MAX_OPEN = 6
+CUT = 0.05
+SLIP = 1.02
+MIN_PRICE = 1000                # 10s: ignore copper junk
+MIN_SOLD24 = 50
+MOVE = 0.02                     # a prediction needs a >2% move to count as a hit
+
+STATES_UP = {"Squeeze", "Sellers backing off"}
+STATES_DOWN = {"Undercut race", "Sellers chasing price"}
+
+BOTS = [
+    {"name": "Squeeze rider", "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days."},
+    {"name": "Drain & refill", "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days."},
+    {"name": "Dip buyer", "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days."},
+    {"name": "Raid prep", "desc": "Buys a fixed basket of raid consumables early, then sells it in the days before the event (config.json bot_events)."},
+    {"name": "Coin flip", "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill."},
+]
+
+
+def ts(s):
+    return int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
+
+
+def iso(t):
+    return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def money(c):
+    c = int(round(c))
+    neg = c < 0
+    c = abs(c)
+    g, s, cc = c // 10000, (c // 100) % 100, c % 100
+    out = (f"{g}g " if g else "") + (f"{s}s " if s or g else "") + (f"{cc}c" if not g else "")
+    return ("-" if neg else "") + out.strip()
+
+
+class Series:
+    def __init__(self, rows):
+        rows.sort()
+        self.t = [r[0] for r in rows]
+        self.p = [r[1] for r in rows]
+        self.q = [r[2] for r in rows]
+        self.s = [r[3] for r in rows]
+
+    def rng(self, a, b):
+        """Indexes of rows with a < t <= b."""
+        return range(bisect.bisect_right(self.t, a), bisect.bisect_right(self.t, b))
+
+    def at(self, t):
+        i = bisect.bisect_right(self.t, t) - 1
+        return i if i >= 0 and t - self.t[i] < 30 * 60 else None
+
+    def last(self, t):
+        i = bisect.bisect_right(self.t, t) - 1
+        return i if i >= 0 else None
+
+    def avg(self, a, b, arr):
+        v = [arr[k] for k in self.rng(a, b) if arr[k] is not None]
+        return sum(v) / len(v) if v else None
+
+    def med(self, a, b, arr):
+        v = [arr[k] for k in self.rng(a, b) if arr[k] is not None]
+        return statistics.median(v) if v else None
+
+
+def load():
+    by = {}
+    for f in sorted(glob.glob(os.path.join(DATA, "prices", "*.csv")) + glob.glob(os.path.join(DATA, "prices-bg", "*.csv"))):
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                try:
+                    t = ts(r["ts"])
+                except Exception:
+                    continue
+                p = int(r["min"]) if r.get("min") else None
+                by.setdefault(r["item"], {})[t] = (p, int(r.get("qty") or 0), int(r.get("est_sold") or 0))
+    series = {k: Series([(t,) + v for t, v in d.items()]) for k, d in by.items()}
+    times = sorted({t for s in series.values() for t in s.t})
+    return series, times
+
+
+def features(s, t):
+    """Market state and supply/demand numbers for one item at snapshot t, or None."""
+    i = s.at(t)
+    if i is None or s.p[i] is None or s.t[0] > t - 2 * DAY + HOUR:
+        return None
+    q24 = s.avg(t - DAY, t, s.q)
+    ch = lambda d, arr: (lambda cur, old: cur / old - 1 if cur is not None and old else None)(s.avg(t - DAY, t, arr), s.avg(t - (d + 1) * DAY, t - d * DAY, arr))
+    v1, v3, p1, p3 = ch(1, s.q), ch(3, s.q), ch(1, s.p), ch(3, s.p)
+    sv = v3 if v3 is not None else v1
+    pv = p3 if p3 is not None else p1
+    state = "Steady"
+    if sv is not None and pv is not None:
+        if sv <= -0.10 and pv >= -0.03:
+            state = "Squeeze"
+        elif sv <= -0.10:
+            state = "Sellers backing off"
+        elif sv >= 0.10 and pv <= -0.03:
+            state = "Undercut race"
+        elif sv >= 0.10:
+            state = "Sellers chasing price"
+    idx = list(s.rng(t - DAY, t))
+    sold24 = sum(s.s[k] for k in idx)
+    posted24 = sum(max(s.q[k] - s.q[k - 1] + s.s[k], 0) for k in idx if k > 0)
+    usual_q = s.med(t - 4 * DAY, t - DAY, s.q)
+    old_sold = [s.s[k] for k in s.rng(t - 4 * DAY, t - DAY)]
+    sold_day_before = sum(old_sold) / (len(old_sold) / 24) if old_sold else None
+    return {"i": i, "price": s.p[i], "qty": s.q[i], "sold_hr": s.s[i], "state": state,
+            "q24": q24, "usual_q": usual_q, "sold24": sold24, "posted24": posted24,
+            "sold_day_before": sold_day_before, "p7": s.med(t - 7 * DAY, t, s.p),
+            "liquid": s.p[i] >= MIN_PRICE and sold24 >= MIN_SOLD24}
+
+
+def ref_price(s, t):
+    """Median lowest price over the 3 hours ending at t (smooths single-snapshot blips)."""
+    return s.med(t - 3 * HOUR, t, s.p)
+
+
+# ---------------- bots ----------------
+
+def new_bot(b):
+    return {"name": b["name"], "cash": START_CASH, "pos": {}, "realized": 0, "wins": 0, "losses": 0,
+            "trades": 0, "cool": {}, "done_events": []}
+
+
+def value_of(bot, series, t):
+    v = bot["cash"]
+    for item, p in bot["pos"].items():
+        s = series.get(item)
+        price = (ref_price(s, t) if s else None) or p["cost"] / max(p["qty"], 1)
+        v += p["qty"] * price * (1 - CUT)
+    return v
+
+
+def buy(bot, item, f, t, reason, log, budget=POSITION, max_open=MAX_OPEN):
+    if item in bot["pos"] or len(bot["pos"]) >= max_open:
+        return
+    price = f["price"] * SLIP
+    qty = int(min(budget, bot["cash"]) // price)
+    qty = min(qty, max(int(f["qty"] * 0.10), 0))
+    if qty < 1:
+        return
+    cost = int(qty * price)
+    bot["cash"] -= cost
+    bot["pos"][item] = {"qty": qty, "cost": cost, "t": t, "entry": int(price), "reason": reason, "selling": False}
+    log.append([iso(t), bot["name"], "buy", item, qty, int(price), cost, reason, ""])
+
+
+def sell(bot, item, f, t, reason, log, force=False):
+    p = bot["pos"][item]
+    p["selling"] = True
+    p.setdefault("exit_reason", reason)
+    cap = p["qty"] if force else max(1, int(f["sold_hr"] * 0.25))
+    qty = min(p["qty"], cap)
+    proceeds = int(qty * f["price"] * (1 - CUT))
+    cost_part = int(p["cost"] * qty / p["qty"])
+    pnl = proceeds - cost_part
+    bot["cash"] += proceeds
+    bot["realized"] += pnl
+    p["qty"] -= qty
+    p["cost"] -= cost_part
+    log.append([iso(t), bot["name"], "sell", item, qty, f["price"], proceeds, p["exit_reason"], pnl])
+    if p["qty"] <= 0:
+        total = p.get("pnl_acc", 0) + pnl
+        bot["trades"] += 1
+        bot["wins" if total > 0 else "losses"] += 1
+        bot["cool"][item] = t
+        del bot["pos"][item]
+    else:
+        p["pnl_acc"] = p.get("pnl_acc", 0) + pnl
+
+
+def manage_exits(bot, feats, t, log, rule):
+    for item in list(bot["pos"]):
+        p = bot["pos"][item]
+        f = feats.get(item)
+        if f is None:
+            continue
+        if p["selling"]:
+            sell(bot, item, f, t, p.get("exit_reason", ""), log)
+            continue
+        why = rule(p, f, t)
+        if why:
+            sell(bot, item, f, t, why, log)
+
+
+def cooled(bot, item, t):
+    return t - bot["cool"].get(item, 0) >= DAY
+
+
+def step_bots(bots, feats, entered, series, t, events, log):
+    liquid = {k: f for k, f in feats.items() if f["liquid"]}
+
+    # Squeeze rider
+    b = bots["Squeeze rider"]
+    def r1(p, f, t):
+        ret = f["price"] / p["entry"] - 1
+        if ret >= 0.15: return "Target +15%"
+        if ret <= -0.10: return "Stop -10%"
+        if f["state"] == "Undercut race": return "Undercut race started"
+        if t - p["t"] >= 3 * DAY: return "Held 3 days"
+    manage_exits(b, feats, t, log, r1)
+    for item, st in entered.items():
+        if st == "Squeeze" and item in liquid and cooled(b, item, t):
+            buy(b, item, liquid[item], t, "Entered Squeeze", log)
+
+    # Drain & refill
+    b = bots["Drain & refill"]
+    def r2(p, f, t):
+        ret = f["price"] / p["entry"] - 1
+        if f["usual_q"] and f["qty"] >= f["usual_q"] and ret >= 0.08: return "Refilled, +8%"
+        if ret <= -0.10: return "Stop -10%"
+        if t - p["t"] >= 3 * DAY: return "Held 3 days"
+    manage_exits(b, feats, t, log, r2)
+    for item, f in sorted(liquid.items(), key=lambda kv: -(kv[1]["sold24"] / max(kv[1]["posted24"], 1))):
+        if (f["posted24"] > 0 and f["sold24"] >= f["posted24"] and f["usual_q"] and f["q24"] is not None
+                and f["q24"] <= 0.8 * f["usual_q"] and f["p7"] and f["price"] <= 1.05 * f["p7"] and cooled(b, item, t)):
+            buy(b, item, f, t, "Buyers >= sellers, listings 20%+ under usual", log)
+
+    # Dip buyer
+    b = bots["Dip buyer"]
+    def r3(p, f, t):
+        ret = f["price"] / p["entry"] - 1
+        if f["price"] >= p.get("target", 1 << 60): return "Back to typical price"
+        if ret <= -0.12: return "Stop -12%"
+        if t - p["t"] >= 3 * DAY: return "Held 3 days"
+    manage_exits(b, feats, t, log, r3)
+    for item, f in sorted(liquid.items(), key=lambda kv: kv[1]["price"] / (kv[1]["p7"] or 1)):
+        if (f["p7"] and f["price"] <= 0.85 * f["p7"] and f["sold_day_before"]
+                and f["sold24"] >= 0.8 * f["sold_day_before"] and cooled(b, item, t)):
+            buy(b, item, f, t, "15%+ under 7-day typical price", log)
+            if item in b["pos"]:
+                b["pos"][item]["target"] = int(f["p7"])
+
+    # Raid prep (event basket)
+    b = bots["Raid prep"]
+    for ev in events:
+        name = ev["name"]
+        buy_from, sell_from, sell_until = ts(ev["buy_from"]), ts(ev["sell_from"]), ts(ev["sell_until"])
+        tag = "buy:" + name
+        if tag not in b["done_events"] and buy_from <= t < sell_from:
+            basket = [n for n in ev["basket"] if n in feats]
+            if len(basket) >= max(1, len(ev["basket"]) // 2):
+                per = int(b["cash"] * 0.9 / len(basket))
+                for n in basket:
+                    buy(b, n, feats[n], t, "Raid prep basket: " + name, log, budget=per, max_open=99)
+                b["done_events"].append(tag)
+        if sell_from <= t:
+            for item in list(b["pos"]):
+                if item in ev["basket"] and item in feats:
+                    sell(b, item, feats[item], t, "Selling into " + name, log, force=t >= sell_until)
+
+    # Coin flip (control)
+    b = bots["Coin flip"]
+    manage_exits(b, feats, t, log, lambda p, f, t: "Held 2 days" if t - p["t"] >= 2 * DAY else None)
+    rng = random.Random(t)
+    if liquid and rng.random() < 2 / 24:
+        item = rng.choice(sorted(liquid))
+        if cooled(b, item, t):
+            buy(b, item, liquid[item], t, "Random pick", log)
+
+
+# ---------------- signals ----------------
+
+def score_signals(open_sigs, series, t, done_rows):
+    still = []
+    for sg in open_sigs:
+        s = series.get(sg["item"])
+        for h in (24, 72):
+            k = f"p{h}"
+            if sg.get(k) is None and t >= sg["t"] + h * HOUR and s:
+                p = ref_price(s, sg["t"] + h * HOUR)
+                if p:
+                    sg[k] = int(p)
+                    ret = p / sg["p0"] - 1
+                    sg[f"r{h}"] = round(ret, 4)
+                    good = ret > MOVE if sg["expect"] == "up" else ret < -MOVE
+                    bad = ret < -MOVE if sg["expect"] == "up" else ret > MOVE
+                    sg[f"res{h}"] = "hit" if good else "miss" if bad else "flat"
+        if sg.get("p72") is not None or t >= sg["t"] + 80 * HOUR:
+            done_rows.append(sg)
+        else:
+            still.append(sg)
+    return still
+
+
+def baseline_sample(series, feats, t, base):
+    """Once a day, record every liquid item's price so we can measure what random items do."""
+    if t % DAY >= HOUR:
+        return
+    for item, f in feats.items():
+        if f["liquid"]:
+            base.append({"t": t, "item": item, "p0": int(ref_price(series[item], t) or f["price"])})
+
+
+def score_baseline(base, series, t, agg):
+    still = []
+    for b in base:
+        if t >= b["t"] + 24 * HOUR:
+            p = ref_price(series[b["item"]], b["t"] + 24 * HOUR)
+            if p:
+                r = p / b["p0"] - 1
+                agg["n"] += 1
+                agg["up"] += r > MOVE
+                agg["down"] += r < -MOVE
+                agg["sum"] += r
+        else:
+            still.append(b)
+    return still
+
+
+# ---------------- run ----------------
+
+def append_csv(path, header, rows):
+    if not rows:
+        return
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(header)
+        w.writerows(rows)
+
+
+def run(rebuild=False):
+    if rebuild and os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT, exist_ok=True)
+    cfg = json.load(open("config.json"))
+    events = cfg.get("bot_events", [])
+    state_path = os.path.join(OUT, "state.json")
+    st = json.load(open(state_path)) if os.path.exists(state_path) else {}
+    st.setdefault("last_ts", 0)
+    st.setdefault("prev_state", {})
+    st.setdefault("open_signals", [])
+    st.setdefault("last_signal", {})
+    st.setdefault("baseline_open", [])
+    st.setdefault("baseline", {"n": 0, "up": 0, "down": 0, "sum": 0.0})
+    st.setdefault("bots", {})
+    for b in BOTS:
+        st["bots"].setdefault(b["name"], new_bot(b))
+
+    series, times = load()
+    todo = [t for t in times if t > st["last_ts"]]
+    if not todo:
+        print("brain: nothing new")
+        return
+    trades, equity, sig_rows, done_sigs = [], [], [], []
+    for t in todo:
+        feats = {}
+        for item, s in series.items():
+            f = features(s, t)
+            if f:
+                feats[item] = f
+        entered = {}
+        for item, f in feats.items():
+            prev = st["prev_state"].get(item)
+            if f["state"] != prev and f["state"] != "Steady" and prev is not None:
+                entered[item] = f["state"]
+                key = item + "|" + f["state"]
+                if f["liquid"] and t - st["last_signal"].get(key, 0) >= DAY:
+                    st["last_signal"][key] = t
+                    p0 = ref_price(series[item], t) or f["price"]
+                    st["open_signals"].append({"t": t, "item": item, "state": f["state"],
+                                               "expect": "up" if f["state"] in STATES_UP else "down",
+                                               "p0": int(p0), "qty": f["qty"], "usual_q": int(f["usual_q"] or 0),
+                                               "sold24": f["sold24"], "posted24": f["posted24"]})
+            st["prev_state"][item] = f["state"]
+        st["open_signals"] = score_signals(st["open_signals"], series, t, done_sigs)
+        baseline_sample(series, feats, t, st["baseline_open"])
+        st["baseline_open"] = score_baseline(st["baseline_open"], series, t, st["baseline"])
+        step_bots(st["bots"], feats, entered, series, t, events, trades)
+        for name, b in st["bots"].items():
+            equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
+        st["last_ts"] = t
+
+    for sg in done_sigs:
+        sig_rows.append([iso(sg["t"]), sg["item"], sg["state"], sg["expect"], sg["p0"], sg["qty"], sg["usual_q"],
+                         sg["sold24"], sg["posted24"], sg.get("p24", ""), sg.get("r24", ""), sg.get("res24", ""),
+                         sg.get("p72", ""), sg.get("r72", ""), sg.get("res72", "")])
+    append_csv(os.path.join(OUT, "signals.csv"),
+               ["ts", "item", "state", "expect", "p0", "qty", "usual_qty", "sold24", "posted24",
+                "p24", "ret24", "res24", "p72", "ret72", "res72"], sig_rows)
+    append_csv(os.path.join(OUT, "trades.csv"), ["ts", "bot", "side", "item", "qty", "price", "value", "reason", "pnl"], trades)
+    append_csv(os.path.join(OUT, "equity.csv"), ["ts", "bot", "equity", "cash", "open"], equity)
+    st["last_signal"] = {k: v for k, v in st["last_signal"].items() if v > st["last_ts"] - 2 * DAY}
+    for b in st["bots"].values():
+        b["cool"] = {k: v for k, v in b["cool"].items() if v > st["last_ts"] - 2 * DAY}
+    with open(state_path, "w") as fh:
+        json.dump(st, fh, separators=(",", ":"))
+    write_summary(st, series)
+    print(f"brain: processed {len(todo)} snapshots, {len(trades)} trades, {len(done_sigs)} signals fully scored")
+
+
+def write_summary(st, series):
+    # signal stats from every scored + open signal
+    rows = []
+    path = os.path.join(OUT, "signals.csv")
+    if os.path.exists(path):
+        with open(path, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+    allsig = [{"state": r["state"], "expect": r["expect"], "res24": r["res24"], "r24": float(r["ret24"]) if r["ret24"] else None,
+               "res72": r["res72"], "r72": float(r["ret72"]) if r["ret72"] else None} for r in rows]
+    allsig += [{"state": s["state"], "expect": s["expect"], "res24": s.get("res24", ""), "r24": s.get("r24"),
+                "res72": s.get("res72", ""), "r72": s.get("r72")} for s in st["open_signals"]]
+    a = st["baseline"]
+    n = a["n"]
+    base = {"n": n, "up": round(a["up"] / n, 3) if n else None, "down": round(a["down"] / n, 3) if n else None,
+            "avg": round(a["sum"] / n, 4) if n else None}
+    stats = []
+    for state in ["Squeeze", "Sellers backing off", "Undercut race", "Sellers chasing price"]:
+        ss = [s for s in allsig if s["state"] == state]
+        row = {"state": state, "expect": "up" if state in STATES_UP else "down", "signals": len(ss)}
+        for h in (24, 72):
+            sc = [s for s in ss if s[f"res{h}"]]
+            hits = sum(1 for s in sc if s[f"res{h}"] == "hit")
+            misses = sum(1 for s in sc if s[f"res{h}"] == "miss")
+            rets = [s[f"r{h}"] for s in sc if s[f"r{h}"] is not None]
+            row[f"scored{h}"] = len(sc)
+            row[f"hit{h}"] = round(hits / len(sc), 3) if sc else None
+            row[f"miss{h}"] = round(misses / len(sc), 3) if sc else None
+            row[f"avg{h}"] = round(sum(rets) / len(rets), 4) if rets else None
+        stats.append(row)
+    recent = sorted(st["open_signals"], key=lambda s: -s["t"])[:40]
+    recent = [{"ts": iso(s["t"]), "item": s["item"], "state": s["state"], "expect": s["expect"], "p0": s["p0"],
+               "qty": s["qty"], "usual_q": s["usual_q"], "r24": s.get("r24"), "res24": s.get("res24", "")} for s in recent]
+    t = st["last_ts"]
+    bots = []
+    for b in BOTS:
+        bb = st["bots"][b["name"]]
+        eq = value_of(bb, series, t)
+        pos = []
+        for item, p in bb["pos"].items():
+            s = series.get(item)
+            cur = int((ref_price(s, t) if s else None) or p["entry"])
+            pos.append({"item": item, "qty": p["qty"], "entry": p["entry"], "now": cur, "since": iso(p["t"]),
+                        "ret": round(cur * (1 - CUT) / p["entry"] - 1, 4), "reason": p["reason"], "selling": p["selling"]})
+        closed = bb["wins"] + bb["losses"]
+        bots.append({"name": b["name"], "desc": b["desc"], "equity": int(eq), "cash": int(bb["cash"]),
+                     "ret": round(eq / START_CASH - 1, 4), "realized": int(bb["realized"]), "closed": closed,
+                     "win_rate": round(bb["wins"] / closed, 3) if closed else None, "positions": pos})
+    summary = {"updated": iso(t), "start_cash": START_CASH, "cut": CUT, "move": MOVE,
+               "bots": bots, "signals": stats, "baseline": base, "recent_signals": recent}
+    with open(os.path.join(OUT, "summary.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)
+
+
+if __name__ == "__main__":
+    run(rebuild="--rebuild" in sys.argv)
