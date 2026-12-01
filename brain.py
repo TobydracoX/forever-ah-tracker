@@ -79,6 +79,7 @@ class Series:
         self.p = [r[1] for r in rows]
         self.q = [r[2] for r in rows]
         self.s = [r[3] for r in rows]
+        self.n = [r[4] for r in rows]
 
     def rng(self, a, b):
         """Indexes of rows with a < t <= b."""
@@ -110,8 +111,11 @@ def load():
                     t = ts(r["ts"])
                 except Exception:
                     continue
-                p = int(r["min"]) if r.get("min") else None
-                by.setdefault(r["item"], {})[t] = (p, int(r.get("qty") or 0), int(r.get("est_sold") or 0))
+                # price = depth floor (cheapest price with >= 5 units / 2% of units behind it) when
+                # recorded, else the lowest buyout: one odd cheap listing can't fake a move.
+                fl = r.get("floor") or r.get("min")
+                p = int(fl) if fl else None
+                by.setdefault(r["item"], {})[t] = (p, int(r.get("qty") or 0), int(r.get("est_sold") or 0), int(r.get("listings") or 0))
     series = {k: Series([(t,) + v for t, v in d.items()]) for k, d in by.items()}
     times = sorted({t for s in series.values() for t in s.t})
     return series, times
@@ -143,10 +147,11 @@ def features(s, t):
     usual_q = s.med(t - 4 * DAY, t - DAY, s.q)
     old_sold = [s.s[k] for k in s.rng(t - 4 * DAY, t - DAY)]
     sold_day_before = sum(old_sold) / (len(old_sold) / 24) if old_sold else None
+    usual_n = s.med(t - 4 * DAY, t - DAY, s.n)
     return {"i": i, "price": s.p[i], "qty": s.q[i], "sold_hr": s.s[i], "state": state,
             "q24": q24, "usual_q": usual_q, "sold24": sold24, "posted24": posted24,
             "sold_day_before": sold_day_before, "p7": s.med(t - 7 * DAY, t, s.p),
-            "liquid": s.p[i] >= MIN_PRICE and sold24 >= MIN_SOLD24}
+            "liquid": s.p[i] >= MIN_PRICE and sold24 >= MIN_SOLD24 and (usual_n or s.n[i]) >= 5}
 
 
 def ref_price(s, t):
@@ -419,6 +424,7 @@ def run(rebuild=False):
     st = json.load(open(state_path)) if os.path.exists(state_path) else {}
     st.setdefault("last_ts", 0)
     st.setdefault("prev_state", {})
+    st.setdefault("confirmed", {})
     st.setdefault("open_signals", [])
     st.setdefault("last_signal", {})
     st.setdefault("baseline_open", [])
@@ -445,8 +451,14 @@ def run(rebuild=False):
                 feats[item] = f
         entered = {}
         for item, f in feats.items():
+            # a state only counts once it shows in two snapshots in a row (filters one-hour blips)
             prev = st["prev_state"].get(item)
-            if f["state"] != prev and f["state"] != "Steady" and prev is not None:
+            conf = st["confirmed"].get(item)
+            st["prev_state"][item] = f["state"]
+            if f["state"] != prev or f["state"] == conf:
+                continue
+            st["confirmed"][item] = f["state"]
+            if f["state"] != "Steady" and conf is not None:
                 entered[item] = f["state"]
                 key = item + "|" + f["state"]
                 if f["liquid"] and t - st["last_signal"].get(key, 0) >= DAY:
@@ -456,7 +468,6 @@ def run(rebuild=False):
                                                "expect": "up" if f["state"] in STATES_UP else "down",
                                                "p0": int(p0), "qty": f["qty"], "usual_q": int(f["usual_q"] or 0),
                                                "sold24": f["sold24"], "posted24": f["posted24"]})
-            st["prev_state"][item] = f["state"]
         st["open_signals"] = score_signals(st["open_signals"], series, t, done_sigs)
         baseline_sample(series, feats, t, st["baseline_open"])
         st["baseline_open"] = score_baseline(st["baseline_open"], series, t, st["baseline"])

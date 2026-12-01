@@ -96,6 +96,9 @@ prices, supply and full order books, and publishes a dashboard.
 listings new since the previous snapshot: exact, from listing IDs) and `wall5` (units listed
 within 5% of the lowest price). 10,000 copper = 1 gold. `posted`/`wall5` were added 1 Dec and
 backfilled from the ladder files with `backfill_flow.py` (blank before 25 Nov 22:26 UTC).
+`floor` = **depth floor**: the cheapest price with at least max(5 units, 2% of all units
+listed) at or below it (added + backfilled 1 Dec). All signals use it instead of the single
+lowest listing.
 
 ### Ladder files (`.json.gz`)
 `{"ts", "items": {name: {"ladder": [[unit_price_copper, qty, listings], ...] (sorted by price),
@@ -127,6 +130,18 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
   **Wall clears in** = `wall5` ÷ bought per hour; **Avg price paid (VWAP)** = Σ(hourly
   lowest price × units bought that hour) ÷ units bought; **vs normal range (z-score)** =
   (lowest now − 7-day mean of lows) ÷ 7-day standard deviation (needs ≥24 snapshots).
+- **False-positive guards (1 Dec, owner's request):** (1) signals use the depth floor, not
+  the lowest buyout, so a lone cheap or odd listing can't fake a move; (2) Big movers hides
+  moves seen in only one snapshot ("Hide 1-hour blips", on by default; "Held" column = hours
+  in a row) and items that usually have < 5 listings ("Include thin markets", off by
+  default); (3) a listings drop is labelled Bought out / Sold out only if est. sold over the
+  last 6h explains ≥ half of it, otherwise "Pulled or expired"; (4) the z-score uses median
+  and MAD of the 7-day depth floor vs the median of the last 3 snapshots; (5) Cheap/Pricey
+  flags and Volume price columns use the depth floor (flags: median of last 3 vs 7-day
+  median); (6) `brain.py`: prices = depth floor, a market state must show in two snapshots
+  in a row before it counts as a signal, liquid items need ≥ 5 usual listings; (7)
+  `collect.py` skips a snapshot whose watched listings are < 50% of the previous one (likely
+  an incomplete Blizzard file) and logs it.
 - **Order book walls:** a price band holding ≥ 3× the median band and ≥ 15% of that hour's
   units (Bought view: ≥ 4× and ≥ 30%).
 
@@ -316,3 +331,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Four blank live bots (Bot A–D, 25g each, no strategy) in `data/live/`, shown in Bots → Live trading; backtest moved to its own hidden view. Color layer: per-tab accent colors, banner page headers, colored cards/tiles/pills.
 - 2026-12-01: Bot liquidity rules (order-book fills, sells capped by measured buying, entry filter). Strategies/salary still being brainstormed, not recorded as decided.
 - 2026-12-01: Supply and demand stats: price CSVs gain `posted` (exact new units) and `wall5`, backfilled; dashboard tiles and Volume columns for bought/h, posted/h, net flow, sell-through, days of supply, wall clears in, VWAP, z-score; rolling 24h net flow chart.
+- 2026-12-01: False-positive guards: `floor` (depth floor) column, backfilled; Big movers blip/thin filters, Held column, Pulled-or-expired label; robust z-score; floor-based flags and price changes; brain uses floor + 2-snapshot confirmation + ≥5 listings (backtest rebuilt); incomplete-snapshot guard in the collector.

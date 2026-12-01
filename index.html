@@ -243,13 +243,16 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
       <label>by at least <input id="bmMinPct" type="number" min="0" step="5" value="30" style="width:64px"> %</label>
       <label>Usual price ≥ <input id="bmMinPrice" value="10s" style="width:70px" aria-label="Minimum usual price"></label>
       <label>Usual listed ≥ <input id="bmMinQty" type="number" min="0" step="5" value="10" style="width:64px"></label>
+      <label title="Hide moves that showed up in only the latest snapshot (often a buyout that gets undercut back within the hour, or a batch of listings expiring)"><input type="checkbox" id="bmBlips" checked> Hide 1-hour blips</label>
+      <label title="Show items that usually have fewer than 5 separate listings, where one seller can move the price"><input type="checkbox" id="bmThin"> Include thin markets</label>
       <input id="bmSearch" placeholder="Search item" aria-label="Search item" style="margin-left:auto">
     </div>
     <div class="tablewrap" style="margin-top:10px">
       <table id="bm"><thead><tr>
         <th data-k="name">Item</th>
         <th data-k="read" title="What the move looks like">What happened</th>
-        <th data-k="pNow" title="Lowest buyout in the latest snapshot">Price now</th>
+        <th data-k="held" title="How many snapshots in a row (hours) the move has lasted">Held</th>
+        <th data-k="pNow" title="Depth floor in the latest snapshot: the cheapest price with at least 5 units and 2% of all units listed at or below it">Price now</th>
         <th data-k="bp" title="Median lowest buyout over the period">Usual price</th>
         <th data-k="dp" title="Price now vs usual">Price change</th>
         <th data-k="qNow" title="Units listed in the latest snapshot">Listed now</th>
@@ -521,9 +524,10 @@ function parseCSV(text) {
     const p = []; let cur = '', q = false;
     for (const ch of ln) { if (ch === '"') q = !q; else if (ch === ',' && !q) { p.push(cur); cur = ''; } else cur += ch; }
     p.push(cur);
-    const [ts, item, min, med, p25, qty, listings, sold, , , posted, wall5] = p;
+    const [ts, item, min, med, p25, qty, listings, sold, , , posted, wall5, floor] = p;
     const n = v => v === '' || v === undefined ? null : +v;
-    (DATA[item] = DATA[item] || []).push({t: Date.parse(ts), min: n(min), med: n(med), qty: n(qty) || 0, sold: n(sold), posted: n(posted), wall: n(wall5)});
+    // pf = price used for signals: the depth floor (cheapest price with >= 5 units / 2% of all units behind it), else the lowest buyout
+    (DATA[item] = DATA[item] || []).push({t: Date.parse(ts), min: n(min), med: n(med), qty: n(qty) || 0, n: n(listings) || 0, sold: n(sold), posted: n(posted), wall: n(wall5), pf: n(floor) ?? n(min)});
   }
 }
 
@@ -541,9 +545,11 @@ function stats(name) {
   const sold24 = window_(rows, now - DAY + 1).reduce((s, r) => s + (r.sold || 0), 0);
   const hasSold = rows.some(r => r.sold !== null);
   const cur = lastPriced ? lastPriced.min : null;
+  // flags compare robust prices: median depth floor of the last 3 snapshots vs the 7-day median depth floor
+  const pfMed7 = median(r7.map(r => r.pf)), pfNow = median(rows.slice(-3).map(r => r.pf));
   return {
     rows, last, cur, med: lastPriced ? lastPriced.med : null, med7, qty: last.qty,
-    vs: cur && med7 ? cur / med7 - 1 : null,
+    vs: pfNow && pfMed7 ? pfNow / pfMed7 - 1 : null,
     d1: cur && a1 && a1.t < now - DAY / 2 ? cur / a1.min - 1 : null,
     d7: cur && a7 && a7.t < now - 4 * DAY ? cur / a7.min - 1 : null,
     q7: q7 && q7.qty ? last.qty / q7.qty - 1 : null,
@@ -766,10 +772,12 @@ function flowStats(name) {
   const w1 = win(1), w7 = win(7);
   const hrs = Math.max(1, Math.min(24, (now - rows[0].t) / 3600e3));
   const boughtH = w1.b / hrs, postedH = w1.p / hrs;
-  const mins = rows.filter(r => r.t > now - 7 * DAY && r.min !== null).map(r => r.min);
-  const lastPriced = [...rows].reverse().find(r => r.min !== null);
+  // robust z-score on the depth floor: median and median absolute deviation (MAD) of the last 7 days,
+  // compared with the median of the last 3 snapshots, so one spike can neither cause nor hide a reading
+  const pfs = rows.filter(r => r.t > now - 7 * DAY && r.pf !== null && r.pf !== undefined).map(r => r.pf);
+  const last3 = rows.slice(-3).map(r => r.pf).filter(v => v !== null && v !== undefined);
   let z = null;
-  if (mins.length >= 24 && lastPriced) { const mean = mins.reduce((a, b) => a + b, 0) / mins.length; const sd = Math.sqrt(mins.reduce((a, b) => a + (b - mean) ** 2, 0) / mins.length); if (sd > 0) z = (lastPriced.min - mean) / sd; }
+  if (pfs.length >= 24 && last3.length) { const md = bmMedian(pfs), mad = bmMedian(pfs.map(v => Math.abs(v - md))); if (mad > 0) z = (bmMedian(last3) - md) / (1.4826 * mad); }
   const perDay = boughtH * 24;
   const lastWall = [...rows].reverse().find(r => r.wall !== null && r.wall !== undefined);
   const wall = lastWall && lastWall.t === now ? lastWall.wall : name in WALL ? WALL[name] : null;
@@ -792,7 +800,7 @@ function volStats(name) {
   const prevAvg = (days, key) => avgIn(rows, now - (days + 1) * DAY, now - days * DAY, key);
   const ch = (days, key) => { const cur = avgIn(rows, now - DAY, now, key), old = prevAvg(days, key); return cur !== null && old ? cur / old - 1 : null; };
   const p24 = prevAvg(1, 'qty');
-  const v1 = ch(1, 'qty'), v3 = ch(3, 'qty'), v7 = ch(7, 'qty'), p1 = ch(1, 'min'), p3 = ch(3, 'min');
+  const v1 = ch(1, 'qty'), v3 = ch(3, 'qty'), v7 = ch(7, 'qty'), p1 = ch(1, 'pf'), p3 = ch(3, 'pf');
   const sv = v3 ?? v1, pv = p3 ?? p1;
   let state = enough ? 'Steady' : 'Collecting data';
   if (sv !== null && pv !== null) {
@@ -1051,7 +1059,7 @@ async function loadMarketItem(name) {
   const parsed = await Promise.all(files.map(loadMarketFile));
   const rows = [];
   files.forEach((p, i) => { const d = parsed[i]; if (!d || !d[id]) return; const [min, med, qty] = d[id];
-    rows.push({t: Date.parse(p.split('/').pop().replace('.csv.gz', '').replace(/T(\d\d)-(\d\d)-(\d\d)Z/, 'T$1:$2:$3Z')), min, med, qty, sold: null}); });
+    rows.push({t: Date.parse(p.split('/').pop().replace('.csv.gz', '').replace(/T(\d\d)-(\d\d)-(\d\d)Z/, 'T$1:$2:$3Z')), min, med, qty, pf: min, n: 0, sold: null}); });
   const have = new Set((DATA[name] || []).map(r => r.t));
   DATA[name] = (DATA[name] || []).concat(rows.filter(r => !have.has(r.t))).sort((a, b) => a.t - b.t);
 }
@@ -1254,27 +1262,35 @@ async function marketSeries() {
   const files = M.market || [], parsed = await Promise.all(files.map(loadMarketFile));
   const out = {};
   files.forEach((p, i) => { const d = parsed[i]; if (!d) return; const t = mktTs(p);
-    for (const [id, v] of Object.entries(d)) { const n = idName[id]; if (!n) continue; (out[n] = out[n] || []).push({t, min: v[0] || null, qty: v[2] || 0, sold: null}); } });
+    for (const [id, v] of Object.entries(d)) { const n = idName[id]; if (!n) continue; (out[n] = out[n] || []).push({t, min: v[0] || null, pf: v[0] || null, qty: v[2] || 0, n: v[3] || 0, sold: null}); } });
   for (const k in out) out[k].sort((a, b) => a.t - b.t);
   return (MKT_SERIES = out);
 }
 function bmMedian(a) { a = a.filter(v => v !== null && v !== undefined).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
-function moverStat(rows, lastT, days) {
+function moverStat(rows, lastT, days, th) {
   if (!rows || !rows.length) return null;
   const half = 30 * 60e3;
+  const P = r => r.pf ?? r.min;
   const base = rows.filter(r => r.t < lastT - half && r.t >= lastT - days * DAY - half);
   if (base.length < 3) return null;
-  const cur = rows.find(r => Math.abs(r.t - lastT) < half);
-  const bp = bmMedian(base.map(r => r.min)), bq = bmMedian(base.map(r => r.qty));
-  const pNow = cur ? cur.min : null, qNow = cur ? cur.qty : 0;
+  const ci = rows.findIndex(r => Math.abs(r.t - lastT) < half), cur = ci >= 0 ? rows[ci] : null;
+  const bp = bmMedian(base.map(P)), bq = bmMedian(base.map(r => r.qty)), bn = bmMedian(base.map(r => r.n || 0));
+  const pNow = cur ? P(cur) : null, qNow = cur ? cur.qty : 0;
   const recent = rows.filter(r => r.t > lastT - DAY && r.sold !== null);
-  return {pNow, bp, qNow, bq, dp: pNow !== null && bp ? pNow / bp - 1 : null, dq: bq ? qNow / bq - 1 : null,
+  const sold6 = rows.filter(r => r.t > lastT - 6 * 3600e3 && r.sold !== null).reduce((a, r) => a + r.sold, 0);
+  // how many snapshots in a row (ending now) the move has lasted, for price and for units listed
+  const held = (val, ref) => { if (ci < 0 || !ref) return 0; const sgn = Math.sign(val(rows[ci]) / ref - 1); let k = 0;
+    for (let i = ci; i >= 0 && rows[i].t >= lastT - 2 * DAY; i--) { const v = val(rows[i]); if (v === null) break; const d = v / ref - 1; if (Math.abs(d) < th || Math.sign(d) !== sgn) break; k++; } return k; };
+  return {pNow, bp, qNow, bq, bn, sold6, dp: pNow !== null && bp ? pNow / bp - 1 : null, dq: bq ? qNow / bq - 1 : null,
+    heldP: held(P, bp), heldQ: held(r => r.qty, bq),
     sold24: recent.length ? recent.reduce((a, r) => a + r.sold, 0) : null};
 }
 function moveRead(m, th) {
   const P = m.dp, Q = m.dq;
-  if (m.qNow === 0 && m.bq > 0) return 'Sold out';
-  if (P !== null && P >= th && Q !== null && Q <= -th) return 'Bought out';
+  // a drop in listings only counts as buying if estimated purchases (last 6h) explain at least half of it
+  const bought = m.bq > m.qNow && m.sold6 >= 0.5 * (m.bq - m.qNow);
+  if (m.qNow === 0 && m.bq > 0) return bought ? 'Sold out' : 'Pulled or expired';
+  if (P !== null && P >= th && Q !== null && Q <= -th) return bought ? 'Bought out' : 'Pulled or expired';
   if (P !== null && P <= -th && Q !== null && Q >= th) return 'Dumped';
   if (P !== null && P >= th) return 'Price jump';
   if (P !== null && P <= -th) return 'Price drop';
@@ -1282,7 +1298,7 @@ function moveRead(m, th) {
   if (Q !== null && Q <= -th) return 'Drying up';
   return '';
 }
-const READ_CLASS = {'Bought out': 'up', 'Price jump': 'up', 'Sold out': 'up', 'Dumped': 'down', 'Price drop': 'down'};
+const READ_CLASS = {'Pulled or expired': 'neutral', 'Bought out': 'up', 'Price jump': 'up', 'Sold out': 'up', 'Dumped': 'down', 'Price drop': 'down'};
 let BM_BUSY = 0;
 async function drawBigMovers() {
   const run = ++BM_BUSY;
@@ -1300,15 +1316,19 @@ async function drawBigMovers() {
   const q = $('#bmSearch').value.trim().toLowerCase();
   const pass = v => v !== null && (BM_DIR === 'up' ? v >= th : BM_DIR === 'down' ? v <= -th : Math.abs(v) >= th);
   let list = [];
-  let scanned = 0;
+  let scanned = 0, blips = 0, thin = 0;
+  const kindOf = n => dashNames.has(n) ? 'dash' : bgN.has(n) ? 'bg' : 'mkt';
   for (const [name, rows] of Object.entries(series)) {
     if (q && !name.toLowerCase().includes(q)) continue;
-    const m = moverStat(rows, lastT, BM_PER); if (!m) continue; scanned++;
+    const m = moverStat(rows, lastT, BM_PER, th); if (!m) continue; scanned++;
     if ((m.bp ?? 0) < minP || (m.bq ?? 0) < minQ) continue;
+    if (!$('#bmThin').checked && kindOf(name) !== 'mkt' && (m.bn ?? 0) < 5) { thin++; continue; }
     const soldOut = m.qNow === 0 && m.bq > 0;
     const dqEff = soldOut ? -1 : m.dq;
     const okP = pass(m.dp), okQ = pass(dqEff);
     if (BM_METRIC === 'price' ? !okP : BM_METRIC === 'qty' ? !okQ : !(okP || okQ)) continue;
+    m.held = BM_METRIC === 'price' ? m.heldP : BM_METRIC === 'qty' ? m.heldQ : Math.max(okP ? m.heldP : 0, okQ ? m.heldQ : 0);
+    if ($('#bmBlips').checked && m.held < 2) { blips++; continue; }
     const score = Math.max(BM_METRIC !== 'qty' && m.dp !== null ? Math.abs(m.dp) : 0, BM_METRIC !== 'price' && dqEff !== null ? Math.abs(dqEff) : 0);
     list.push({name, ...m, read: moveRead(m, Math.max(th, 0.1)), score, kind: dashNames.has(name) ? 'dash' : bgN.has(name) ? 'bg' : 'mkt'});
   }
@@ -1322,19 +1342,19 @@ async function drawBigMovers() {
   const cls = v => v === null || v === undefined || Math.round(v * 100) === 0 ? '' : v < 0 ? 'down' : 'up';
   for (const r of list) {
     const tr = document.createElement('tr');
-    const cells = [r.name, r.read || '–', money(r.pNow), money(r.bp), arrow(r.dp), num(r.qNow), num(r.bq), arrow(r.qNow === 0 && r.bq > 0 ? -1 : r.dq), r.sold24 === null ? '–' : '~' + num(r.sold24)];
+    const cells = [r.name, r.read || '–', r.held ? r.held + ' h' : '–', money(r.pNow), money(r.bp), arrow(r.dp), num(r.qNow), num(r.bq), arrow(r.qNow === 0 && r.bq > 0 ? -1 : r.dq), r.sold24 === null ? '–' : '~' + num(r.sold24)];
     cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c;
       if (i === 0) { const ct = catOf(r.name); if (ct) td.prepend(dotEl(ct)); else { const d = document.createElement('span'); d.className = 'dot'; d.style.background = 'transparent'; d.style.border = '1px solid var(--muted)'; td.prepend(d); }
         if (r.kind !== 'dash') { const t = document.createElement('span'); t.className = 'sub'; t.style.marginLeft = '6px'; t.style.fontSize = '11px'; t.textContent = r.kind === 'bg' ? 'bg' : 'market'; t.title = r.kind === 'bg' ? 'Background item' : 'Whole-market item'; td.append(t); } }
       if (i === 1 && r.read) { td.textContent = ''; td.append(mk('span', {class: 'tag ' + (READ_CLASS[r.read] || 'neutral')}, r.read)); }
-      if (i === 4) td.className = cls(r.dp);
-      if (i === 7) td.className = cls(r.qNow === 0 && r.bq > 0 ? -1 : r.dq);
+      if (i === 5) td.className = cls(r.dp);
+      if (i === 8) td.className = cls(r.qNow === 0 && r.bq > 0 ? -1 : r.dq);
       tr.append(td); });
     tr.onclick = async () => { await selectItem(r.name); openChart(); };
     tb.append(tr);
   }
-  if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9; td.className = 'sub'; td.style.textAlign = 'left'; td.textContent = 'Nothing moved that much. Lower the % or widen the scan.'; tr.append(td); tb.append(tr); }
-  note.textContent = (total > list.length ? 'Showing the top ' + list.length + ' of ' + total : total + (total === 1 ? ' item' : ' items')) + ' out of ' + scanned + ' with enough history. Latest snapshot ' + fmtTime(lastT) + '. "Sold" also counts auctions that were cancelled or expired. Units listed swing a lot during the day, so listing-only moves are noisier than price moves. ';
+  if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.className = 'sub'; td.style.textAlign = 'left'; td.textContent = 'Nothing moved that much (and held). Lower the %, widen the scan, or untick "Hide 1-hour blips".'; tr.append(td); tb.append(tr); }
+  note.textContent = (total > list.length ? 'Showing the top ' + list.length + ' of ' + total : total + (total === 1 ? ' item' : ' items')) + ' out of ' + scanned + ' with enough history' + (blips ? `; ${blips} one-hour blip${blips === 1 ? '' : 's'} hidden` : '') + (thin ? `; ${thin} thin market${thin === 1 ? '' : 's'} hidden` : '') + '. Latest snapshot ' + fmtTime(lastT) + '. Prices here use the depth floor (the cheapest price with at least 5 units and 2% of all units behind it), so one odd listing can\'t fake a move. ';
   if (total > list.length || BM_SHOW > 20) { const b = document.createElement('button'); b.type = 'button'; b.style.fontSize = '12px'; b.style.padding = '2px 8px';
     b.textContent = total > list.length ? 'Show all ' + total : 'Show top 20'; b.onclick = () => { BM_SHOW = total > list.length ? 1e9 : 20; drawBigMovers(); }; note.append(b); }
 }
@@ -1342,6 +1362,7 @@ function setupBigMovers() {
   const seg = (id, set) => document.querySelectorAll(id + ' button').forEach(b => b.onclick = () => { set(b.dataset.v); document.querySelectorAll(id + ' button').forEach(x => x.classList.toggle('on', x === b)); drawBigMovers(); });
   seg('#bmScope', v => BM_SCOPE = v); seg('#bmMetric', v => BM_METRIC = v); seg('#bmDir', v => BM_DIR = v); seg('#bmPer', v => BM_PER = +v);
   ['#bmMinPct', '#bmMinPrice', '#bmMinQty', '#bmSearch'].forEach(s2 => $(s2).oninput = drawBigMovers);
+  ['#bmBlips', '#bmThin'].forEach(s2 => $(s2).onchange = drawBigMovers);
   document.querySelectorAll('#bm th').forEach(th => th.onclick = () => { const k = th.dataset.k; BM_SORT = {k, dir: BM_SORT.k === k ? -BM_SORT.dir : (k === 'name' || k === 'read' ? 1 : -1)}; drawBigMovers(); });
   drawBigMovers();
 }

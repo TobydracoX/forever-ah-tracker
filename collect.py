@@ -319,6 +319,17 @@ def summarise(listings, items, prev_state):
 
 # ---------------------------------------------------------------- ladders
 
+def depth_floor(ladder):
+    """Lowest price at which the cheapest listings add up to max(5 units, 2% of units listed)."""
+    total = sum(q for _, q, _ in ladder)
+    need, cum = max(5, 0.02 * total), 0
+    for p, q, _ in ladder:
+        cum += q
+        if cum >= need:
+            return p
+    return ladder[-1][0] if ladder else None
+
+
 def save_ladders(listings, items, prev_state, snap_iso):
     """Save every item's full price ladder for this snapshot, plus depth numbers.
 
@@ -385,7 +396,7 @@ def save_ladders(listings, items, prev_state, snap_iso):
     os.makedirs(dfolder, exist_ok=True)
     with gzip.open(os.path.join(dfolder, snap_iso.replace(":", "-") + ".json.gz"), "wt", encoding="utf-8") as f:
         json.dump({"ts": snap_iso, "items": dash}, f, separators=(",", ":"))
-    return {n: (v["depth"]["new_units"], v["depth"]["units_within_5pct"]) for n, v in out.items()}
+    return {n: (v["depth"]["new_units"], v["depth"]["units_within_5pct"], depth_floor(v["ladder"])) for n, v in out.items()}
 
 
 def ladder_index(days=31):
@@ -530,9 +541,11 @@ def collect_news(item_names):
     log(f"  news: {added} new market-relevant posts")
 
 
-HEADER = ["ts", "item", "min", "median", "p25", "qty", "listings", "est_sold", "min_gold", "median_gold", "posted", "wall5"]
+HEADER = ["ts", "item", "min", "median", "p25", "qty", "listings", "est_sold", "min_gold", "median_gold", "posted", "wall5", "floor"]
 # posted = units in listings that are new since the previous snapshot (exact, from listing IDs);
-# wall5 = units listed within 5% of the lowest price. Both blank before 25 Nov 22:26 UTC.
+# wall5 = units listed within 5% of the lowest price; floor = lowest price with real depth: the price
+# at which the cheapest listings add up to at least 5 units and 2% of all units listed (ignores a
+# lone cheap or odd listing). All three blank before 25 Nov 22:26 UTC.
 
 
 def write_rows(path, snap_iso, rows, depth=None):
@@ -559,9 +572,8 @@ def write_rows(path, snap_iso, rows, depth=None):
         if fresh:
             w.writerow(HEADER)
         for r in rows:
-            posted, wall5 = depth.get(r[0], (None, None))
-            w.writerow([snap_iso] + r + [gold(r[1]), gold(r[2]),
-                                         "" if posted is None else posted, "" if wall5 is None else wall5])
+            posted, wall5, floor = depth.get(r[0], (None, None, None))
+            w.writerow([snap_iso] + r + [gold(r[1]), gold(r[2])] + ["" if v is None else v for v in (posted, wall5, floor)])
 
 
 # ---------------------------------------------------------------- main
@@ -587,8 +599,13 @@ def main():
 
     state_path = os.path.join(DATA, "state.json")
     prev = load_json(state_path, {})
+    total_listings = len(listings)
+    partial = prev.get("total_listings", 0) > 5000 and total_listings < 0.5 * prev["total_listings"]
     if prev.get("ts") == snap_iso:
         log(f"Snapshot {snap_iso} already recorded; nothing new from Blizzard yet.")
+    elif partial:
+        # Blizzard occasionally serves an incomplete file; saving it would look like a market-wide sell-out.
+        log(f"Snapshot {snap_iso} looks incomplete ({total_listings} watched listings vs {prev['total_listings']} last time); skipped.")
     else:
         breakdown = {}
         id_to_name = {i: n for n, e in items.items() for i in (e.get("ids") or [])}
@@ -614,6 +631,7 @@ def main():
             log(f"  ladder step failed: {e}")
         rows, new_state = summarise(listings, items, prev)
         new_state["ts"] = snap_iso
+        new_state["total_listings"] = total_listings
         shown = visible_names()
         write_rows(os.path.join(PRICES, snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] in shown], depth)
         write_rows(os.path.join(DATA, "prices-bg", snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] not in shown], depth)
