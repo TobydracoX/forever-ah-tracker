@@ -1922,7 +1922,7 @@ async function drawTradeLog() {
 // ---------- live bots ----------
 const LIVE_COLORS = ['--s1', '--s2', '--s3', '--s4'];
 const LIVE_CHARTS = {};
-const TEST_COLORS = ['#d0488f', '#2e9e6a', '#c98a1b', '#5b6bd6'];
+const TEST_COLORS = ['#d0488f', '#2e9e6a', '#c98a1b', '#5b6bd6', '#2a9fb8'];
 let LIVE_DATA = null;
 async function loadLive(force) {
   if (LIVE_DATA && !force) return LIVE_DATA;
@@ -1959,13 +1959,16 @@ function testInfo(b) {
     confluence: {idea: 'Buys only when several independent strategies flag the same item at the same time.', entry: [`At least ${p.n} of 6 strategies agree: dip, drain, bottom, low supply, wall breaker, sell-through surge`]},
     drain: {idea: 'Buys when buying outpaces refills.', entry: [`Listings at most ${pc0(p.q)} of usual`, 'Buying growing', `Wall clears in under ${p.wall}h`, `Price at most ${pc0(p.v)} of 7-day avg paid`]},
     surge: {idea: 'Buys when sell-through suddenly jumps.', entry: [`Sell-through ${p.k}× its 2-day average`, `Listings at most ${pc0(p.q)} of usual`]},
+    squeeze: {idea: 'Plays squeezes the way an hourly trader could: buys thin, cheap books that squeezed before, and sells as soon as the book gets bought out. It can\'t catch a 20-minute spike (sales fill the next hour, capped by real buying), only what\'s left after.',
+      entry: ['On Squeeze watch "Loaded": buying the cheap end costs 20g or less, floor at or under its 7-day median, 20+ units gone a day', `Squeezed at least ${p.min_squeezes || 1}× in the last 7 days`, 'Order book on file (so buys walk real listings)', `At most ${p.max_gold || 5}g per item`]},
   }[b.family] || {idea: b.family, entry: []};
   const exit = [];
+  if (b.family === 'squeeze') exit.push('Squeeze watch says the book was lifted', `Price ${(p.double || 2)}× entry or more`, 'Squeeze unwinding (and still above entry)');
   if (x.target === 'vwap') exit.push('Back to the 7-day average price paid'); else if (x.target) exit.push('Target +' + pc0(x.target));
   if (x.trail) exit.push('Trailing stop: −' + pc0(x.trail) + ' from the best price once up 3%+');
   if (x.stop) exit.push('Stop −' + pc0(x.stop));
   if (x.hold) exit.push('Time limit ' + x.hold + ' days');
-  const extra = ['Universe: ' + (UNIVERSE_TXT[b.universe] || b.universe), 'Skips items mostly bought to level professions'];
+  const extra = b.family === 'squeeze' ? ['Universe: the whole Squeeze watch (levelling mats allowed: squeezes don\'t care)'] : ['Universe: ' + (UNIVERSE_TXT[b.universe] || b.universe), 'Skips items mostly bought to level professions'];
   if (b.usage_tilt) extra.push('Ranks setups by strength × item usage score');
   return {idea: fam.idea, entry: fam.entry, exit, extra};
 }
@@ -2034,9 +2037,9 @@ async function drawTests() {
   body.append(mk('p', {class: 'sub', style: 'margin:0 0 10px'}, 'The strongest strategies from the lab, trading live with the same rules as Bots A–D (order-book fills, next-hour sells, cash reserve, watch before buying). Kept separate from the main bots.'));
   body.append(groupStats(tb, trades));
   const grid = mk('div', {class: 'livegrid'});
-  tb.forEach((b, i) => grid.append(botCard(b, TEST_COLORS[i % 4], D.eq, 'T' + b.name.slice(-1), b.label,
+  tb.forEach((b, i) => grid.append(botCard(b, TEST_COLORS[i % TEST_COLORS.length], D.eq, 'T' + b.name.slice(-1), b.label,
     `Cash ${gold1(b.cash)} · locked ${gold1(b.locked)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate == null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'} · watching ${b.watching}`,
-    () => openBot(b.name, 'test', TEST_COLORS[i % 4], 'T' + b.name.slice(-1)))));
+    () => openBot(b.name, 'test', TEST_COLORS[i % TEST_COLORS.length], 'T' + b.name.slice(-1)))));
   body.append(grid);
   groupTables(body, tb, trades);
 }
@@ -2076,9 +2079,12 @@ async function openBot(name, kind, col, avatar) {
   // open positions
   body.append(mk('h3', {class: 'subhead'}, 'Open positions'));
   const linkify = t => { t.querySelectorAll('tbody td:first-child').forEach(td => { const n = td.textContent; if (n && n !== '–' && !td.hasAttribute('colspan')) { td.style.cursor = 'pointer'; td.title = 'Click for a quick chart'; td.style.textDecoration = 'underline dotted'; td.onclick = () => openQuick(n); } }); return t; };
-  body.append(linkify(simpleTable(['Item', 'Units', 'Bought at', 'Now', 'Change', 'Value now', 'Since', 'Why it bought'],
-    (b.positions || []).map(p => { const nw = p.now ?? p.entry, ch = nw / p.entry - 1; return [{v: p.item, title: 'Click for a quick chart'}, p.qty.toLocaleString(), money(p.entry), money(nw), {v: pctS(ch, 1), cls: bsc(ch)}, money(nw * p.qty), fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (listed for sale)' : '')]; }),
-    {empty: 'Nothing held right now.', left: [0, 7]})));
+  body.append(linkify(simpleTable(['Item', 'Units', 'Bought at', 'Now', 'Change', 'Best seen (MFE)', 'Worst seen (MAE)', 'Value now', 'Since', 'Why it bought'],
+    (b.positions || []).map(p => { const nw = p.now ?? p.entry, ch = nw / p.entry - 1; return [{v: p.item, title: 'Click for a quick chart'}, p.qty.toLocaleString(), money(p.entry), money(nw), {v: pctS(ch, 1), cls: bsc(ch)},
+      p.peak ? {v: money(p.peak) + ' (' + pctS(p.mfe, 0) + ')', cls: 'up', title: 'Highest hourly floor while held, ' + fmtTime(Date.parse(p.peak_ts))} : '–',
+      p.trough ? {v: money(p.trough) + ' (' + pctS(p.mae, 0) + ')', cls: p.mae < 0 ? 'down' : '', title: 'Lowest hourly floor while held, ' + fmtTime(Date.parse(p.trough_ts))} : '–',
+      money(nw * p.qty), fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (listed at ' + money(p.ask || nw) + ')' : '')]; }),
+    {empty: 'Nothing held right now.', left: [0, 9]})));
   // watching
   const w = kind === 'test' ? (b.watch_items || []).map(i => ({item: i})) : ((D.watch && D.watch.bot_watch && D.watch.bot_watch[name]) || {items: []}).items;
   body.append(mk('h3', {class: 'subhead'}, 'Watching now'));
@@ -2087,10 +2093,17 @@ async function openBot(name, kind, col, avatar) {
     {empty: 'Nothing close to a setup right now.', left: [0, 1, 4]})));
   // closed positions
   body.append(mk('h3', {class: 'subhead'}, 'Closed positions'));
-  body.append(linkify(simpleTable(['Item', 'Bought', 'Sold', 'Held', 'Units', 'Cost', 'Got', 'Profit', 'Return', 'Why bought', 'Why sold'],
-    closed.slice().reverse().map(r => [r.item, fmtTime(Date.parse(r.entry_ts)), fmtTime(Date.parse(r.exit_ts)), Math.round(+r.hold_h) + 'h', (+r.units).toLocaleString(), money(+r.cost), money(+r.proceeds),
-      {v: (+r.pnl < 0 ? '−' : '+') + money(Math.abs(+r.pnl)), cls: bsc(+r.pnl)}, {v: pctS(+r.ret, 1), cls: bsc(+r.ret)}, r.entry_reason, r.exit_reason]),
-    {empty: 'No closed positions yet.', left: [0, 9, 10]})));
+  const cx = (D.sum.closed_positions || []).filter(r => r.bot === name);
+  const rowsC = cx.length ? cx : closed;
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'MFE / MAE = best and worst hourly depth floor while held, vs the entry price. "If sold at peak" = all units at that best floor after the 5% cut, ignoring whether buyers were there; "Captured" = actual profit ÷ that. A squeeze between two snapshots isn\'t seen.'));
+  body.append(linkify(simpleTable(['Item', 'Bought', 'Sold', 'Held', 'Units', 'Cost', 'Got', 'Profit', 'Return', 'Peak seen (MFE)', 'Worst (MAE)', 'If sold at peak', 'Captured', 'Why bought', 'Why sold'],
+    rowsC.slice().reverse().map(r => [r.item, fmtTime(Date.parse(r.entry_ts)), fmtTime(Date.parse(r.exit_ts)), Math.round(+r.hold_h) + 'h', (+r.units).toLocaleString(), money(+r.cost), money(+r.proceeds),
+      {v: (+r.pnl < 0 ? '−' : '+') + money(Math.abs(+r.pnl)), cls: bsc(+r.pnl)}, {v: pctS(+r.ret, 1), cls: bsc(+r.ret)},
+      r.peak ? {v: money(r.peak) + ' (' + pctS(r.mfe, 0) + ')', cls: 'up', title: fmtTime(Date.parse(r.peak_ts))} : '–',
+      r.trough ? {v: money(r.trough) + ' (' + pctS(r.mae, 0) + ')', cls: r.mae < 0 ? 'down' : '', title: fmtTime(Date.parse(r.trough_ts))} : '–',
+      r.best_pnl == null ? '–' : {v: signedMoney(r.best_pnl), cls: bsc(r.best_pnl)}, r.captured == null ? '–' : Math.round(r.captured * 100) + '%', r.entry_reason, r.exit_reason]),
+    {empty: 'No closed positions yet.', left: [0, 13, 14]})));
+  if (cx.length) { const w = cx.filter(r => r.best_pnl > 0); if (w.length) body.append(mk('p', {class: 'sub', style: 'margin:4px 0 0'}, `Across ${w.length} closed position${w.length === 1 ? '' : 's'} that were ever in profit: captured ${Math.round(w.reduce((a, r) => a + r.pnl, 0) / w.reduce((a, r) => a + r.best_pnl, 0) * 100)}% of the best-possible profit. Average MFE ${pctS(cx.reduce((a, r) => a + (r.mfe || 0), 0) / cx.length, 0)}, average MAE ${pctS(cx.reduce((a, r) => a + (r.mae || 0), 0) / cx.length, 0)}.`)); }
   // every trade
   body.append(mk('h3', {class: 'subhead'}, 'Every trade'));
   body.append(simpleTable(['Time', 'Action', 'Item', 'Units', 'Price', 'Gold', 'Profit', 'Reason'],

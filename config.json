@@ -96,6 +96,8 @@
     {"name": "Test 3", "label": "Confluence: 3+ strategies agree (raid chain)", "start_gold": 25, "family": "confluence",
      "params": {"n": 3}, "exit": {"target": 0.15, "stop": 0.12, "hold": 4, "trail": 0.06}, "universe": "raidchain", "usage_tilt": false},
     {"name": "Test 4", "label": "Dip buyer, usage-weighted", "start_gold": 25, "family": "dip",
-     "params": {"z": -1.5, "confirm": true, "demand": 0.8}, "exit": {"target": 0.10, "stop": 0.12, "hold": 3}, "universe": "all", "usage_tilt": true}
+     "params": {"z": -1.5, "confirm": true, "demand": 0.8}, "exit": {"target": 0.10, "stop": 0.12, "hold": 3}, "universe": "all", "usage_tilt": true},
+    {"name": "Test 5", "label": "Squeeze player (sell when lifted)", "start_gold": 25, "family": "squeeze",
+     "params": {"min_squeezes": 1, "max_gold": 5, "double": 2.0}, "exit": {"stop": 0.15, "hold": 7}, "universe": "all", "usage_tilt": false, "avoid_levelling": false}
   ]
 }

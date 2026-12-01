@@ -390,6 +390,14 @@ Test 1 Wall breaker (raid chain: wall clears < 4h, sell-through rising, price �
 sell-through ≥ 40%; +10/−10/3d), Test 3 Confluence (raid chain: ≥ 3 of 6 lab families agree;
 +15% or trailing −6%, −12%, 4d), Test 4 Dip usage-weighted (z ≤ −1.5 twice, buying ≥ 80% of
 normal, ranked by dip × usage; +10/−12/3d).
+**Test 5 Squeeze player** (owner, 1 Dec; `run_squeeze_bot`, created 1 Dec 21:04 UTC): buys Squeeze watch
+"Loaded" items that squeezed ≥ 1× in 7 days and have an order book (≤ 5g each, watched one snapshot first,
+levelling mats allowed); sells when Squeeze watch says the book was lifted, price ≥ 2× entry, or it's
+unwinding above entry; else −15% stop or 7 days. Same liquidity rules, so it only gets what's left an hour
+after a squeeze. **MFE/MAE (all live bots, reporting only):** summary.json open positions carry
+peak/trough hourly depth floor while held (`excursion()`); `closed_positions` adds peak, MFE, MAE,
+best_pnl (all units at the peak after the cut, ignoring liquidity) and captured = pnl ÷ best_pnl. Shown in
+the bot detail view. Doesn't change any bot's decisions.
 
 **Lab findings (1 Dec, 86 snapshots 27 Nov 14:26 – 1 Dec 03:26 Halifax; market drift +8.7%,
 random buying +0.7% median, +6.1% top-10% cutoff):** median return by family: dip +42%,
@@ -479,3 +487,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Squeeze watch: Loaded list first, Total supply column (units listed / auctions).
 - 2026-12-01: Squeeze watch shows what each item is (`kind` in squeeze.json: raid consumable/ingredient, high-end/gear/low-tier crafting, levelling mat, scroll, quest/collectible, potion, food, consumable, crafting mat). CLAUDE.md caught up: owner context (level 40, trading style, positions, TSM advice), snapshot time now ~:04 UTC, tab list, squeeze notes, market notes from the 1 Dec conversation.
 - 2026-12-01: Squeeze watch skips scrolls (owner: volume too low).
+- 2026-12-01: Test 5 Squeeze player (buys Loaded books with past squeezes, sells when lifted/doubled/unwinding); MFE/MAE + 'if sold at peak' + captured % for every live bot's positions (reporting only, A–D decisions unchanged).

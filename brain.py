@@ -725,9 +725,77 @@ STRATEGY_LABELS = {"raid_prep": "Raid prep holder", "drain_refill": "Drain & ref
 
 
 
+_SQUEEZE = {}
+
+
+def squeeze_now(t):
+    """Squeeze watch for this snapshot (computed once per snapshot)."""
+    if _SQUEEZE.get("t") != t:
+        try:
+            import squeeze
+            _SQUEEZE.update(t=t, data=squeeze.build() or {})
+        except Exception as e:
+            print("squeeze watch failed:", e)
+            _SQUEEZE.update(t=t, data={})
+    return _SQUEEZE["data"]
+
+
+def run_squeeze_bot(bot, spec, feats, flows, books, series, t, log):
+    """Test 5 (owner, 1 Dec): play squeezes the way an hourly trader could. Buy thin, cheap books that
+    squeezed before (Squeeze watch "Loaded" with past squeezes, order book on file), after watching them
+    one snapshot; sell as soon as Squeeze watch says the book was lifted, or the price doubled, or it is
+    unwinding; else stop / time limit. Same liquidity rules: buys walk the ladder, sells fill the next
+    hour capped by measured buying, so it can't catch a 20-minute spike, only what's left an hour later."""
+    p, ex = spec["params"], spec["exit"]
+    sq = squeeze_now(t)
+    lifted = {x["item"] for x in sq.get("lifted", [])}
+    unwinding = {x["item"] for x in sq.get("unwinding", [])}
+    for item in list(bot["pos"]):
+        pos = bot["pos"][item]
+        f, fl = feats.get(item), flows.get(item)
+        if f is None or fl is None:
+            continue
+        if pos["selling"]:
+            live_sell(bot, item, f, fl, t, pos.get("exit_reason", ""), log)
+            continue
+        now = f["price"]
+        ref = fl["ref"] or now
+        why = None
+        if item in lifted:
+            why = "Squeeze: book lifted"
+        elif now >= p.get("double", 2.0) * pos["entry"]:
+            why = f"Squeeze: price {now / pos['entry']:.1f}x entry"
+        elif item in unwinding and now > pos["entry"]:
+            why = "Squeeze unwinding"
+        elif ref <= (1 - ex.get("stop", 0.15)) * pos["entry"]:
+            why = f"Stop -{int(ex.get('stop', 0.15) * 100)}%"
+        elif t - pos["t"] >= ex.get("hold", 7) * DAY:
+            why = f"Held {ex.get('hold', 7)} days"
+        if why:
+            live_sell(bot, item, f, fl, t, why, log)
+    loaded = [x for x in sq.get("loaded", []) if x["squeezes7"] >= p.get("min_squeezes", 1) and x["lift_exact"]
+              and x["item"] in feats and x["item"] in flows]
+    near = {x["item"] for x in loaded}
+    prev = set(bot.get("near", []))
+    for x in loaded:  # already sorted: most past squeezes first, then cheapest to lift
+        item = x["item"]
+        if len(bot["pos"]) >= MAX_OPEN:
+            break
+        if item in bot["pos"] or t - bot["cool"].get(item, 0) < DAY or item not in prev or not books.get(item):
+            continue
+        budget = min(trader_budget(bot, value_of(bot, series, t)), p.get("max_gold", 5) * 10000)
+        if live_buy(bot, item, feats[item], flows[item], books[item], t,
+                    f"Loaded: squeezed {x['squeezes7']}x in 7d, {x['lift_gold']}g lifts the cheap end", log, budget):
+            bot["pos"][item]["strategy"] = spec["name"]
+            bot["pos"][item]["setup"] = setup_features(feats[item], flows[item])
+    bot["near"] = sorted(near)
+
+
 def run_test_bot(bot, spec, feats, flows, books, series, t, log, usage):
     """Test bots run a strategy from the lab (lab.py) with the same rules the lab simulated:
     shared checks, watch-before-buy (item was near its setup the snapshot before), house rules."""
+    if spec["family"] == "squeeze":
+        return run_squeeze_bot(bot, spec, feats, flows, books, series, t, log)
     import lab
     fam, p, ex = spec["family"], dict(spec["params"]), spec["exit"]
     for item in list(bot["pos"]):
@@ -871,6 +939,20 @@ def live_step(ls, feats, entered, series, t, log, equity, cfg):
     ls["last_ts"] = t
 
 
+def excursion(s, t0, t1, entry):
+    """Best and worst depth floor seen at hourly snapshots while a position was held (reporting only;
+    a squeeze between two snapshots isn't seen). MFE/MAE as % of entry."""
+    if s is None or not entry:
+        return {}
+    idx = [i for i in s.rng(t0 - 1, t1) if s.p[i]]
+    if not idx:
+        return {}
+    hi = max(idx, key=lambda i: s.p[i])
+    lo = min(idx, key=lambda i: s.p[i])
+    return {"peak": s.p[hi], "peak_ts": iso(s.t[hi]), "trough": s.p[lo], "trough_ts": iso(s.t[lo]),
+            "mfe": round(s.p[hi] / entry - 1, 4), "mae": round(s.p[lo] / entry - 1, 4)}
+
+
 def live_save(ls, series, t, trades, equity):
     os.makedirs(LIVE, exist_ok=True)
     append_csv(os.path.join(LIVE, "trades.csv"), ["ts", "bot", "side", "item", "qty", "price", "value", "reason", "pnl"], trades)
@@ -919,7 +1001,8 @@ def live_save(ls, series, t, trades, equity):
                      "equity": int(eq), "cash": int(b["cash"]), "ret": round(eq / b["start"] - 1, 4), "realized": int(b["realized"]),
                      "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None,
                      "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "now": int(ref_price(series[k], t) or p["entry"]) if k in series else p["entry"],
-                                    "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"]} for k, p in b["pos"].items()]})
+                                    "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"], "ask": p.get("ask") if p["selling"] else None,
+                                    **excursion(series.get(k), p["t"], t, p["entry"])} for k, p in b["pos"].items()]})
     tests = []
     for name, b in ls.get("test_bots", {}).items():
         eq = value_of(b, series, t) if t > b.get("created", 0) else b["cash"]
@@ -929,9 +1012,30 @@ def live_save(ls, series, t, trades, equity):
                       "equity": int(eq), "cash": int(b["cash"]), "locked": int(eq - b["cash"]), "ret": round(eq / b["start"] - 1, 4),
                       "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None, "watching": len(b.get("near", [])), "watch_items": sorted(b.get("near", [])), "usage_tilt": bool(b["spec"].get("usage_tilt")),
                       "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "now": int(ref_price(series[k], t) or p["entry"]) if k in series else p["entry"],
-                                     "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"]} for k, p in b["pos"].items()]})
+                                     "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"], "ask": p.get("ask") if p["selling"] else None,
+                                    **excursion(series.get(k), p["t"], t, p["entry"])} for k, p in b["pos"].items()]})
+    # closed positions with how they could have gone: best/worst hourly floor while held (MFE/MAE),
+    # what selling at that best floor would have paid (after the cut, ignoring liquidity), share captured
+    closed_pos = []
+    path = os.path.join(LIVE, "positions.csv")
+    if os.path.exists(path):
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh):
+                try:
+                    units, cost, pnl = int(r["units"]), int(float(r["cost"])), int(float(r["pnl"]))
+                    t0 = datetime.fromisoformat(r["entry_ts"].replace("Z", "+00:00")).timestamp()
+                    t1 = datetime.fromisoformat(r["exit_ts"].replace("Z", "+00:00")).timestamp()
+                except (ValueError, KeyError):
+                    continue
+                entry = cost / units if units else 0
+                ex = excursion(series.get(r["item"]), t0, t1, entry)
+                best = int(units * ex["peak"] * (1 - CUT) - cost) if ex else None
+                closed_pos.append({k: r.get(k) for k in ("bot", "strategy", "item", "entry_ts", "exit_ts", "hold_h", "exit_reason", "entry_reason")}
+                                  | {"units": units, "cost": cost, "proceeds": int(float(r["proceeds"])), "pnl": pnl, "ret": float(r["ret"] or 0),
+                                     "entry": int(entry), **ex, "best_pnl": best, "captured": round(pnl / best, 3) if best and best > 0 else None})
     with open(os.path.join(LIVE, "summary.json"), "w") as fh:
-        json.dump({"updated": iso(t), "created": iso(ls["created"]) if ls["created"] else None, "bots": bots, "test_bots": tests}, fh, indent=1)
+        json.dump({"updated": iso(t), "created": iso(ls["created"]) if ls["created"] else None, "bots": bots, "test_bots": tests,
+                   "closed_positions": closed_pos}, fh, indent=1)
 
 
 # ---------------- signals ----------------
