@@ -106,10 +106,18 @@ class Series:
 
 
 def load():
+    # Owner: don't change the bots. Auto-tracked items (data/background_auto.json, added 1 Dec for fuller
+    # metrics on the dashboard and Squeeze watch) stay out of the bots' and lab's universe.
+    try:
+        auto = set(json.load(open(os.path.join(DATA, "background_auto.json"))).get("items", {}))
+    except Exception:
+        auto = set()
     by = {}
     for f in sorted(glob.glob(os.path.join(DATA, "prices", "*.csv")) + glob.glob(os.path.join(DATA, "prices-bg", "*.csv"))):
         with open(f, newline="") as fh:
             for r in csv.DictReader(fh):
+                if r["item"] in auto:
+                    continue
                 try:
                     t = ts(r["ts"])
                 except Exception:
