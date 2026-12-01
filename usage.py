@@ -42,20 +42,20 @@ INTERMEDIATE = {"Reagents", "Parts"}
 # so it isn't durable raid demand and its volume can fool the signals. The recipe data has no usable
 # skill levels (every recipe reads 1-75), so this list comes from the standard 1-300 levelling paths.
 LEVELLING = {
-    "Blacksmithing": ["Rough Stone", "Copper Bar", "Coarse Stone", "Bronze Bar", "Silver Bar", "Heavy Stone", "Iron Bar",
+    "Blacksmithing": ["Rough Stone", "Copper Bar", "Coarse Stone", "Bronze Bar", "Silver Bar", "Heavy Stone", "Iron Bar", "Black Pearl",
                       "Green Dye", "Steel Bar", "Gold Bar", "Mithril Bar", "Solid Stone", "Truesilver Bar", "Thorium Bar", "Dense Stone"],
     "Engineering": ["Copper Bar", "Rough Stone", "Linen Cloth", "Coarse Stone", "Bronze Bar", "Wool Cloth", "Heavy Stone",
                     "Iron Bar", "Silk Cloth", "Mithril Bar", "Solid Stone", "Mageweave Cloth", "Thorium Bar", "Runecloth", "Dense Stone",
                     "Copper Tube", "Handful of Copper Bolts", "Bronze Tube", "Whirring Bronze Gizmo", "Mithril Tube", "Thorium Widget"],
     "Tailoring": ["Linen Cloth", "Bolt of Linen Cloth", "Wool Cloth", "Bolt of Woolen Cloth", "Silk Cloth", "Bolt of Silk Cloth",
                   "Mageweave Cloth", "Bolt of Mageweave", "Runecloth", "Bolt of Runecloth", "Coarse Thread", "Fine Thread",
-                  "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Gray Dye", "Red Dye", "Bleach", "Light Leather"],
+                  "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Gray Dye", "Red Dye", "Bleach", "Light Leather", "Black Pearl"],
     "Leatherworking": ["Light Leather", "Light Hide", "Cured Light Hide", "Salt", "Medium Leather", "Medium Hide", "Cured Medium Hide",
                        "Heavy Leather", "Heavy Hide", "Cured Heavy Hide", "Thick Leather", "Thick Hide", "Cured Thick Hide",
                        "Rugged Leather", "Rugged Hide", "Cured Rugged Hide", "Coarse Thread", "Fine Thread", "Silken Thread", "Rune Thread", "Gray Dye"],
     "Alchemy": ["Peacebloom", "Silverleaf", "Empty Vial", "Briarthorn", "Bruiseweed", "Mageroyal", "Leaded Vial", "Liferoot",
                 "Kingsblood", "Goldthorn", "Khadgar's Whisker", "Sungrass", "Wild Steelbloom", "Stranglekelp", "Crystal Vial",
-                "Dreamfoil", "Golden Sansam", "Blindweed", "Swiftthistle", "Earthroot"],
+                "Dreamfoil", "Golden Sansam", "Blindweed", "Swiftthistle", "Earthroot", "Shadow Oil"],
     "Enchanting": ["Strange Dust", "Lesser Magic Essence", "Greater Magic Essence", "Soul Dust", "Lesser Astral Essence",
                    "Greater Astral Essence", "Vision Dust", "Lesser Mystic Essence", "Greater Mystic Essence", "Dream Dust",
                    "Lesser Nether Essence", "Greater Nether Essence", "Illusion Dust", "Small Glimmering Shard", "Large Glimmering Shard",

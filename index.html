@@ -1996,8 +1996,21 @@ async function drawSetups() {
   if (!SU) { body.innerHTML = '<p class="empty">Setups appear after the next hourly snapshot.</p>'; return; }
   const {now, live, wl, usage} = SU;
   // owner: be careful with profession-levelling mats (bursty demand that fades as people hit 300)
-  const levTag = n => { const v = usage[n]; if (!v || !v.levelling) return null;
-    return mk('span', {class: 'tag watch', title: (v.levelling === 'main' ? 'Mostly bought to level ' : 'Also bought to level ') + (v.levelling_profs || []).join(', ') + '. That demand comes in waves and fades as people reach 300.'}, v.levelling === 'main' ? 'Levelling mat' : 'Partly levelling'); };
+  // owner: show whether an item is valuable for high-end gear, raids, or just levelling recipes
+  const useLabel = v => { if (!v) return null;
+    if (v.levelling === 'main') return ['Levelling mat', 'watch'];
+    return ({'Raid consumable': ['Raid consumable', 'setup'], 'Raid supply chain': ['Raid ingredient', 'setup'],
+      'Endgame crafting': [v.raw >= 30 ? 'High-end crafting' : 'Gear crafting', 'hold'], 'Levelling or low tier': ['Low-tier crafting', 'strat'], 'Little use': ['Little use', 'strat']})[v.class] || [v.class, 'strat']; };
+  const useText = n => { const v = usage[n]; if (!v) return 'No recipe data for this item.';
+    const uses = (v.top_uses || []).filter(Boolean).slice(0, 5);
+    return `${v.class}, usage score ${v.usage_score}/100. ` + (v.consumable_itself ? 'Used up itself (buyers come back). ' : '') +
+      (v.recipes ? `In ${v.recipes} recipe${v.recipes === 1 ? '' : 's'}` + (v.consumable_recipes ? `, ${v.consumable_recipes} of them used-up products (potions, food, oils…)` : '') + '. ' : '') +
+      (uses.length ? 'Main uses: ' + uses.join(', ') + '. ' : '') +
+      (v.levelling ? (v.levelling === 'main' ? 'Mostly bought to level ' : 'Also bought to level ') + (v.levelling_profs || []).join(', ') + ': that demand comes in waves and fades as people reach 300.' : ''); };
+  const useTags = n => { const v = usage[n], l = useLabel(v); if (!l) return null;
+    const w = mk('span', {style: 'display:inline-flex;gap:4px;flex-wrap:wrap'}, mk('span', {class: 'tag ' + l[1], title: useText(n)}, l[0]));
+    if (v.levelling === 'mixed') w.append(mk('span', {class: 'tag watch', title: useText(n)}, 'Partly levelling'));
+    return w; };
   // each bot's own watchlist
   const grid = $('#bwGrid'); grid.innerHTML = '';
   const names = Object.keys(now.bot_watch || {});
@@ -2011,7 +2024,7 @@ async function drawSetups() {
     for (const r of bw.items) {
       const hrs = Math.max(0, Math.round((Date.parse(now.updated) - Date.parse(r.since)) / 3600e3));
       const li = mk('li', {},
-        mk('span', {class: 'it'}, r.item, levTag(r.item) ? ' ' : '', levTag(r.item) || ''),
+        mk('span', {class: 'it'}, r.item, useTags(r.item) ? ' ' : '', useTags(r.item) || ''),
         mk('span', {class: 'tag ' + (r.status === 'Ready' ? 'setup' : r.status === 'Holding' ? 'hold' : 'watch')}, r.status),
         mk('span', {class: 'bar'}, mk('i', {style: 'width:' + Math.round(r.met / r.total * 100) + '%'})),
         mk('span', {class: 'mi'}, `${r.met}/${r.total} checks · watched ${hrs ? hrs + 'h' : 'since this hour'}` + (r.status !== 'Holding' && r.missing && r.missing.length ? ' · missing: ' + r.missing.join('; ') : '')));
@@ -2044,7 +2057,7 @@ async function drawSetups() {
   stat('Updated', now.updated ? fmtTime(Date.parse(now.updated)) : '–');
   // table
   const t = mk('table'); const hr = mk('tr');
-  ['Item', 'Status', 'Strategy', 'Checks passed', 'Agreeing strategies', 'Price (floor)', 'Missing', 'Held by'].forEach((h, i) => hr.append(mk('th', {style: 'cursor:default' + (i === 0 || i === 2 || i === 6 || i === 7 ? ';text-align:left' : '')}, h)));
+  ['Item', 'Used for', 'Status', 'Strategy', 'Checks passed', 'Agreeing strategies', 'Price (floor)', 'Missing', 'Held by'].forEach((h, i) => hr.append(mk('th', {style: 'cursor:default' + (i === 0 || i === 1 || i === 3 || i === 7 || i === 8 ? ';text-align:left' : '')}, h)));
   t.append(mk('thead', {}, hr));
   const tb = mk('tbody');
   for (const e of rows) {
@@ -2053,6 +2066,7 @@ async function drawSetups() {
     const tr = mk('tr');
     const cells = [
       (() => { const td = mk('td', {style: 'text-align:left'}, e.item); const b = mk('button', {type: 'button', class: 'qc-link', title: 'Quick chart'}, 'chart'); b.onclick = ev => { ev.stopPropagation(); openQuick(e.item); }; td.append(b); return td; })(),
+      mk('td', {style: 'text-align:left'}, useTags(e.item) || '–'),
       mk('td', {}, mk('span', {class: 'tag ' + (e.full ? 'setup' : 'watch')}, e.full ? 'Setup' : 'Watch')),
       mk('td', {style: 'text-align:left'}, e.label),
       mk('td', {}, `${e.met}/${e.total}`),
@@ -2066,10 +2080,10 @@ async function drawSetups() {
     if (SU_OPEN.has(key)) {
       const ul = mk('ul', {class: 'chk'});
       e.checks.forEach(c => ul.append(mk('li', {}, mk('span', {class: c[1] ? 'ok' : 'no'}, c[1] ? '✓' : '✗'), mk('span', {}, c[0]), mk('span', {class: 'val'}, c[2] || ''))));
-      const d = mk('tr', {class: 'detail'}); d.append(mk('td', {colspan: 8}, ul)); tb.append(d);
+      const d = mk('tr', {class: 'detail'}); d.append(mk('td', {colspan: 9}, mk('p', {class: 'sub', style: 'margin:0 0 6px;white-space:normal'}, mk('b', {}, 'What it\'s used for: '), useText(e.item)), ul)); tb.append(d);
     }
   }
-  if (!rows.length) { const r = mk('tr'); r.append(mk('td', {colspan: 8, class: 'sub', style: 'text-align:left;cursor:default'}, 'Nothing matches right now.')); tb.append(r); }
+  if (!rows.length) { const r = mk('tr'); r.append(mk('td', {colspan: 9, class: 'sub', style: 'text-align:left;cursor:default'}, 'Nothing matches right now.')); tb.append(r); }
   t.append(tb);
   body.innerHTML = ''; body.append(mk('div', {class: 'tablewrap'}, t));
   // log
