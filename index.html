@@ -323,6 +323,7 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
       <span><b id="bookRamp" style="display:inline-flex;gap:0;height:10px;width:90px;border-radius:2px;overflow:hidden"></b><span id="bookRampLabel">Units at price: fewer → more</span></span>
       <span><i style="display:inline-block;width:12px;height:10px;border-radius:2px;background:var(--s2)"></i><span id="bookWallLabel">Wall: a big pile at one price</span></span>
       <span><i class="sw" style="border-color:var(--text)"></i>Floor (lowest price)</span>
+      <span><i class="sw" style="border-color:var(--s4);border-top-style:dashed"></i>Ceiling (80% of units at or below)</span>
     </div>
     <div style="position:relative">
       <canvas id="book" role="img" aria-label="Order book heatmap: price on the vertical axis, time across, color shows units listed at each price" style="width:100%;height:380px;display:block"></canvas>
@@ -940,6 +941,9 @@ async function drawBook() {
   empty.style.display = 'none';
   // price window: from just under the lowest floor to where 85% of nearby supply sits
   const floors = snaps.map(s => s.l[0][0]);
+  // ceiling: the price with 80% of all units listed at or below it (null when that is beyond 3x the floor)
+  const ceils = snaps.map(s => { const tot = s.l.reduce((a, x) => a + x[1], 0) + ((s.above && s.above[0]) || 0); let c = 0;
+    for (const [pr, q] of s.l) { c += q; if (c >= tot * 0.8) return pr; } return null; });
   const lo = Math.min(...floors) * 0.98;
   const tops = snaps.map(s => { const tot = s.l.reduce((a, l) => a + l[1], 0); let run = 0; for (const [p, q] of s.l) { run += q; if (run >= tot * 0.85) return p; } return s.l[s.l.length - 1][0]; });
   let hi = Math.max(...tops, Math.max(...floors) * 1.15);
@@ -952,7 +956,7 @@ async function drawBook() {
     return g.b.map((q, k) => Math.max(0, listed[i - 1].b[k] - q));
   });
   const maxQ = Math.max(1, ...grid.flat().filter(v => v !== null));
-  BOOK = {snaps, grid, listed, lo, hi, step, NB, floors, maxQ};
+  BOOK = {snaps, grid, listed, lo, hi, step, NB, floors, ceils, maxQ};
   paintBook();
 }
 
@@ -994,6 +998,10 @@ function paintBook() {
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   floorPath(); ctx.strokeStyle = surf; ctx.lineWidth = 5; ctx.stroke();
   floorPath(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+  // ceiling line (dashed): 80% of units are listed at or below it
+  const ceilPath = () => { ctx.beginPath(); let on = false; snaps.forEach((s, i) => { const c = BOOK.ceils[i]; if (c === null || c > hi) { on = false; return; } const y = Y(c), xa = X(s.t), xb = i < snaps.length - 1 ? X(snaps[i + 1].t) : X(s.t + 3600e3); on ? ctx.lineTo(xa, y) : ctx.moveTo(xa, y); ctx.lineTo(xb, y); on = true; }); };
+  ctx.setLineDash([]); ceilPath(); ctx.strokeStyle = surf; ctx.lineWidth = 5; ctx.stroke();
+  ctx.setLineDash([6, 4]); ceilPath(); ctx.strokeStyle = css('--s4'); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
   // time labels
   ctx.fillStyle = css('--muted'); ctx.textBaseline = 'top';
   const n = BOOK_DAYS === 1 ? 6 : BOOK_DAYS === 3 ? 4 : 7;
@@ -1012,6 +1020,9 @@ function paintBook() {
   const fy = Y(floors[floors.length - 1]);
   ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx - 6, fy); ctx.lineTo(dx + dw, fy); ctx.stroke();
   ctx.fillStyle = css('--text'); ctx.textBaseline = 'bottom'; ctx.textAlign = 'right'; ctx.fillText('floor ' + money(floors[floors.length - 1]), dx + dw, fy - 3);
+  const lc = BOOK.ceils[BOOK.ceils.length - 1];
+  if (lc !== null && lc <= hi) { const cy = Y(lc); ctx.strokeStyle = css('--s4'); ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx - 6, cy); ctx.lineTo(dx + dw, cy); ctx.stroke(); ctx.setLineDash([]);
+    if (Math.abs(cy - fy) > 14) { ctx.fillStyle = css('--text'); ctx.fillText('ceiling ' + money(lc), dx + dw, cy - 3); } }
   BOOK.geo = {L, T, pw: hw, ph, ch, X, t0: tStart, span};
 }
 
@@ -1031,6 +1042,7 @@ function bookHover(e) {
   if (!q) { tip.style.display = 'none'; return; }
   line(BOOK_MODE === 'supply' ? (q || 0).toLocaleString() + ' units in ' + (n || 0) + (n === 1 ? ' listing' : ' listings') : (q === null ? 'No earlier hour to compare' : (q || 0).toLocaleString() + ' units gone since the hour before'));
   line('Floor ' + money(BOOK.floors[i]), true);
+  if (BOOK.ceils[i] !== null) line('Ceiling (80% of units at or below) ' + money(BOOK.ceils[i]), true);
   tip.style.display = 'block'; tip.style.left = Math.min(x + 12, r.width - 200) + 'px'; tip.style.top = Math.max(0, y - 70) + 'px';
 }
 
@@ -1482,7 +1494,7 @@ const PAGES = [
 ];
 // Each view lists the cards it shows (a card can appear in several views).
 const VIEWS = {
-  market: [{id: 'bigmovers', name: 'Big movers', cards: ['bigmovers', 'chart']}, {id: 'chart', name: 'Price and supply', cards: ['chart']},
+  market: [{id: 'bigmovers', name: 'Big movers', cards: ['bigmovers', 'chart', 'book']}, {id: 'chart', name: 'Price and supply', cards: ['chart']},
            {id: 'book', name: 'Order book', cards: ['book']}, {id: 'volume', name: 'Volume: units listed', cards: ['volume']}, {id: 'items', name: 'All items', cards: ['items']}],
   trading: [{id: 'chart', name: 'Price and supply', cards: ['chart']}, {id: 'craft', name: 'Craft or buy', cards: ['craft']}],
   inventory: [{id: 'inventory', name: 'Inventory', cards: ['inventory']}],

@@ -151,7 +151,7 @@ Bots) and a **theme picker** (system, Light, Beige, Sage, Dark, Midnight; localS
 `ah-theme`, set on `<html data-theme>`). Each tab shows one view at a time, chosen from a **View**
 dropdown (plus "Show all on this page"); views are defined in `VIEWS` in index.html and
 a card can appear in several (Market → Big movers shows Big movers with the Price and
-supply chart below it; Trading → Price and supply / Craft or buy); the URL hash is `#page/view` and the
+supply chart and the Order book heatmap below it; Trading → Price and supply / Craft or buy); the URL hash is `#page/view` and the
 last page/view is remembered (`ah-page`, `ah-views`). Cards carry `data-page`; clicking an
 item row anywhere opens Market → Price and supply. Fold buttons are hidden. Each tab has a
 decorative accent color (`--pa`/`--pa2` on `<html data-page>`: Market blue/teal, Trading
@@ -191,7 +191,7 @@ background (loads `prices-bg`) and whole-market items (loads the last 8 days of
 vs normal range) and **Supply and demand** (units listed, bought/h, posted/h, net flow 24h,
 sell-through, days of supply, wall clears in), price chart with event lines, supply chart,
 rolling 24h net flow chart, **Order book** heatmap
-(Listed/Bought, 24h/3d/7d, walls in orange, floor line, "Listed now" depth bars),
+(Listed/Bought, 24h/3d/7d, walls in orange, floor line, dashed purple **ceiling** line = price with 80% of all units listed at or below it, "Listed now" depth bars),
 **All items** table (category chips, ★ Favorites, sortable), **Volume** table (also bought/h, posted/h, net flow, sell-through, days of supply, wall
 clears, avg paid 24h, vs normal; group,
 shrinking/growing, period, min %, min listed, search, include background items),
@@ -333,3 +333,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Supply and demand stats: price CSVs gain `posted` (exact new units) and `wall5`, backfilled; dashboard tiles and Volume columns for bought/h, posted/h, net flow, sell-through, days of supply, wall clears in, VWAP, z-score; rolling 24h net flow chart.
 - 2026-12-01: False-positive guards: `floor` (depth floor) column, backfilled; Big movers blip/thin filters, Held column, Pulled-or-expired label; robust z-score; floor-based flags and price changes; brain uses floor + 2-snapshot confirmation + ≥5 listings (backtest rebuilt); incomplete-snapshot guard in the collector.
 - 2026-12-01: Playbook: added the supply and demand numbers (bought/posted, sell-through, net flow, days of supply, wall clear time, VWAP, z-score) and how blips are filtered.
+- 2026-12-01: Order book heatmap: ceiling line (80% of units at or below); heatmap added under Big movers + price chart in Market → Big movers.
