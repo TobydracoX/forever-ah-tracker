@@ -1,15 +1,17 @@
 # Owner's trade journal
 
-Real trades the owner made in game (not the paper bots). Not shown on the dashboard.
-Times are Halifax (UTC−4). Money as g/s/c. Sale amounts are after the 5% AH cut.
+Real trades the owner made in game (not the paper bots). Shown on the dashboard's Trade log tab
+from `data/journal/trades.json` (the structured copy; keep both in step). Times are Halifax (UTC−4).
+Mail "Incoming Amount" matches the listed prices, so it's treated as the sale price before the 5% cut.
 
 ---
 
 ## 1. Black Pearl squeeze — 30 Nov to 1 Dec 2026
 
-**Result:** 20 pearls, cost 2g 30s 00c, received 13g 80s 73c → **profit 11g 50s 73c**
-(~6× the money, +500%). Average sale ≈ 69s per pearl net vs 11s 50c cost. Deposits on
-cancelled listings not counted (tiny); deposits on sold listings are refunded.
+**Result:** 20 pearls, cost 2g 30s 00c, sold for 13g 80s 73c, after the 5% cut 13g 11s 69c →
+**profit ≈ 10g 81s 69c** (5.7× the money, +470%). Average sale ≈ 69s per pearl vs 11s 50c cost.
+All 20 sold within ~15 min (16:14–16:29, from the mail timers); buy to last sale ≈ 20 h.
+Deposits on cancelled listings not counted (tiny); deposits on sold listings are refunded.
 
 ### Setup (why it was there)
 - Thin item: about 100–1,000 listed, normal buying at 11–13s, sellers usually posting more than
@@ -33,7 +35,7 @@ cancelled listings not counted (tiny); deposits on sold listings are refunded.
 | ~16:28 | Someone bought everything under 60s again: floor 61s (1 unit), rest 80s+ (second squeeze) |
 | ~16:29 | Sold the last 4 into the second squeeze and quit |
 
-### Sales (mail, net of cut)
+### Sales (mail amounts, before the 5% cut; time ≈ screenshot 16:29 − (60 − minutes left))
 | Units | Received |
 |---|---|
 | 1 | 34s 00c |
@@ -48,7 +50,7 @@ cancelled listings not counted (tiny); deposits on sold listings are refunded.
 | 2 | 96s 00c |
 | 3 | 1g 83s 00c |
 | 3 | 2g 41s 80c |
-| **20** | **13g 80s 73c** |
+| **20** | **13g 80s 73c** (13g 11s 69c after cut) |
 
 ### Lessons
 - **It was a squeeze, not demand.** Sell into the real buyers early; the premium shrinks every
