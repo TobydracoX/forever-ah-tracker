@@ -281,6 +281,12 @@ before answering any "what's happening in the market" question.
     sells into the real buyers first wins; holders get greedy and the price retraces.
   - Owner's goal: quick profit and repeat (got ~7× on the first units), not holding thin items
     for multi-gold prices.
+  - **Burning Charm, same night (owner's friend, bought ≈3s, didn't sell):** Mon 30 Nov floor
+    ≈3–3.5s with ~1,000 listed; squeeze Tue 00:26–02:26 Halifax (listed 1,236 → 337 with 15
+    auctions at 01:26, floor 9.4s → 15.5s peak at 02:26); sellers reloaded to 1,085 listed by
+    03:26; floor held ≈12s until ~10:00, then bled to 8–9s by 15:00–16:00 (913 listed). A much
+    slower unwind than pearls (≈14 h vs 20 min) — the selling window above 4× cost was ~8 h,
+    mostly overnight.
   - To learn: how far and how fast cascades go, and where they stop (back to the pre-squeeze
     floor?). Hourly snapshots can't see a 15-minute cascade; read the ladders before/after
     (number of sellers near the floor, posted units) and compare with the owner's notes.
@@ -427,3 +433,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Trade journal `notes/trade_journal.md` (not on the dashboard): Black Pearl squeeze, +11g 50s 73c on 20 pearls.
 - 2026-12-01: Trade log tab (owner's real trades: result, play type, speed, price chart with sales, timeline, sales, lessons) from `data/journal/trades.json`. Black Pearl profit corrected to ≈10g 81s 69c (mail amounts are before the 5% cut).
 - 2026-12-01: Trade log: dashboard over all trades (P/L, W/L, win rate, return on gold, avg return, profit factor, best/worst, avg hold, cumulative profit chart, by-play table), trade picker dropdown + play filter, each trade expandable (details built on open).
+- 2026-12-01: Notes: Burning Charm overnight squeeze (friend's trade) vs Black Pearl unwind speed.
