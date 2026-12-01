@@ -725,6 +725,70 @@ STRATEGY_LABELS = {"raid_prep": "Raid prep holder", "drain_refill": "Drain & ref
 
 
 
+def run_test_bot(bot, spec, feats, flows, books, series, t, log, usage):
+    """Test bots run a strategy from the lab (lab.py) with the same rules the lab simulated:
+    shared checks, watch-before-buy (item was near its setup the snapshot before), house rules."""
+    import lab
+    fam, p, ex = spec["family"], dict(spec["params"]), spec["exit"]
+    for item in list(bot["pos"]):
+        pos = bot["pos"][item]
+        f, fl = feats.get(item), flows.get(item)
+        if f is None or fl is None:
+            continue
+        why = pos.get("exit_reason") if pos["selling"] else lab.exit_reason(fam, ex, p, pos, f, fl, t)
+        if why:
+            live_sell(bot, item, f, fl, t, why, log)
+    if fam == "chain":
+        p["_drained"] = {}
+        p["_products"] = {k: [x for x in v.get("top_uses", []) if x] for k, v in usage.items()}
+    near, cands = set(), []
+    for item, f in feats.items():
+        fl = flows.get(item)
+        if fl is None or not lab.in_universe(item, spec.get("universe", "all"), usage) or not lab.base_ok(f, fl):
+            continue
+        p["_item"] = item
+        checks, strength = lab.own_checks(fam, p, f, fl, t)
+        met = sum(checks)
+        if met >= len(checks) - 1:
+            near.add(item)
+        if met == len(checks):
+            if spec.get("usage_tilt"):
+                strength = (abs(strength) + 0.01) * (0.5 + usage.get(item, {}).get("usage_score", 0) / 100)
+            cands.append((strength, item))
+    prev = set(bot.get("near", []))
+    for _, item in sorted(cands, reverse=True):
+        if len(bot["pos"]) >= MAX_OPEN:
+            break
+        if item in bot["pos"] or t - bot["cool"].get(item, 0) < DAY or item not in prev or not books.get(item):
+            continue
+        if live_buy(bot, item, feats[item], flows[item], books.get(item), t, spec.get("label", fam) + " setup", log,
+                    trader_budget(bot, value_of(bot, series, t))):
+            bot["pos"][item]["strategy"] = spec["name"]
+            bot["pos"][item]["setup"] = setup_features(feats[item], flows[item])
+    bot["near"] = sorted(near)
+
+
+def load_usage():
+    path = os.path.join(DATA, "lab", "usage.json")
+    try:
+        if not os.path.exists(path) or time_now() - os.path.getmtime(path) > DAY:
+            import usage as usage_mod
+            u = usage_mod.build()
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w") as fh:
+                json.dump(u, fh, indent=1, sort_keys=True)
+            return u
+        return json.load(open(path))
+    except Exception as e:
+        print("usage scores unavailable:", e)
+        return {}
+
+
+def time_now():
+    import time as _t
+    return _t.time()
+
+
 def live_load(cfg, last_ts):
     path = os.path.join(LIVE, "state.json")
     ls = json.load(open(path)) if os.path.exists(path) else {"created": last_ts, "bots": {}}
@@ -737,6 +801,14 @@ def live_load(cfg, last_ts):
             nb["created"] = last_ts
             ls["bots"][b["name"]] = nb
         ls["bots"][b["name"]]["strategy"] = b.get("strategy")
+    tb = ls.setdefault("test_bots", {})
+    for spec in cfg.get("test_bots", []):
+        if spec["name"] not in tb:
+            nb = new_bot(spec)
+            nb["cash"] = nb["start"] = int(spec.get("start_gold", 25) * 10000)
+            nb["created"] = last_ts
+            tb[spec["name"]] = nb
+        tb[spec["name"]]["spec"] = spec
     return ls
 
 
@@ -754,7 +826,13 @@ def live_step(ls, feats, entered, series, t, log, equity, cfg):
         if b.get("strategy") in SETUP_STRATEGIES:
             update_watch(b, b["strategy"], setups, t, ls.setdefault("watch_events", []), cfg)
         equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
-    bought_now = {(r[1], r[3]) for r in log[n0:] if r[2] == "buy"}
+    usage = load_usage()
+    for name, b in ls.get("test_bots", {}).items():
+        if t <= b.get("created", 0):
+            continue
+        run_test_bot(b, b["spec"], feats, flows, books, series, t, log, usage)
+        equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
+    bought_now = {(r[1], r[3]) for r in log[n0:] if r[2] == "buy" and r[1] in ls["bots"]}
     for bname, item in bought_now:
         w = ls["bots"][bname].get("watch", {}).get(item)
         ls.setdefault("watch_events", []).append([iso(t), bname, item, "bought", w["met"] if w else "", w["total"] if w else "", ""])
@@ -799,7 +877,7 @@ def live_save(ls, series, t, trades, equity):
     append_csv(os.path.join(LIVE, "setups.csv"), ["ts", "strategy", "item", "strength", "taken", "p0"] + feat_keys + ["p24", "ret24", "p72", "ret72"],
                [[iso(d["t"]), d["strategy"], d["item"], d["strength"], int(d["taken"]), d["p0"]] + [d.get(k) for k in feat_keys]
                 + [d.get("p24"), d.get("r24"), d.get("p72"), d.get("r72")] for d in done])
-    closed = [r for b in ls["bots"].values() for r in b.pop("closed_log", [])]
+    closed = [r for b in list(ls["bots"].values()) + list(ls.get("test_bots", {}).values()) for r in b.pop("closed_log", [])]
     pos_keys = ["bot", "strategy", "item", "entry_ts", "exit_ts", "hold_h", "units", "cost", "proceeds", "pnl", "ret", "exit_reason", "entry_reason"]
     append_csv(os.path.join(LIVE, "positions.csv"), pos_keys + ["f_" + k for k in feat_keys], [[r.get(k) for k in pos_keys + ["f_" + k for k in feat_keys]] for r in closed])
     # what the Setups tab reads: setups (every check passed) and near misses (one check short), per strategy
@@ -839,8 +917,18 @@ def live_save(ls, series, t, trades, equity):
                      "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None,
                      "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "now": int(ref_price(series[k], t) or p["entry"]) if k in series else p["entry"],
                                     "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"]} for k, p in b["pos"].items()]})
+    tests = []
+    for name, b in ls.get("test_bots", {}).items():
+        eq = value_of(b, series, t) if t > b.get("created", 0) else b["cash"]
+        closed = b["wins"] + b["losses"]
+        tests.append({"name": name, "label": b["spec"].get("label"), "family": b["spec"]["family"], "params": b["spec"]["params"],
+                      "exit": b["spec"]["exit"], "universe": b["spec"].get("universe"), "start": b["start"], "since": iso(b["created"]),
+                      "equity": int(eq), "cash": int(b["cash"]), "locked": int(eq - b["cash"]), "ret": round(eq / b["start"] - 1, 4),
+                      "closed": closed, "win_rate": round(b["wins"] / closed, 3) if closed else None, "watching": len(b.get("near", [])),
+                      "positions": [{"item": k, "qty": p["qty"], "entry": p["entry"], "now": int(ref_price(series[k], t) or p["entry"]) if k in series else p["entry"],
+                                     "since": iso(p["t"]), "reason": p["reason"], "selling": p["selling"]} for k, p in b["pos"].items()]})
     with open(os.path.join(LIVE, "summary.json"), "w") as fh:
-        json.dump({"updated": iso(t), "created": iso(ls["created"]) if ls["created"] else None, "bots": bots}, fh, indent=1)
+        json.dump({"updated": iso(t), "created": iso(ls["created"]) if ls["created"] else None, "bots": bots, "test_bots": tests}, fh, indent=1)
 
 
 # ---------------- signals ----------------
@@ -984,6 +1072,14 @@ def run(rebuild=False):
         json.dump(st, fh, separators=(",", ":"))
     write_summary(st, series)
     live_save(ls, series, st["last_ts"], live_trades, live_equity)
+    # re-run the strategy lab about once a day (~30s) so its results keep up with new history
+    try:
+        res = os.path.join(DATA, "lab", "results.json")
+        if not os.path.exists(res) or time_now() - os.path.getmtime(res) > DAY:
+            import lab
+            lab.main()
+    except Exception as e:
+        print("lab step failed:", e)
     print(f"brain: processed {len(todo)} snapshots, {len(trades)} trades, {len(done_sigs)} signals fully scored")
 
 
@@ -1057,6 +1153,10 @@ def scan_only():
     for b in ls["bots"].values():
         if b.get("strategy") in SETUP_STRATEGIES:
             update_watch(b, b["strategy"], setups, t, ls.setdefault("watch_events", []), cfg)
+    usage = load_usage()
+    for b in ls.get("test_bots", {}).values():  # seed what each test bot is watching (no order books = no trades)
+        if not b["pos"]:
+            run_test_bot(b, b["spec"], feats, flows, {}, series, t, [], usage)
     live_save(ls, series, ls.get("last_ts", t), [], [])
     print("brain: setups and bot watchlists refreshed for", iso(t))
 

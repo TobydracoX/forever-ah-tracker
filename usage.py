@@ -1,0 +1,158 @@
+"""Usage score for every tracked item: what is it actually used for, and does that use repeat?
+
+Owner's rule: when bots buy reagents and ingredients, weigh the item's real USAGE (raiding,
+high-tier crafting, consumables) rather than price action alone.
+
+    python usage.py        writes data/lab/usage.json
+
+How it scores (from data/recipes.json and current prices):
+  * A recipe's product is a CONSUMABLE when it is used up (potions, elixirs, flasks, oils, food,
+    bandages, explosives, weapon stones, armor kits): buyers come back every raid/week.
+  * The product's TIER comes from its price on the AH (no level data in the API):
+    >= 1g endgame (1.0), >= 20s late (0.7), cheaper (0.3). When the product isn't on the commodity AH
+    (gear), the reagent's own price stands in: < 5s 0.15, < 20s 0.35, < 1g 0.6, else 0.9.
+  * Reagent score = sum over recipes that use the item of qty x repeat(2 if consumable else 1) x tier.
+    Intermediates (Alchemy/Tailoring/... "Reagents", Engineering "Parts", dyes, bolts) pass on half
+    of their own score to what goes into them (e.g. Frilled Lichen -> Cerulean Dye -> 131 recipes).
+  * An item that IS a consumable worth 20s+ counts as a raid consumable itself.
+Classes: Raid consumable / Raid supply chain / Endgame crafting / Levelling or low tier / Little use.
+usage_score (0-100) = percentile of (own consumable value + reagent score) among tracked items.
+"""
+import csv
+import glob
+import gzip
+import json
+import os
+from collections import defaultdict
+
+CONSUMABLE = {
+    "Alchemy": {"Elixirs", "Recovery Potions", "Potions", "Draughts", "Weapon Oils", "Flasks"},
+    "First Aid": {"Bandages", "Curatives", "Healing Potions"},
+    "Engineering": {"Explosives", "Consumable Devices", "Ammunition"},
+    "Enchanting": {"Wizard Oils"},
+    "Blacksmithing": {"Weapon Stones"},
+    "Leatherworking": {"Armor Kits"},
+}
+INTERMEDIATE = {"Reagents", "Parts"}
+SKIP = {"SEASON OF DISCOVERY"}
+
+
+def is_consumable(r):
+    if r["profession"] == "Cooking":
+        return r["category"] not in SKIP
+    return r["category"] in CONSUMABLE.get(r["profession"], set())
+
+
+def latest_prices():
+    price = {}
+    for f in sorted(glob.glob("data/prices/*.csv") + glob.glob("data/prices-bg/*.csv")):
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("min"):
+                    price[r["item"]] = int(r["min"])
+    names = json.load(open("data/market_items.json")) if os.path.exists("data/market_items.json") else {}
+    names = names.get("items", names)
+    files = sorted(glob.glob("data/market/*/*.csv.gz"))
+    if files:
+        with gzip.open(files[-1], "rt") as fh:
+            for row in csv.reader(fh):
+                if not row or not row[0].isdigit():
+                    continue
+                nm = (names.get(row[0]) or {}).get("name")
+                if nm and row[1] and nm not in price:
+                    price[nm] = int(row[1])
+    return price
+
+
+def tier(price):
+    if price is None:
+        return 0.5
+    return 1.0 if price >= 10000 else 0.7 if price >= 2000 else 0.3
+
+
+def build():
+    recs = json.load(open("data/recipes.json"))
+    recs = recs if isinstance(recs, list) else list(recs.values())
+    recs = [r for r in recs if r["category"] not in SKIP and not r["profession"].startswith("Test")]
+    price = latest_prices()
+    product = {}
+    for r in recs:
+        product.setdefault(r["crafted"], r)
+    # direct reagent score
+    direct = defaultdict(float)
+    detail = defaultdict(lambda: {"recipes": 0, "consumable_recipes": 0, "endgame_consumable_recipes": 0, "weight_consumable": 0.0, "weight_gear": 0.0, "top": []})
+    for r in recs:
+        cons = is_consumable(r)
+        known = price.get(r["crafted"])
+        for g in r["reagents"]:
+            # product price unknown (gear isn't on the commodity AH): fall back on what the reagent itself
+            # is worth, so cheap levelling leathers/cloths don't count as endgame just for being in many recipes
+            if known is not None:
+                tw = tier(known)
+            else:
+                rp = price.get(g["name"])
+                tw = 0.5 if rp is None else 0.15 if rp < 500 else 0.35 if rp < 2000 else 0.6 if rp < 10000 else 0.9
+            w = g["qty"] * (2 if cons else 1) * tw
+            direct[g["name"]] += w
+            d = detail[g["name"]]
+            d["recipes"] += 1
+            d["consumable_recipes"] += cons
+            d["endgame_consumable_recipes"] += cons and known is not None and tier(known) >= 0.7
+            d["weight_consumable" if cons else "weight_gear"] += w
+            d["top"].append((w, r["crafted"]))
+    # one level of indirection through intermediates (dyes, bolts, parts, ...)
+    total = defaultdict(float, direct)
+    for r in recs:
+        if r["category"] in INTERMEDIATE or r["crafted"] in direct:
+            passed = 0.5 * direct.get(r["crafted"], 0) / max(len(r["reagents"]), 1)
+            for g in r["reagents"]:
+                total[g["name"]] += passed
+                if passed:
+                    detail[g["name"]]["weight_consumable"] += passed * (detail[r["crafted"]]["weight_consumable"] / max(direct.get(r["crafted"], 1e-9), 1e-9))
+                    detail[g["name"]]["weight_gear"] += passed * (detail[r["crafted"]]["weight_gear"] / max(direct.get(r["crafted"], 1e-9), 1e-9))
+    tracked = set(price)
+    cfg = json.load(open("config.json"))
+    for grp in list(cfg.get("watchlist", {}).values()) + list(cfg.get("background", {}).values()):
+        tracked |= set(grp)
+    out = {}
+    raw = {}
+    for name in tracked:
+        own = 0.0
+        pr = product.get(name)
+        own_cons = bool(pr and is_consumable(pr))
+        if own_cons and (price.get(name) or 0) >= 2000:
+            own = 6.0 * tier(price.get(name))  # a raid consumable is its own steady demand
+        raw[name] = own + total.get(name, 0.0)
+        d = detail.get(name, {"recipes": 0, "consumable_recipes": 0, "endgame_consumable_recipes": 0, "weight_consumable": 0.0, "weight_gear": 0.0, "top": []})
+        wc, wg = d["weight_consumable"], d["weight_gear"]
+        if own_cons and (price.get(name) or 0) >= 2000:
+            cls = "Raid consumable"
+        elif raw[name] >= 3 and wc >= wg and d["endgame_consumable_recipes"] > 0:
+            cls = "Raid supply chain"
+        elif raw[name] >= 3 and wg > wc:
+            cls = "Endgame crafting"
+        elif raw[name] > 0.5:
+            cls = "Levelling or low tier"
+        else:
+            cls = "Little use"
+        out[name] = {"class": cls, "raw": round(raw[name], 2), "recipes": d["recipes"], "consumable_recipes": d["consumable_recipes"],
+                     "endgame_consumable_recipes": d["endgame_consumable_recipes"],
+                     "repeat_share": round(wc / (wc + wg), 2) if wc + wg else (1.0 if own_cons else 0.0),
+                     "top_uses": [n for _, n in sorted(d["top"], reverse=True)[:5]], "consumable_itself": own_cons}
+    ranked = sorted(raw.values())
+    for name, v in out.items():
+        below = sum(1 for x in ranked if x < raw[name])
+        v["usage_score"] = round(100 * below / max(len(ranked) - 1, 1))
+    return out
+
+
+if __name__ == "__main__":
+    u = build()
+    os.makedirs("data/lab", exist_ok=True)
+    with open("data/lab/usage.json", "w") as fh:
+        json.dump(u, fh, indent=1, sort_keys=True)
+    from collections import Counter
+    print(Counter(v["class"] for v in u.values()))
+    for n in ["Dreamfoil", "Frilled Lichen", "Heart of Fire", "Elixir of the Mongoose", "Dark Iron Bar", "Peacebloom", "Black Lotus", "Arcanite Bar", "Mightfish Steak", "Swiftthistle"]:
+        if n in u:
+            print(n, u[n]["class"], u[n]["usage_score"], u[n]["raw"], u[n]["top_uses"][:3])

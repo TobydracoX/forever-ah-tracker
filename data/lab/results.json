@@ -1,0 +1,1656 @@
+{
+ "generated": "2026-12-01T08:16:58Z",
+ "window": [
+  "2026-11-27T18:26:17Z",
+  "2026-12-01T07:26:21Z"
+ ],
+ "snapshots": 86,
+ "simulations": 1544,
+ "start_gold": 25.0,
+ "market_drift": {
+  "median": 0.0867,
+  "mean": 0.0766,
+  "items": 26
+ },
+ "random": {
+  "median": 0.007,
+  "p90": 0.0608,
+  "min": -0.0913,
+  "max": 0.2258
+ },
+ "families": {
+  "bottom": {
+   "variants": 324,
+   "median_ret": 0.0123,
+   "share_profitable": 0.54,
+   "share_beats_random90": 0.386,
+   "best": "bottom [s=0.6, shrink=False, hold=False] exit +8%, stop -8%, max 3d"
+  },
+  "chain": {
+   "variants": 24,
+   "median_ret": 0.0062,
+   "share_profitable": 0.5,
+   "share_beats_random90": 0.333,
+   "best": "chain [n=1, v=1.05] exit +15%, stop -12%, max 5d"
+  },
+  "confluence": {
+   "variants": 12,
+   "median_ret": 0.3941,
+   "share_profitable": 1.0,
+   "share_beats_random90": 1.0,
+   "best": "confluence [n=3] exit +15% or trailing -6%, stop -12%, max 4d"
+  },
+  "dip": {
+   "variants": 288,
+   "median_ret": 0.4194,
+   "share_profitable": 1.0,
+   "share_beats_random90": 1.0,
+   "best": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d"
+  },
+  "drain": {
+   "variants": 696,
+   "median_ret": 0.1719,
+   "share_profitable": 0.953,
+   "share_beats_random90": 0.875,
+   "best": "drain [q=0.8, grow=1.0, wall=3, v=1.05] exit refill+8%/15%, stop -10%, max 3d"
+  },
+  "lowsupply": {
+   "variants": 36,
+   "median_ret": 0.2651,
+   "share_profitable": 1.0,
+   "share_beats_random90": 0.917,
+   "best": "lowsupply [d=0.15, q=1.0, s=0.4] exit +10%, stop -10%, max 3d"
+  },
+  "nightowl": {
+   "variants": 18,
+   "median_ret": 0.0203,
+   "share_profitable": 1.0,
+   "share_beats_random90": 0.333,
+   "best": "nightowl [f=0.97, r=0.04] exit +15%, stop -10%, max 2d"
+  },
+  "surge": {
+   "variants": 36,
+   "median_ret": 0.2077,
+   "share_profitable": 1.0,
+   "share_beats_random90": 0.917,
+   "best": "surge [k=1.3, q=0.9] exit +12%, stop -10%, max 3d"
+  },
+  "wallbreak": {
+   "variants": 72,
+   "median_ret": 0.1782,
+   "share_profitable": 0.986,
+   "share_beats_random90": 0.875,
+   "best": "wallbreak [wall=4, rising=True, v=1.05] exit +10%, stop -8%, max 2d"
+  }
+ },
+ "universes": {
+  "all": {
+   "median_ret": 0.1815,
+   "share_profitable": 0.886
+  },
+  "usage60": {
+   "median_ret": 0.1595,
+   "share_profitable": 0.845
+  },
+  "raidchain": {
+   "median_ret": 0.1996,
+   "share_profitable": 0.871
+  }
+ },
+ "sensitivity": {
+  "bottom": {
+   "s": {
+    "0.5": 0.0695,
+    "0.6": 0.0102,
+    "0.7": -0.0126
+   },
+   "shrink": {
+    "true": -0.0073,
+    "false": 0.0269
+   },
+   "hold": {
+    "true": -0.0634,
+    "false": 0.1459
+   },
+   "universe": {
+    "\"all\"": 0.0123,
+    "\"usage60\"": 0.0115,
+    "\"raidchain\"": 0.051
+   },
+   "usage_tilt": {
+    "false": 0.0123
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.08, \"target\": 0.08}": 0.0117,
+    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.08}": 0.0117,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.08}": 0.0123,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.08}": 0.0123,
+    "{\"hold\": 3, \"stop\": 0.08, \"target\": 0.12}": 0.0713,
+    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.12}": 0.0713,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.12}": 0.0788,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.12}": 0.0788,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": -0.0591,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": -0.1167,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": -0.0621,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": -0.1429,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": -0.0153,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": -0.1203
+   }
+  },
+  "chain": {
+   "n": {
+    "1": 0.0871,
+    "2": -0.0534
+   },
+   "v": {
+    "1.0": 0.0062,
+    "1.05": 0.0343
+   },
+   "universe": {
+    "\"all\"": -0.0192,
+    "\"usage60\"": -0.0192,
+    "\"raidchain\"": 0.0696
+   },
+   "usage_tilt": {
+    "false": 0.0062
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.0228,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.15}": 0.0062
+   }
+  },
+  "confluence": {
+   "n": {
+    "2": 0.3548,
+    "3": 0.5074
+   },
+   "universe": {
+    "\"all\"": 0.2968,
+    "\"usage60\"": 0.4063,
+    "\"raidchain\"": 0.5643
+   },
+   "usage_tilt": {
+    "false": 0.3941
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.3941,
+    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15, \"trail\": 0.06}": 0.3728
+   }
+  },
+  "dip": {
+   "z": {
+    "-1.5": 0.4607,
+    "-2.0": 0.3863,
+    "-2.5": 0.4052
+   },
+   "confirm": {
+    "true": 0.3914,
+    "false": 0.4349
+   },
+   "demand": {
+    "0.6": 0.4319,
+    "0.8": 0.4052
+   },
+   "universe": {
+    "\"all\"": 0.4194,
+    "\"usage60\"": 0.4194,
+    "\"raidchain\"": 0.4264
+   },
+   "usage_tilt": {
+    "false": 0.4194,
+    "true": 0.4194
+   },
+   "exit": {
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": \"vwap\"}": 0.4126,
+    "{\"hold\": 4, \"stop\": 0.08, \"target\": \"vwap\"}": 0.46,
+    "{\"hold\": 2, \"stop\": 0.15, \"target\": \"vwap\"}": 0.4194,
+    "{\"hold\": 4, \"stop\": 0.15, \"target\": \"vwap\"}": 0.4668,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.1}": 0.223,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.355,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.3367,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.355,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.3335,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.355,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.3335
+   }
+  },
+  "drain": {
+   "q": {
+    "0.6": 0.1743,
+    "0.7": 0.1566,
+    "0.8": 0.1739
+   },
+   "grow": {
+    "0.9": 0.2077,
+    "1.0": 0.1956,
+    "1.2": 0.0761
+   },
+   "wall": {
+    "3": 0.1458,
+    "6": 0.1729,
+    "12": 0.1967
+   },
+   "v": {
+    "1.0": 0.1711,
+    "1.05": 0.1731
+   },
+   "universe": {
+    "\"all\"": 0.1743,
+    "\"usage60\"": 0.1743,
+    "\"raidchain\"": 0.1525
+   },
+   "usage_tilt": {
+    "false": 0.1699,
+    "true": 0.1748
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": \"refill\"}": 0.1743,
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.135,
+    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15}": 0.1787,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.192,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.1874,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.2132,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.1909,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.2355,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.2279
+   }
+  },
+  "lowsupply": {
+   "d": {
+    "0.15": 0.2975,
+    "0.25": 0.2551,
+    "0.4": 0.2355
+   },
+   "q": {
+    "0.8": 0.1891,
+    "1.0": 0.3732
+   },
+   "s": {
+    "0.4": 0.2288,
+    "0.6": 0.2841
+   },
+   "universe": {
+    "\"all\"": 0.2763,
+    "\"usage60\"": 0.2549,
+    "\"raidchain\"": 0.3211
+   },
+   "usage_tilt": {
+    "false": 0.2651
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.2651
+   }
+  },
+  "nightowl": {
+   "f": {
+    "0.97": 0.0203,
+    "0.95": 0.0203,
+    "0.92": 0.0203
+   },
+   "r": {
+    "0.04": 0.0203,
+    "0.07": 0.0203
+   },
+   "universe": {
+    "\"all\"": 0.0203,
+    "\"usage60\"": 0.0203,
+    "\"raidchain\"": 0.1683
+   },
+   "usage_tilt": {
+    "false": 0.0203
+   },
+   "exit": {
+    "{\"hold\": 2, \"stop\": 0.1, \"target\": 0.15}": 0.0203
+   }
+  },
+  "surge": {
+   "k": {
+    "1.3": 0.3215,
+    "1.6": 0.1099,
+    "2.0": 0.1962
+   },
+   "q": {
+    "1.0": 0.2077,
+    "0.9": 0.1848
+   },
+   "universe": {
+    "\"all\"": 0.1075,
+    "\"usage60\"": 0.195,
+    "\"raidchain\"": 0.251
+   },
+   "usage_tilt": {
+    "false": 0.2077
+   },
+   "exit": {
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.08}": 0.1962,
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.12}": 0.2077
+   }
+  },
+  "wallbreak": {
+   "wall": {
+    "1": 0.1582,
+    "2": 0.2016,
+    "4": 0.2165
+   },
+   "rising": {
+    "true": 0.1442,
+    "false": 0.1804
+   },
+   "v": {
+    "1.0": 0.2234,
+    "1.05": 0.1566
+   },
+   "universe": {
+    "\"all\"": 0.1345,
+    "\"usage60\"": 0.1245,
+    "\"raidchain\"": 0.3429
+   },
+   "usage_tilt": {
+    "false": 0.1782
+   },
+   "exit": {
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.06}": 0.2252,
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.1}": 0.166
+   }
+  }
+ },
+ "top": [
+  {
+   "family": "wallbreak",
+   "params": {
+    "wall": 4,
+    "rising": true,
+    "v": 1.05
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "wallbreak [wall=4, rising=True, v=1.05] exit +10%, stop -8%, max 2d",
+   "ret": 0.6574,
+   "ret_h1": 0.3187,
+   "ret_h2": 0.2569,
+   "max_dd": -0.1425,
+   "trades": 39,
+   "win_rate": 0.846,
+   "avg_trade": 0.2157,
+   "profit_factor": 12.13,
+   "open_end": 6,
+   "cash_end_share": 0.354,
+   "beats_random90": true,
+   "robust": 0.2569
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
+   "ret": 0.563,
+   "ret_h1": 0.254,
+   "ret_h2": 0.2465,
+   "max_dd": -0.2449,
+   "trades": 19,
+   "win_rate": 0.737,
+   "avg_trade": 0.1257,
+   "profit_factor": 5.35,
+   "open_end": 6,
+   "cash_end_share": 0.208,
+   "beats_random90": true,
+   "robust": 0.2465
+  },
+  {
+   "family": "wallbreak",
+   "params": {
+    "wall": 4,
+    "rising": true,
+    "v": 1.0
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "wallbreak [wall=4, rising=True, v=1.0] exit +10%, stop -8%, max 2d",
+   "ret": 0.7294,
+   "ret_h1": 0.2399,
+   "ret_h2": 0.3948,
+   "max_dd": -0.0711,
+   "trades": 32,
+   "win_rate": 0.906,
+   "avg_trade": 0.2855,
+   "profit_factor": 43.78,
+   "open_end": 6,
+   "cash_end_share": 0.527,
+   "beats_random90": true,
+   "robust": 0.2399
+  },
+  {
+   "family": "wallbreak",
+   "params": {
+    "wall": 4,
+    "rising": true,
+    "v": 1.05
+   },
+   "exit": {
+    "target": 0.06,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "wallbreak [wall=4, rising=True, v=1.05] exit +6%, stop -8%, max 2d",
+   "ret": 0.5733,
+   "ret_h1": 0.2689,
+   "ret_h2": 0.2399,
+   "max_dd": -0.1166,
+   "trades": 44,
+   "win_rate": 0.705,
+   "avg_trade": 0.1688,
+   "profit_factor": 7.23,
+   "open_end": 6,
+   "cash_end_share": 0.425,
+   "beats_random90": true,
+   "robust": 0.2399
+  },
+  {
+   "family": "lowsupply",
+   "params": {
+    "d": 0.15,
+    "q": 1.0,
+    "s": 0.4
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "lowsupply [d=0.15, q=1.0, s=0.4] exit +10%, stop -10%, max 3d",
+   "ret": 0.7186,
+   "ret_h1": 0.4001,
+   "ret_h2": 0.2274,
+   "max_dd": -0.0981,
+   "trades": 26,
+   "win_rate": 0.846,
+   "avg_trade": 0.243,
+   "profit_factor": 9.24,
+   "open_end": 4,
+   "cash_end_share": 0.816,
+   "beats_random90": true,
+   "robust": 0.2274
+  },
+  {
+   "family": "wallbreak",
+   "params": {
+    "wall": 2,
+    "rising": false,
+    "v": 1.0
+   },
+   "exit": {
+    "target": 0.06,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "wallbreak [wall=2, rising=False, v=1.0] exit +6%, stop -8%, max 2d",
+   "ret": 0.6247,
+   "ret_h1": 0.2247,
+   "ret_h2": 0.3266,
+   "max_dd": -0.0663,
+   "trades": 48,
+   "win_rate": 0.75,
+   "avg_trade": 0.1388,
+   "profit_factor": 8.24,
+   "open_end": 6,
+   "cash_end_share": 0.402,
+   "beats_random90": true,
+   "robust": 0.2247
+  },
+  {
+   "family": "confluence",
+   "params": {
+    "n": 3
+   },
+   "exit": {
+    "target": 0.15,
+    "stop": 0.12,
+    "hold": 4,
+    "trail": 0.06
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "confluence [n=3] exit +15% or trailing -6%, stop -12%, max 4d",
+   "ret": 0.7279,
+   "ret_h1": 0.4347,
+   "ret_h2": 0.2044,
+   "max_dd": -0.2104,
+   "trades": 23,
+   "win_rate": 0.826,
+   "avg_trade": 0.2413,
+   "profit_factor": 7.47,
+   "open_end": 5,
+   "cash_end_share": 0.801,
+   "beats_random90": true,
+   "robust": 0.2044
+  },
+  {
+   "family": "lowsupply",
+   "params": {
+    "d": 0.4,
+    "q": 1.0,
+    "s": 0.4
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "lowsupply [d=0.4, q=1.0, s=0.4] exit +10%, stop -10%, max 3d",
+   "ret": 0.764,
+   "ret_h1": 0.4896,
+   "ret_h2": 0.1842,
+   "max_dd": -0.102,
+   "trades": 28,
+   "win_rate": 0.821,
+   "avg_trade": 0.1994,
+   "profit_factor": 7.5,
+   "open_end": 6,
+   "cash_end_share": 0.595,
+   "beats_random90": true,
+   "robust": 0.1842
+  },
+  {
+   "family": "confluence",
+   "params": {
+    "n": 2
+   },
+   "exit": {
+    "target": 0.15,
+    "stop": 0.12,
+    "hold": 4,
+    "trail": 0.06
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "confluence [n=2] exit +15% or trailing -6%, stop -12%, max 4d",
+   "ret": 0.5316,
+   "ret_h1": 0.2973,
+   "ret_h2": 0.1806,
+   "max_dd": -0.1349,
+   "trades": 28,
+   "win_rate": 0.821,
+   "avg_trade": 0.215,
+   "profit_factor": 7.59,
+   "open_end": 6,
+   "cash_end_share": 0.334,
+   "beats_random90": true,
+   "robust": 0.1806
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "usage60",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.596,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1786,
+   "max_dd": -0.1699,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.208,
+   "beats_random90": true,
+   "robust": 0.1786
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "usage60",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.596,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1786,
+   "max_dd": -0.1699,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.208,
+   "beats_random90": true,
+   "robust": 0.1786
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.6,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.08,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "bottom [s=0.6, shrink=False, hold=False] exit +8%, stop -8%, max 3d",
+   "ret": 0.4196,
+   "ret_h1": 0.2046,
+   "ret_h2": 0.1785,
+   "max_dd": -0.3266,
+   "trades": 23,
+   "win_rate": 0.652,
+   "avg_trade": 0.1479,
+   "profit_factor": 4.71,
+   "open_end": 6,
+   "cash_end_share": 0.364,
+   "beats_random90": true,
+   "robust": 0.1785
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.6,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.08,
+    "hold": 5
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "bottom [s=0.6, shrink=False, hold=False] exit +8%, stop -8%, max 5d",
+   "ret": 0.4196,
+   "ret_h1": 0.2046,
+   "ret_h2": 0.1785,
+   "max_dd": -0.3266,
+   "trades": 23,
+   "win_rate": 0.652,
+   "avg_trade": 0.1479,
+   "profit_factor": 4.71,
+   "open_end": 6,
+   "cash_end_share": 0.364,
+   "beats_random90": true,
+   "robust": 0.1785
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.7,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.08,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "bottom [s=0.7, shrink=False, hold=False] exit +8%, stop -8%, max 3d",
+   "ret": 0.4196,
+   "ret_h1": 0.2046,
+   "ret_h2": 0.1785,
+   "max_dd": -0.3266,
+   "trades": 23,
+   "win_rate": 0.652,
+   "avg_trade": 0.1479,
+   "profit_factor": 4.71,
+   "open_end": 6,
+   "cash_end_share": 0.364,
+   "beats_random90": true,
+   "robust": 0.1785
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.7,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.08,
+    "hold": 5
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "bottom [s=0.7, shrink=False, hold=False] exit +8%, stop -8%, max 5d",
+   "ret": 0.4196,
+   "ret_h1": 0.2046,
+   "ret_h2": 0.1785,
+   "max_dd": -0.3266,
+   "trades": 23,
+   "win_rate": 0.652,
+   "avg_trade": 0.1479,
+   "profit_factor": 4.71,
+   "open_end": 6,
+   "cash_end_share": 0.364,
+   "beats_random90": true,
+   "robust": 0.1785
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit +10%, stop -12%, max 3d",
+   "ret": 0.4609,
+   "ret_h1": 0.254,
+   "ret_h2": 0.165,
+   "max_dd": -0.2699,
+   "trades": 20,
+   "win_rate": 0.7,
+   "avg_trade": 0.1102,
+   "profit_factor": 4.01,
+   "open_end": 6,
+   "cash_end_share": 0.209,
+   "beats_random90": true,
+   "robust": 0.165
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "usage60",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
+   "ret": 0.3902,
+   "ret_h1": 0.1643,
+   "ret_h2": 0.194,
+   "max_dd": -0.2377,
+   "trades": 18,
+   "win_rate": 0.722,
+   "avg_trade": 0.1002,
+   "profit_factor": 3.92,
+   "open_end": 6,
+   "cash_end_share": 0.209,
+   "beats_random90": true,
+   "robust": 0.1643
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
+   "ret": 0.385,
+   "ret_h1": 0.1643,
+   "ret_h2": 0.1895,
+   "max_dd": -0.2377,
+   "trades": 18,
+   "win_rate": 0.722,
+   "avg_trade": 0.1002,
+   "profit_factor": 3.92,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1643
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.5747,
+   "ret_h1": 0.3541,
+   "ret_h2": 0.1629,
+   "max_dd": -0.1738,
+   "trades": 12,
+   "win_rate": 0.75,
+   "avg_trade": 0.4281,
+   "profit_factor": 29.03,
+   "open_end": 6,
+   "cash_end_share": 0.206,
+   "beats_random90": true,
+   "robust": 0.1629
+  },
+  {
+   "family": "lowsupply",
+   "params": {
+    "d": 0.4,
+    "q": 1.0,
+    "s": 0.6
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "lowsupply [d=0.4, q=1.0, s=0.6] exit +10%, stop -10%, max 3d",
+   "ret": 0.4791,
+   "ret_h1": 0.2727,
+   "ret_h2": 0.1622,
+   "max_dd": -0.1725,
+   "trades": 23,
+   "win_rate": 0.783,
+   "avg_trade": 0.2523,
+   "profit_factor": 7.7,
+   "open_end": 3,
+   "cash_end_share": 0.311,
+   "beats_random90": true,
+   "robust": 0.1622
+  },
+  {
+   "family": "wallbreak",
+   "params": {
+    "wall": 4,
+    "rising": true,
+    "v": 1.0
+   },
+   "exit": {
+    "target": 0.06,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "wallbreak [wall=4, rising=True, v=1.0] exit +6%, stop -8%, max 2d",
+   "ret": 0.3888,
+   "ret_h1": 0.195,
+   "ret_h2": 0.1622,
+   "max_dd": -0.1102,
+   "trades": 40,
+   "win_rate": 0.725,
+   "avg_trade": 0.1408,
+   "profit_factor": 5.85,
+   "open_end": 6,
+   "cash_end_share": 0.437,
+   "beats_random90": true,
+   "robust": 0.1622
+  },
+  {
+   "family": "drain",
+   "params": {
+    "q": 0.8,
+    "grow": 1.0,
+    "wall": 3,
+    "v": 1.05
+   },
+   "exit": {
+    "target": "refill",
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "drain [q=0.8, grow=1.0, wall=3, v=1.05] exit refill+8%/15%, stop -10%, max 3d",
+   "ret": 0.3504,
+   "ret_h1": 0.1644,
+   "ret_h2": 0.1598,
+   "max_dd": -0.1301,
+   "trades": 17,
+   "win_rate": 0.765,
+   "avg_trade": 0.2588,
+   "profit_factor": 10.11,
+   "open_end": 1,
+   "cash_end_share": 0.947,
+   "beats_random90": true,
+   "robust": 0.1598
+  },
+  {
+   "family": "drain",
+   "params": {
+    "q": 0.8,
+    "grow": 1.0,
+    "wall": 3,
+    "v": 1.05
+   },
+   "exit": {
+    "target": 0.15,
+    "stop": 0.12,
+    "hold": 4
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "drain [q=0.8, grow=1.0, wall=3, v=1.05] exit +15%, stop -12%, max 4d",
+   "ret": 0.3504,
+   "ret_h1": 0.1644,
+   "ret_h2": 0.1598,
+   "max_dd": -0.1301,
+   "trades": 17,
+   "win_rate": 0.765,
+   "avg_trade": 0.2588,
+   "profit_factor": 10.11,
+   "open_end": 1,
+   "cash_end_share": 0.947,
+   "beats_random90": true,
+   "robust": 0.1598
+  }
+ ],
+ "baskets": [
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "thru",
+    "v": 1.03
+   },
+   "label": "raid basket size=4 pick by thru buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "usage",
+    "v": 1.03
+   },
+   "label": "raid basket size=4 pick by usage buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "both",
+    "v": 1.03
+   },
+   "label": "raid basket size=4 pick by both buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "thru",
+    "v": 1.03
+   },
+   "label": "raid basket size=6 pick by thru buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "usage",
+    "v": 1.03
+   },
+   "label": "raid basket size=6 pick by usage buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "both",
+    "v": 1.03
+   },
+   "label": "raid basket size=6 pick by both buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "thru",
+    "v": 1.03
+   },
+   "label": "raid basket size=8 pick by thru buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "usage",
+    "v": 1.03
+   },
+   "label": "raid basket size=8 pick by usage buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "both",
+    "v": 1.03
+   },
+   "label": "raid basket size=8 pick by both buy<= 1.03x avg paid",
+   "ret": 0.4101,
+   "ret_h1": 0.0506,
+   "ret_h2": 0.3422,
+   "max_dd": -0.5634,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "thru",
+    "v": 1.0
+   },
+   "label": "raid basket size=4 pick by thru buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "usage",
+    "v": 1.0
+   },
+   "label": "raid basket size=4 pick by usage buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 4,
+    "select": "both",
+    "v": 1.0
+   },
+   "label": "raid basket size=4 pick by both buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "thru",
+    "v": 1.0
+   },
+   "label": "raid basket size=6 pick by thru buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "usage",
+    "v": 1.0
+   },
+   "label": "raid basket size=6 pick by usage buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 6,
+    "select": "both",
+    "v": 1.0
+   },
+   "label": "raid basket size=6 pick by both buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "thru",
+    "v": 1.0
+   },
+   "label": "raid basket size=8 pick by thru buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "usage",
+    "v": 1.0
+   },
+   "label": "raid basket size=8 pick by usage buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Major Mana Potion",
+    "Superior Mana Potion",
+    "Limited Invulnerability Potion",
+    "Elixir of the Sages"
+   ]
+  },
+  {
+   "family": "raidbasket",
+   "params": {
+    "size": 8,
+    "select": "both",
+    "v": 1.0
+   },
+   "label": "raid basket size=8 pick by both buy<= 1.0x avg paid",
+   "ret": 0.4088,
+   "ret_h1": 0.0493,
+   "ret_h2": 0.3426,
+   "max_dd": -0.5637,
+   "trades": 0,
+   "win_rate": null,
+   "avg_trade": null,
+   "profit_factor": null,
+   "open_end": 4,
+   "cash_end_share": 0.119,
+   "basket": [
+    "Limited Invulnerability Potion",
+    "Superior Mana Potion",
+    "Major Mana Potion",
+    "Elixir of the Sages"
+   ]
+  }
+ ],
+ "caveats": [
+  "Only ~3.5 days of tradeable history (features need 2 days of warm-up); results are noisy and can overfit.",
+  "The whole market drifted up during raid prep, which flatters every buying strategy.",
+  "Raid baskets can't be judged until their Dec 7-9 selling window; shown at current value."
+ ]
+}

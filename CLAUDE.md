@@ -88,6 +88,8 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/live/watch_log.csv` | Bot watchlist events: `ts,bot,item,event (added/bought/dropped),met,total,missing`. |
 | `data/live/positions.csv` | Every closed live-bot position: bot, strategy, item, entry/exit time, hold hours, units, cost, proceeds, P/L, return, exit and entry reason, plus the same entry numbers (`f_*`). For grading similar positions later. |
 | `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
+| `usage.py` | **Item usage scores** → `data/lab/usage.json` (refreshed by `brain.py` when older than a day). For every tracked item: class (Raid consumable / Raid supply chain / Endgame crafting / Levelling or low tier / Little use), `usage_score` 0–100 (percentile), recipes, used-up (consumable) recipes, repeat-demand share, top uses. Recipes whose product is used up (potions, elixirs, flasks, oils, food, bandages, explosives, weapon stones, armor kits) count double; product tier from its AH price (≥1g endgame, ≥20s late), or the reagent's own price when the product is gear; intermediates (dyes, bolts, parts) pass half their score down. Owner: weigh real USAGE when buying reagents/ingredients. |
+| `lab.py` | **Strategy lab**: replays history with ~1,500 strategy variants (9 families × parameter grids × 3 universes: all liquid / usage ≥ 60 / raid chain, + usage-weighted ranking, trailing stops, 20 random controls, 18 raid-basket variants) using the live bots' exact rules (order-book fills, next-hour sell fills, house rules, watch-before-buy, 25g start). Writes `data/lab/results.json` (families, universes, parameter sensitivity, top 30 by consistency across both halves, baskets, market drift, random baseline, caveats) and `data/lab/strategies.csv` (every variant). Re-run by `brain.py` about once a day; by hand: `python lab.py` (~30s). |
 | `backfill_flow.py` | One-off: fills `posted`/`wall5` in the price CSVs from `data/ladders/`. Safe to re-run. |
 | `recipes.py` + `.github/workflows/recipes.yml` | Recipe crawler, run by hand (Actions → "Update recipe data") after patches. |
 
@@ -174,7 +176,7 @@ watching) and the log of recent setups with whether a bot took them and the 24h/
 
 **Bots** tab has two views. **Live trading** (default): stats strip, one colored card per
 live bot (balance, P/L, strategy, cash vs locked, win rate, sparkline of balance), holdings
-table, raid basket line, live trades table, from `data/live/`. **Backtest on past data** (hidden behind the View dropdown, `data/brain/`): five paper-trading bots, each started with
+table, raid basket line, live trades table, from `data/live/`. **Strategy lab (simulations)** view: caveats, drift/random baseline, family table (click to filter), usage-universe comparison, top 30 most consistent strategies, per-setting sensitivity for a chosen family, raid baskets, searchable item usage scores (from `data/lab/`). **Backtest on past data** (hidden behind the View dropdown, `data/brain/`): five paper-trading bots, each started with
 100g on 25 Nov (history replayed): Squeeze rider, Drain & refill, Dip buyer, Raid prep
 (basket + dates in `config.json` → `bot_events`), Coin flip (random control). Rules: buy at
 lowest buyout + 2%, at most 10% of units listed, 20g per trade, max 6 open; sell at the
@@ -322,6 +324,22 @@ rules: keep ≥ 20% cash, ≤ 30% of value in one item, max 6 open, 24h cooldown
   median floor is ≥ the day before. Exit: +10%, −10%, 4 days.
 Dry run on 28 Nov – 1 Dec (not real results): A +37% (unsold), B +40%, C +3%, D −1%.
 
+**Test bots** (config `test_bots`, state `ls["test_bots"]`, run by `run_test_bot` with `lab.py`'s
+checks/exits; same liquidity + house rules + watch-before-buy; 25g each; created 1 Dec 07:26 UTC;
+shown under "Test bots" in Bots → Live trading; Bots A–D untouched):
+Test 1 Wall breaker (raid chain: wall clears < 4h, sell-through rising, price ≤ 7d avg paid;
++10% / −8% / 2d), Test 2 Low supply (raid chain: days of supply ≤ 0.15, listings ≤ usual,
+sell-through ≥ 40%; +10/−10/3d), Test 3 Confluence (raid chain: ≥ 3 of 6 lab families agree;
++15% or trailing −6%, −12%, 4d), Test 4 Dip usage-weighted (z ≤ −1.5 twice, buying ≥ 80% of
+normal, ranked by dip × usage; +10/−12/3d).
+
+**Lab findings (1 Dec, 86 snapshots 27 Nov 14:26 – 1 Dec 03:26 Halifax; market drift +8.7%,
+random buying +0.7% median, +6.1% top-10% cutoff):** median return by family: dip +42%,
+confluence +39%, low supply +27%, sell-through surge +21%, wall breaker +18%, drain +17%,
+night owl +2%, bottom catcher +1%, supply chain +0.6%. Universe medians: raid chain +20%,
+all +18%, usage ≥ 60 +16%. Most consistent: wall breaker in the raid chain (+66–73%, both
+halves positive). Treat as hypotheses: tiny window, rising market.
+
 ## What the bots/scorecard showed so far (replay 25 Nov – 1 Dec, early!)
 Dip buyer +48%, Drain & refill +40%, Raid prep +19% (unsold basket), Coin flip −12%,
 Squeeze rider −57%. Labels vs random at 24h: Sellers backing off +7 pts, Sellers chasing
@@ -386,3 +404,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Setups tab renamed **Watchlist**; `brain.py --scan` refreshes the watchlist without trading.
 - 2026-12-01: Each live bot keeps its own watchlist and only buys items it was already watching; Watchlist tab shows each bot's list and activity (`watch_log.csv`).
 - 2026-12-01: Quick chart popup from the Watchlist.
+- 2026-12-01: Item usage scores (`usage.py`), strategy lab (`lab.py`, ~1,500 simulations, daily re-run), four test bots running lab strategies live (A–D untouched); Bots → Strategy lab view and Test bot cards.

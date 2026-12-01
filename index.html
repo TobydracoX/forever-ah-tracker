@@ -436,6 +436,11 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     <div id="liveBody"><p class="empty">Loading…</p></div>
   </div>
 
+  <div class="card" id="labCard" data-fold="lab" data-page="bots">
+    <h2>Strategy lab</h2>
+    <div id="labBody"><p class="empty">Loading…</p></div>
+  </div>
+
   <div class="card" id="botCard" data-fold="bots" data-page="bots">
     <h2>Backtest on past data</h2>
     
@@ -1562,7 +1567,7 @@ const VIEWS = {
   playbook: [{id: 'playbook', name: 'Playbook', cards: ['playbook']}],
   news: [{id: 'events', name: 'Events', cards: ['events']}],
   watchlist: [{id: 'setups', name: 'Watchlist', cards: ['setups']}],
-  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
+  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'lab', name: 'Strategy lab (simulations)', cards: ['lab']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};
 try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
@@ -1662,8 +1667,30 @@ async function drawLive() {
     });
   });
   body.append(grid);
+  if ((sum.test_bots || []).length) {
+    body.append(mk('h3', {class: 'subhead'}, 'Test bots (strategies from the lab)'));
+    body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Same rules as Bots A–D, running the strongest lab strategies live. Separate from the main bots, started ' + fmtTime(Date.parse(sum.test_bots[0].since)) + '.'));
+    const tg = mk('div', {class: 'livegrid'});
+    const tcols = ['#d0488f', '#2e9e6a', '#c98a1b', '#5b6bd6'];
+    sum.test_bots.forEach((b, i) => {
+      const col = tcols[i % 4];
+      const card = mk('div', {class: 'livebot', style: '--bc:' + col});
+      const series = eq.filter(r => r.bot === b.name).map(r => ({x: Date.parse(r.ts), y: +r.equity / 10000}));
+      card.append(mk('div', {class: 'lb-top'}, mk('span', {class: 'lb-avatar'}, 'T' + b.name.slice(-1)), mk('div', {}, mk('div', {class: 'lb-name'}, b.name), mk('div', {class: 'lb-strat'}, b.label))),
+        mk('div', {class: 'lb-eq'}, gold1(b.equity), ' ', mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1))),
+        mk('div', {class: 'lb-meta'}, `Cash ${gold1(b.cash)} · locked ${gold1(b.locked)} · ${b.positions.length} open · ${b.closed} closed${b.win_rate === null ? '' : ' · ' + Math.round(b.win_rate * 100) + '% won'} · watching ${b.watching}`));
+      const cw = mk('div', {class: 'lb-spark'}); const cv = mk('canvas', {role: 'img', 'aria-label': b.name + ' balance over time'}); cw.append(cv); card.append(cw);
+      if (series.length < 2) cw.append(mk('div', {class: 'lb-wait'}, 'Chart starts after a few snapshots'));
+      tg.append(card);
+      requestAnimationFrame(() => { if (LIVE_CHARTS[b.name]) LIVE_CHARTS[b.name].destroy();
+        LIVE_CHARTS[b.name] = new Chart(cv, {type: 'line', data: {datasets: [{data: series, borderColor: col, backgroundColor: col + '22', fill: true, borderWidth: 2, pointRadius: 0, tension: .3}]},
+          options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => ' ' + c.parsed.y.toFixed(2) + 'g'}}},
+            scales: {x: {type: 'linear', display: false}, y: {display: false, suggestedMin: b.start / 10000 * 0.9, suggestedMax: b.start / 10000 * 1.1}}}}); });
+    });
+    body.append(tg);
+  }
   body.append(mk('h3', {class: 'subhead'}, 'Holdings'));
-  const hold = sum.bots.flatMap(b => (b.positions || []).map(p => ({bot: b.name, ...p})));
+  const hold = sum.bots.concat(sum.test_bots || []).flatMap(b => (b.positions || []).map(p => ({bot: b.name, ...p})));
   body.append(simpleTable(['Bot', 'Item', 'Units', 'Bought at', 'Now', 'Change', 'Since', 'Why'],
     hold.map(p => [p.bot, p.item, p.qty.toLocaleString(), money(p.entry), money(p.now ?? p.entry), {v: pctS((p.now ?? p.entry) / p.entry - 1, 1), cls: bsc((p.now ?? p.entry) / p.entry - 1)},
       fmtTime(Date.parse(p.since)), p.reason + (p.selling ? ' (selling)' : '')]), {empty: 'Nothing held right now.', left: [0, 1, 7]}));
@@ -1827,6 +1854,70 @@ function setupQuick() {
   $('#qcFull').onclick = async () => { const n = QC.name; closeQuick(); await selectItem(n); openChart(); };
 }
 
+// ---------- strategy lab ----------
+let LAB = null, LAB_FAM = '', LAB_U = '';
+async function drawLab() {
+  const body = $('#labBody');
+  if (!LAB) { try { const [r, u] = await Promise.all([fetch('data/lab/results.json?v=' + Date.now()), fetch('data/lab/usage.json?v=' + Date.now())]); LAB = {res: r.ok ? await r.json() : null, usage: u.ok ? await u.json() : {}}; } catch { LAB = {res: null, usage: {}}; } }
+  const R = LAB.res;
+  if (!R) { body.innerHTML = '<p class="empty">No lab results yet.</p>'; return; }
+  body.innerHTML = '';
+  const fmtP = v => v === null || v === undefined ? '–' : pctS(v, 1);
+  body.append(mk('p', {class: 'sub', style: 'margin:0'}, `${R.simulations.toLocaleString()} simulations, each starting with ${R.start_gold}g, replaying ${R.snapshots} hourly snapshots (${fmtTime(Date.parse(R.window[0]))} to ${fmtTime(Date.parse(R.window[1]))}) with the same rules as the live bots: real order-book fills, sales filled the next hour from measured buying, 5% cut, no buying into spikes, cash reserve, and a bot can only buy what it was already watching.`));
+  const warn = mk('div', {id: 'labWarn', style: 'margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)'});
+  warn.append(mk('b', {}, 'Read with care: '), R.caveats.join(' '));
+  body.append(warn);
+  const st = mk('div', {class: 'livestats', style: 'margin-top:12px'});
+  const stat = (l, v, cls) => st.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
+  stat('Simulations', R.simulations.toLocaleString()); stat('Market drift (median item)', fmtP(R.market_drift.median), bsc(R.market_drift.median));
+  stat('Random buying: median', fmtP(R.random.median), bsc(R.random.median)); stat('Random: top 10% cutoff', fmtP(R.random.p90), bsc(R.random.p90));
+  body.append(st);
+  // families
+  body.append(mk('h3', {class: 'subhead'}, 'Strategy families'));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, '"Beats random" = share of variants that did better than 9 out of 10 random-buying runs. Click a family to filter the tables below.'));
+  const famNames = {dip: 'Dip buyer', drain: 'Drain & refill', bottom: 'Bottom catcher', wallbreak: 'Wall breaker', surge: 'Sell-through surge', lowsupply: 'Low supply', nightowl: 'Night owl (time of day)', confluence: 'Confluence (2-3 strategies agree)', chain: 'Supply chain (reagents of drained consumables)'};
+  const fams = Object.entries(R.families).sort((a, b) => b[1].median_ret - a[1].median_ret);
+  const ft = simpleTable(['Family', 'Variants', 'Median return', 'Profitable', 'Beats random', 'Best variant (most consistent across both halves)'],
+    fams.map(([k, v]) => [famNames[k] || k, v.variants, {v: fmtP(v.median_ret), cls: bsc(v.median_ret)}, Math.round(v.share_profitable * 100) + '%', Math.round(v.share_beats_random90 * 100) + '%', v.best]), {left: [0, 5]});
+  ft.querySelectorAll('tbody tr').forEach((tr, i) => { tr.style.cursor = 'pointer'; tr.onclick = () => { LAB_FAM = LAB_FAM === fams[i][0] ? '' : fams[i][0]; drawLab(); }; if (fams[i][0] === LAB_FAM) tr.style.background = 'color-mix(in srgb,var(--pa) 10%,transparent)'; });
+  body.append(ft);
+  // usage universes
+  body.append(mk('h3', {class: 'subhead'}, 'Does item usage matter?'));
+  const un = {all: 'Every liquid item', usage60: 'Usage score 60+ (well-used reagents and consumables)', raidchain: 'Raid chain only (raid consumables + their ingredients)'};
+  body.append(simpleTable(['Where the strategies were allowed to buy', 'Median return', 'Profitable'], Object.entries(R.universes).map(([k, v]) => [un[k] || k, {v: fmtP(v.median_ret), cls: bsc(v.median_ret)}, Math.round(v.share_profitable * 100) + '%']), {left: [0]}));
+  // top strategies
+  const ctl = mk('div', {class: 'vctl'});
+  const us = mk('select', {'aria-label': 'Universe'}); [['', 'All universes'], ['all', 'Every liquid item'], ['usage60', 'Usage 60+'], ['raidchain', 'Raid chain']].forEach(([v, l]) => us.append(new Option(l, v))); us.value = LAB_U; us.onchange = () => { LAB_U = us.value; drawLab(); };
+  ctl.append(mk('span', {}, LAB_FAM ? 'Family: ' + (famNames[LAB_FAM] || LAB_FAM) : 'All families'), mk('label', {}, 'Universe ', us));
+  if (LAB_FAM) { const clr = mk('button', {type: 'button'}, 'Clear family'); clr.onclick = () => { LAB_FAM = ''; drawLab(); }; ctl.append(clr); }
+  body.append(mk('h3', {class: 'subhead'}, 'Most consistent strategies'), mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'Ranked by the worse of the two halves of the window (a strategy has to work in both), 4+ closed trades.'), ctl);
+  const top = R.top.filter(r => (!LAB_FAM || r.family === LAB_FAM) && (!LAB_U || r.universe === LAB_U));
+  body.append(simpleTable(['Strategy', 'Universe', 'Return', '1st half', '2nd half', 'Worst drop', 'Trades', 'Won', 'Profit factor'],
+    top.map(r => [r.label + (r.usage_tilt ? ' (usage-weighted)' : ''), un[r.universe] ? r.universe : r.universe, {v: fmtP(r.ret), cls: bsc(r.ret)}, fmtP(r.ret_h1), fmtP(r.ret_h2), fmtP(r.max_dd), r.trades, r.win_rate === null ? '–' : Math.round(r.win_rate * 100) + '%', r.profit_factor ?? '–']),
+    {left: [0, 1], empty: 'No strategy in this filter made the top 30.', maxh: '420px'}));
+  // sensitivity
+  if (LAB_FAM && R.sensitivity[LAB_FAM]) {
+    body.append(mk('h3', {class: 'subhead'}, 'What each setting changes (median return)'));
+    const rows = [];
+    for (const [k, b] of Object.entries(R.sensitivity[LAB_FAM])) for (const [v, m] of Object.entries(b)) rows.push([k, v.replace(/"/g, ''), {v: fmtP(m), cls: bsc(m)}]);
+    body.append(simpleTable(['Setting', 'Value', 'Median return'], rows, {left: [0, 1], maxh: '360px'}));
+  }
+  // baskets
+  body.append(mk('h3', {class: 'subhead'}, 'Raid prep baskets (value only: their selling window is Dec 7–9)'));
+  body.append(simpleTable(['Basket rule', 'Value change', 'Items'], R.baskets.slice(0, 8).map(b => [b.label, {v: fmtP(b.ret), cls: bsc(b.ret)}, (b.basket || []).join(', ')]), {left: [0, 2]}));
+  // usage lookup
+  body.append(mk('h3', {class: 'subhead'}, 'Item usage scores'));
+  body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, 'What each item is actually used for, from every recipe: used-up products (potions, elixirs, flasks, food, oils, stones) count double because buyers come back; expensive products count as endgame. Score = percentile among tracked items.'));
+  const uq = mk('input', {placeholder: 'Search item', 'aria-label': 'Search item usage', style: 'margin-top:8px'});
+  const uwrap = mk('div');
+  const drawU = () => { const q = uq.value.trim().toLowerCase();
+    const list = Object.entries(LAB.usage).filter(([n, v]) => v.class !== 'Little use' && (!q || n.toLowerCase().includes(q))).sort((a, b) => b[1].usage_score - a[1].usage_score).slice(0, 60);
+    uwrap.innerHTML = ''; uwrap.append(simpleTable(['Item', 'Class', 'Score', 'Recipes', 'Used-up products', 'Repeat demand', 'Main uses'],
+      list.map(([n, v]) => [n, v.class, v.usage_score, v.recipes, v.consumable_recipes, Math.round((v.repeat_share || 0) * 100) + '%', (v.top_uses || []).filter(Boolean).slice(0, 3).join(', ') || (v.consumable_itself ? 'Used up itself' : '–')]),
+      {left: [0, 1, 6], maxh: '420px'})); };
+  uq.oninput = drawU; body.append(uq, uwrap); drawU();
+}
+
 // ---------- health warning ----------
 function drawHealth() {
   const box = $('#health'), now = Date.now();
@@ -1912,6 +2003,7 @@ async function init() {
   drawBots();
   drawLive();
   setupSetups();
+  drawLab();
   setupQuick();
   $('#itemSearch').addEventListener('input', e => { const v = e.target.value; e.target.setCustomValidity('');
     if ([...$('#allItems').options].some(o => o.value === v)) { selectItem(v); e.target.value = ''; e.target.blur(); } });

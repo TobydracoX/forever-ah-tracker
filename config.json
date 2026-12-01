@@ -87,5 +87,15 @@
                    "Greater Stoneshield Potion", "Elixir of Shadow Power", "Flask of Supreme Power", "Free Action Potion",
                    "Runn Tum Tuber Surprise", "Greater Fire Protection Potion", "Elixir of Brute Force", "Elixir of Superior Defense",
                    "Smoked Desert Dumplings", "Major Troll's Blood Elixir", "Superior Mana Potion"]
-  }
+  },
+  "test_bots": [
+    {"name": "Test 1", "label": "Wall breaker (raid chain)", "start_gold": 25, "family": "wallbreak",
+     "params": {"wall": 4, "rising": true, "v": 1.0}, "exit": {"target": 0.10, "stop": 0.08, "hold": 2}, "universe": "raidchain", "usage_tilt": false},
+    {"name": "Test 2", "label": "Low supply (raid chain)", "start_gold": 25, "family": "lowsupply",
+     "params": {"d": 0.15, "q": 1.0, "s": 0.4}, "exit": {"target": 0.10, "stop": 0.10, "hold": 3}, "universe": "raidchain", "usage_tilt": false},
+    {"name": "Test 3", "label": "Confluence: 3+ strategies agree (raid chain)", "start_gold": 25, "family": "confluence",
+     "params": {"n": 3}, "exit": {"target": 0.15, "stop": 0.12, "hold": 4, "trail": 0.06}, "universe": "raidchain", "usage_tilt": false},
+    {"name": "Test 4", "label": "Dip buyer, usage-weighted", "start_gold": 25, "family": "dip",
+     "params": {"z": -1.5, "confirm": true, "demand": 0.8}, "exit": {"target": 0.10, "stop": 0.12, "hold": 3}, "universe": "all", "usage_tilt": true}
+  ]
 }

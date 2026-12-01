@@ -137,5 +137,110 @@
     }
    ]
   }
+ ],
+ "test_bots": [
+  {
+   "name": "Test 1",
+   "label": "Wall breaker (raid chain)",
+   "family": "wallbreak",
+   "params": {
+    "wall": 4,
+    "rising": true,
+    "v": 1.0
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "raidchain",
+   "start": 250000,
+   "since": "2026-12-01T07:26:21Z",
+   "equity": 250000,
+   "cash": 250000,
+   "locked": 0,
+   "ret": 0.0,
+   "closed": 0,
+   "win_rate": null,
+   "watching": 13,
+   "positions": []
+  },
+  {
+   "name": "Test 2",
+   "label": "Low supply (raid chain)",
+   "family": "lowsupply",
+   "params": {
+    "d": 0.15,
+    "q": 1.0,
+    "s": 0.4
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "start": 250000,
+   "since": "2026-12-01T07:26:21Z",
+   "equity": 250000,
+   "cash": 250000,
+   "locked": 0,
+   "ret": 0.0,
+   "closed": 0,
+   "win_rate": null,
+   "watching": 10,
+   "positions": []
+  },
+  {
+   "name": "Test 3",
+   "label": "Confluence: 3+ strategies agree (raid chain)",
+   "family": "confluence",
+   "params": {
+    "n": 3
+   },
+   "exit": {
+    "target": 0.15,
+    "stop": 0.12,
+    "hold": 4,
+    "trail": 0.06
+   },
+   "universe": "raidchain",
+   "start": 250000,
+   "since": "2026-12-01T07:26:21Z",
+   "equity": 250000,
+   "cash": 250000,
+   "locked": 0,
+   "ret": 0.0,
+   "closed": 0,
+   "win_rate": null,
+   "watching": 26,
+   "positions": []
+  },
+  {
+   "name": "Test 4",
+   "label": "Dip buyer, usage-weighted",
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "all",
+   "start": 250000,
+   "since": "2026-12-01T07:26:21Z",
+   "equity": 250000,
+   "cash": 250000,
+   "locked": 0,
+   "ret": 0.0,
+   "closed": 0,
+   "win_rate": null,
+   "watching": 4,
+   "positions": []
+  }
  ]
 }
