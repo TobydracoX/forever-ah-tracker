@@ -385,6 +385,7 @@ def save_ladders(listings, items, prev_state, snap_iso):
     os.makedirs(dfolder, exist_ok=True)
     with gzip.open(os.path.join(dfolder, snap_iso.replace(":", "-") + ".json.gz"), "wt", encoding="utf-8") as f:
         json.dump({"ts": snap_iso, "items": dash}, f, separators=(",", ":"))
+    return {n: (v["depth"]["new_units"], v["depth"]["units_within_5pct"]) for n, v in out.items()}
 
 
 def ladder_index(days=31):
@@ -529,31 +530,38 @@ def collect_news(item_names):
     log(f"  news: {added} new market-relevant posts")
 
 
-HEADER = ["ts", "item", "min", "median", "p25", "qty", "listings", "est_sold", "min_gold", "median_gold"]
+HEADER = ["ts", "item", "min", "median", "p25", "qty", "listings", "est_sold", "min_gold", "median_gold", "posted", "wall5"]
+# posted = units in listings that are new since the previous snapshot (exact, from listing IDs);
+# wall5 = units listed within 5% of the lowest price. Both blank before 25 Nov 22:26 UTC.
 
 
-def write_rows(path, snap_iso, rows):
+def write_rows(path, snap_iso, rows, depth=None):
     """Append one snapshot's rows to a month file, upgrading an old header if needed."""
     if not rows:
         return
+    depth = depth or {}
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fresh = not os.path.exists(path)
     if not fresh:
         with open(path, newline="", encoding="utf-8") as f:
             old_rows = list(csv.reader(f))
-        if old_rows and "min_gold" not in old_rows[0]:
+        if old_rows and old_rows[0] != HEADER:
             with open(path, "w", newline="", encoding="utf-8") as f:
                 w = csv.writer(f)
                 w.writerow(HEADER)
                 for r in old_rows[1:]:
-                    r = (r + [""] * 8)[:8]
-                    w.writerow(r + [gold(float(r[2])) if r[2] else "", gold(float(r[3])) if r[3] else ""])
+                    if len(r) < 10:
+                        r = (r + [""] * 8)[:8]
+                        r += [gold(float(r[2])) if r[2] else "", gold(float(r[3])) if r[3] else ""]
+                    w.writerow((r + [""] * len(HEADER))[:len(HEADER)])
     with open(path, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if fresh:
             w.writerow(HEADER)
         for r in rows:
-            w.writerow([snap_iso] + r + [gold(r[1]), gold(r[2])])
+            posted, wall5 = depth.get(r[0], (None, None))
+            w.writerow([snap_iso] + r + [gold(r[1]), gold(r[2]),
+                                         "" if posted is None else posted, "" if wall5 is None else wall5])
 
 
 # ---------------------------------------------------------------- main
@@ -599,15 +607,16 @@ def main():
             save_market(snap_iso)
         except Exception as e:
             log(f"  market step failed: {e}")
+        depth = {}
         try:
-            save_ladders(listings, items, prev, snap_iso)
+            depth = save_ladders(listings, items, prev, snap_iso) or {}
         except Exception as e:
             log(f"  ladder step failed: {e}")
         rows, new_state = summarise(listings, items, prev)
         new_state["ts"] = snap_iso
         shown = visible_names()
-        write_rows(os.path.join(PRICES, snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] in shown])
-        write_rows(os.path.join(DATA, "prices-bg", snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] not in shown])
+        write_rows(os.path.join(PRICES, snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] in shown], depth)
+        write_rows(os.path.join(DATA, "prices-bg", snap_iso[:7] + ".csv"), snap_iso, [r for r in rows if r[0] not in shown], depth)
         save_json(state_path, new_state)
         log(f"Recorded snapshot {snap_iso}: {len(listings)} watched listings, {len(rows)} items "
             f"({len([r for r in rows if r[0] in shown])} on the dashboard).")

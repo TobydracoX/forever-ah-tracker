@@ -84,6 +84,7 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/brain/signals.csv` | Fully scored signals (after 72h): state, expected direction, price at signal, units listed/usual, bought/posted 24h, price and result at 24h and 72h. Open signals live in `state.json`. |
 | `data/live/` | **Live bots** (`config.json` → `live_bots`: name, `start_gold`, `strategy`). Same files as `data/brain/` (state.json, summary.json, equity.csv, trades.csv). Created 1 Dec 2026 06:26 UTC with 25g each and no strategy. `--rebuild` never touches it; a live bot only acts on snapshots after its `created` time. Add a strategy by writing a function in `brain.py` → `LIVE_STRATEGIES` and putting its name in the bot's `strategy`. |
 | `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
+| `backfill_flow.py` | One-off: fills `posted`/`wall5` in the price CSVs from `data/ladders/`. Safe to re-run. |
 | `recipes.py` + `.github/workflows/recipes.yml` | Recipe crawler, run by hand (Actions → "Update recipe data") after patches. |
 
 **Nothing is ever deleted.** All history stays in the CSVs and ladder files, plus git history.
@@ -91,7 +92,10 @@ prices, supply and full order books, and publishes a dashboard.
 ### CSV columns (`data/prices*/YYYY-MM.csv`)
 `ts` (Blizzard snapshot time, UTC), `item`, `min` (lowest buyout per unit, **copper**),
 `median` and `p25` (quantity-weighted, copper), `qty` (units listed), `listings`,
-`est_sold`, `min_gold`, `median_gold` (readable, e.g. `13g 80s`). 10,000 copper = 1 gold.
+`est_sold`, `min_gold`, `median_gold` (readable, e.g. `13g 80s`), `posted` (units in
+listings new since the previous snapshot: exact, from listing IDs) and `wall5` (units listed
+within 5% of the lowest price). 10,000 copper = 1 gold. `posted`/`wall5` were added 1 Dec and
+backfilled from the ladder files with `backfill_flow.py` (blank before 25 Nov 22:26 UTC).
 
 ### Ladder files (`.json.gz`)
 `{"ts", "items": {name: {"ladder": [[unit_price_copper, qty, listings], ...] (sorted by price),
@@ -114,6 +118,15 @@ Dashboard copies use `{"l": [...], "above": [qty, listings]}`. Recording started
 - **Signals in the items table:** Cheap vs last 7 days (lowest ≤ 0.9 × 7-day median of
   lows), Pricey (≥ 1.15×), Supply falling 3+ days (daily medians), Holding high 3 days,
   Cheaper to craft (materials < 0.85 × product).
+- **Supply and demand stats (dashboard tiles + Volume columns, all over the last 24h):**
+  Bought/h = est. sold ÷ hours; Posted/h = `posted` ÷ hours (estimated from the change in
+  units listed + est. sold where `posted` is blank); **Net flow** = bought − posted (the
+  chart shows it rolling over 24h; above 0 = pile being drained; it is usually negative
+  because unsold listings expire and cancel-and-repost counts as both bought and posted);
+  **Sell-through** = bought ÷ posted; **Days of supply** = units listed ÷ bought per day;
+  **Wall clears in** = `wall5` ÷ bought per hour; **Avg price paid (VWAP)** = Σ(hourly
+  lowest price × units bought that hour) ÷ units bought; **vs normal range (z-score)** =
+  (lowest now − 7-day mean of lows) ÷ 7-day standard deviation (needs ≥24 snapshots).
 - **Order book walls:** a price band holding ≥ 3× the median band and ≥ 15% of that hour's
   units (Bought view: ≥ 4× and ≥ 30%).
 
@@ -159,10 +172,13 @@ price up + listings down, Dumped = price down + listings up, Price jump/drop, Fl
 Drying up, Sold out); top 20 with Show all; row click opens the chart. Item picker (★ Favorites group first, then searched items, then
 categories) with ☆ favorite and a **search box over every tracked item**: dashboard,
 background (loads `prices-bg`) and whole-market items (loads the last 8 days of
-`data/market` files; prices and supply only, no order book, no est. sold); tiles (lowest, median now/24h/7d, vs 7-day low, supply,
-est. sold), price chart with event lines, supply chart, **Order book** heatmap
+`data/market` files; prices and supply only, no order book, no est. sold); tiles in two rows, **Price** (lowest, median now/24h/7d, avg price paid 24h,
+vs normal range) and **Supply and demand** (units listed, bought/h, posted/h, net flow 24h,
+sell-through, days of supply, wall clears in), price chart with event lines, supply chart,
+rolling 24h net flow chart, **Order book** heatmap
 (Listed/Bought, 24h/3d/7d, walls in orange, floor line, "Listed now" depth bars),
-**All items** table (category chips, ★ Favorites, sortable), **Volume** table (group,
+**All items** table (category chips, ★ Favorites, sortable), **Volume** table (also bought/h, posted/h, net flow, sell-through, days of supply, wall
+clears, avg paid 24h, vs normal; group,
 shrinking/growing, period, min %, min listed, search, include background items),
 **Inventory** (owner logs buys, **harvested** items (auto-priced at the current lowest buyout, i.e. opportunity cost) and sells: running average cost, holdings, value at current lowest buyout after an adjustable AH cut (default 5%), open and realized profit; Edit on a holding adds a "Set holding / avg cost" (`adjust`) entry that overrides quantity and average cost from that time on; Edit on any transaction changes it in place; stored in localStorage key `ah-inventory`, with Export/Import JSON), **Playbook** (the owner's rules below, written out), Craft or buy, Events. Every section has a Minimize/Expand button (plus Collapse all / Expand all at the top); which sections are folded is remembered in localStorage. Category colors: herb tiers share one purple hue; green/red are
 reserved for price up/down. Favorites live in the browser's localStorage.
@@ -299,3 +315,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Removed the Transmute monitor section (config `recipes` and the Transmute watchlist group stay). Price and supply chart now sits under Big movers and is the first view in Trading.
 - 2026-12-01: Four blank live bots (Bot A–D, 25g each, no strategy) in `data/live/`, shown in Bots → Live trading; backtest moved to its own hidden view. Color layer: per-tab accent colors, banner page headers, colored cards/tiles/pills.
 - 2026-12-01: Bot liquidity rules (order-book fills, sells capped by measured buying, entry filter). Strategies/salary still being brainstormed, not recorded as decided.
+- 2026-12-01: Supply and demand stats: price CSVs gain `posted` (exact new units) and `wall5`, backfilled; dashboard tiles and Volume columns for bought/h, posted/h, net flow, sell-through, days of supply, wall clears in, VWAP, z-score; rolling 24h net flow chart.

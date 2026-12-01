@@ -96,6 +96,8 @@ button.on{background:var(--chip);color:var(--chiptext);border-color:color-mix(in
 .chips button .dot{margin-right:6px}
 
 /* tiles */
+.tilegroup{margin-top:14px}
+.tg-l{font-size:11px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 2px -6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:14px}
 .tile{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 .tile .l{font-size:11.5px;color:var(--text2);letter-spacing:.01em}
@@ -271,15 +273,23 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
         <button data-r="1">24h</button><button data-r="7" class="on">7d</button><button data-r="30">30d</button><button data-r="0">All</button>
       </div>
     </div>
-    <div class="tiles">
+    <div class="tilegroup"><div class="tg-l">Price</div><div class="tiles">
       <div class="tile"><div class="l">Lowest buyout</div><div class="v" id="tMin">–</div></div>
       <div class="tile"><div class="l">Median now</div><div class="v" id="tMed">–</div></div>
       <div class="tile"><div class="l">Median, last 24h</div><div class="v" id="tMed24">–</div></div>
       <div class="tile"><div class="l">Median, last 7d</div><div class="v" id="tMed7">–</div></div>
-      <div class="tile"><div class="l">vs 7-day typical low</div><div class="v" id="tVs">–</div></div>
-      <div class="tile"><div class="l">Supply listed</div><div class="v" id="tQty">–</div></div>
-      <div class="tile"><div class="l">Est. sold, 24h</div><div class="v" id="tSold">–</div></div>
-    </div>
+      <div class="tile" title="VWAP: the average price buyers actually paid over the last 24 hours (each hour's lowest price, weighted by units bought that hour)"><div class="l">Avg price paid, 24h</div><div class="v" id="tVwap">–</div></div>
+      <div class="tile" title="Z-score: how far today's lowest price is from its 7-day average, measured in this item's normal swings. Around 0 is normal; −2 is unusually cheap, +2 unusually expensive."><div class="l">vs normal range, 7d</div><div class="v" id="tZ">–</div></div>
+    </div></div>
+    <div class="tilegroup"><div class="tg-l">Supply and demand</div><div class="tiles">
+      <div class="tile"><div class="l">Units listed</div><div class="v" id="tQty">–</div></div>
+      <div class="tile" title="Estimated units bought per hour over the last 24 hours (includes cancelled auctions)"><div class="l">Bought per hour</div><div class="v" id="tBuy">–</div></div>
+      <div class="tile" title="New units posted per hour over the last 24 hours"><div class="l">Posted per hour</div><div class="v" id="tPost">–</div></div>
+      <div class="tile" title="Units bought minus units posted over the last 24 hours. Positive = buyers are draining the market; negative = sellers are adding stock faster than it sells."><div class="l">Net flow, 24h</div><div class="v" id="tNet">–</div></div>
+      <div class="tile" title="Sell-through: units bought ÷ new units posted over the last 24 hours. 100% = buyers take everything sellers add; under 100% = some of what's posted goes unsold"><div class="l">Sell-through, 24h</div><div class="v" id="tThru">–</div></div>
+      <div class="tile" title="Units listed ÷ units bought per day: how long the current pile lasts at today's buying pace"><div class="l">Days of supply</div><div class="v" id="tDos">–</div></div>
+      <div class="tile" title="Units listed within 5% of the lowest price ÷ units bought per hour: how long buyers need to clear the cheapest pile"><div class="l">Wall clears in</div><div class="v" id="tWall">–</div></div>
+    </div></div>
     <div class="flags" id="flags"></div>
     <div class="legend">
       <span><i class="sw" style="border-color:var(--s1)"></i>Lowest buyout</span>
@@ -289,6 +299,8 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     <div class="chart"><canvas id="price" role="img" aria-label="Price history for the selected item"></canvas></div>
     <p class="sub" style="margin-top:14px">Supply listed (units)</p>
     <div class="chart small"><canvas id="supply" role="img" aria-label="Supply history for the selected item"></canvas></div>
+    <p class="sub" style="margin-top:14px">Net flow, rolling 24h: units bought minus new units posted over the previous 24 hours. Above zero = buyers take more than sellers add (the pile is being drained). Below zero = more is posted than bought (the rest sits or expires). Watch the trend toward or away from zero.</p>
+    <div class="chart small"><canvas id="flow" role="img" aria-label="Running net flow of units bought minus posted"></canvas></div>
   </div>
 
   <div class="card" id="bookCard" data-fold="book" data-page="market">
@@ -340,7 +352,15 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
         <th data-k="v1" title="% change in average units listed vs 1 day ago">Supply 1d</th>
         <th data-k="v3" title="% change in average units listed vs 3 days ago">Supply 3d</th>
         <th data-k="v7" title="% change in average units listed vs 7 days ago">Supply 7d</th>
+        <th data-k="boughtH" title="Estimated units bought per hour, last 24h (includes cancels)">Bought/h</th>
+        <th data-k="postedH" title="New units posted per hour, last 24h">Posted/h</th>
+        <th data-k="net24" title="Units bought minus posted over 24h. Positive = being drained">Net flow 24h</th>
+        <th data-k="thru" title="Units bought ÷ new units posted, last 24h">Sell-through</th>
+        <th data-k="dos" title="Units listed ÷ bought per day">Days of supply</th>
+        <th data-k="clearH" title="Units within 5% of the lowest price ÷ bought per hour">Wall clears</th>
         <th data-k="pnow" title="Lowest buyout in the latest snapshot">Price now</th>
+        <th data-k="vwap24" title="Average price buyers paid over 24h (VWAP)">Avg paid 24h</th>
+        <th data-k="z" title="Lowest price vs its 7-day average, in this item's normal swings (σ)">vs normal</th>
         <th data-k="p1" title="% change in average lowest price vs 1 day ago">Price 1d</th>
         <th data-k="p3" title="% change in average lowest price vs 3 days ago">Price 3d</th>
         <th data-k="state" title="Supply and price direction over 3 days (1 day while history is short)">Market</th>
@@ -449,7 +469,7 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
 const $ = s => document.querySelector(s);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const DAY = 864e5;
-let M, NOTES = [], NEWS = [], DATA = {}, CUR, RANGE = 7, SORT = {k: 'd7', dir: -1}, pc, sc, CAT = '';
+let M, NOTES = [], NEWS = [], DATA = {}, CUR, RANGE = 7, SORT = {k: 'd7', dir: -1}, pc, sc, fc, CAT = '';
 const PAL_LIGHT = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#6250d6'];
 const PAL_DARK = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#9085e9'];
 // Herb skill tiers share one hue, light to dark as the skill goes up. Green and red stay free for price moves.
@@ -501,9 +521,9 @@ function parseCSV(text) {
     const p = []; let cur = '', q = false;
     for (const ch of ln) { if (ch === '"') q = !q; else if (ch === ',' && !q) { p.push(cur); cur = ''; } else cur += ch; }
     p.push(cur);
-    const [ts, item, min, med, p25, qty, listings, sold] = p;
-    const n = v => v === '' ? null : +v;
-    (DATA[item] = DATA[item] || []).push({t: Date.parse(ts), min: n(min), med: n(med), qty: n(qty) || 0, sold: n(sold)});
+    const [ts, item, min, med, p25, qty, listings, sold, , , posted, wall5] = p;
+    const n = v => v === '' || v === undefined ? null : +v;
+    (DATA[item] = DATA[item] || []).push({t: Date.parse(ts), min: n(min), med: n(med), qty: n(qty) || 0, sold: n(sold), posted: n(posted), wall: n(wall5)});
   }
 }
 
@@ -601,11 +621,19 @@ function draw() {
   const cc = catOf(CUR); $('#curCat').innerHTML = ''; if (cc) { $('#curCat').append(dotEl(cc), document.createTextNode(cc)); }
   $('#tMin').textContent = s ? money(s.cur) : '–';
   $('#tMed').textContent = s ? money(s.med) : '–';
-  $('#tVs').textContent = s ? pct(s.vs) : '–';
   $('#tMed24').textContent = s ? money(s.med24) : '–';
   $('#tMed7').textContent = s ? money(s.medAll7) : '–';
   $('#tQty').textContent = s ? s.qty.toLocaleString() : '–';
-  $('#tSold').textContent = s && s.sold !== null ? '~' + s.sold.toLocaleString() : '–';
+  const fs = flowStats(CUR);
+  const setT = (id, txt, cls) => { const e = $(id); e.textContent = txt; e.className = 'v' + (cls ? ' ' + cls : ''); };
+  setT('#tVwap', fs && fs.vwap24 !== null ? money(fs.vwap24) : '–');
+  setT('#tZ', fs && fs.z !== null ? fmtZ(fs.z) : '–', fs && fs.z !== null && Math.abs(fs.z) >= 1.5 ? (fs.z < 0 ? 'up' : 'down') : '');
+  setT('#tBuy', fs ? '~' + fmtRate(fs.boughtH) : '–');
+  setT('#tPost', fs ? '~' + fmtRate(fs.postedH) : '–');
+  setT('#tNet', fs ? (fs.net24 > 0 ? '+' : fs.net24 < 0 ? '−' : '') + Math.abs(Math.round(fs.net24)).toLocaleString() : '–', fs ? bsc(fs.net24) : '');
+  setT('#tThru', fs && fs.postedH > 0 ? Math.round(fs.boughtH / fs.postedH * 100) + '%' : '–', fs && fs.postedH > 0 ? (fs.boughtH >= fs.postedH ? 'up' : '') : '');
+  setT('#tDos', fs && fs.dos !== null ? fmtDays(fs.dos) : '–');
+  setT('#tWall', fs && fs.clearH !== null ? fmtHours(fs.clearH) : '–');
   $('#flags').innerHTML = '';
   for (const f of signals(CUR, s)) { const el = document.createElement('span'); el.className = 'flag ' + f.c; el.textContent = f.t; $('#flags').append(el); }
 
@@ -617,7 +645,7 @@ function draw() {
   const from = Math.max(RANGE ? end - RANGE * DAY : first, first - pad);
   const vis = rows.filter(r => r.t >= from);
   const ev = chartEvents(CUR);
-  pc && pc.destroy(); sc && sc.destroy();
+  pc && pc.destroy(); sc && sc.destroy(); fc && fc.destroy();
   const grid = {color: css('--grid')}, tick = {color: css('--muted')};
   pc = new Chart($('#price'), {
     type: 'line',
@@ -639,6 +667,20 @@ function draw() {
         tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => c.parsed.y.toLocaleString() + ' listed'}}},
       interaction: {mode: 'index', intersect: false},
       scales: {x: axis(from, end + pad), y: {beginAtZero: true, afterFit: a => { a.width = 72; }, grid, ticks: {...tick, maxTicksLimit: 4}}}},
+    plugins: [markers]
+  });
+  const flowPts = []; let j0 = 1, acc = 0;
+  for (let i = 1; i < rows.length; i++) {
+    acc += (rows[i].sold || 0) - postedAt(rows, i);
+    while (j0 < i && rows[j0].t <= rows[i].t - DAY) { acc -= (rows[j0].sold || 0) - postedAt(rows, j0); j0++; }
+    if (rows[i].t >= from && rows[i].t - rows[0].t >= DAY * 0.9) flowPts.push({x: rows[i].t, y: acc});
+  }
+  fc = new Chart($('#flow'), {
+    type: 'line',
+    data: {datasets: [{label: 'Net flow', data: flowPts, borderColor: css('--s3'), backgroundColor: css('--s3') + '22', fill: 'origin', borderWidth: 2, pointRadius: 0, tension: .2}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, markers: {events: ev}, tooltip: {callbacks: {title: i => fmtTime(i[0].parsed.x), label: c => (c.parsed.y > 0 ? '+' : '') + Math.round(c.parsed.y).toLocaleString() + ' units: bought minus posted, previous 24h'}}},
+      scales: {x: axis(from, end + pad), y: {afterFit: a => { a.width = 72; }, grid: {color: c => c.tick.value === 0 ? css('--muted') : css('--grid')}, ticks: {...tick, maxTicksLimit: 5}}}},
     plugins: [markers]
   });
   drawEvents();
@@ -708,6 +750,37 @@ function drawCraft() {
 }
 
 // ---------- volume table ----------
+// ---------- supply and demand stats ----------
+let WALL = {};   // item -> units listed within 5% of the lowest price (newest ladders-dash file)
+async function loadWalls() {
+  const f = (M.ladders || []).slice(-1)[0]; if (!f) return;
+  const l = await loadLadder(f); if (!l || !l.items) return;
+  for (const [n, it] of Object.entries(l.items)) { const lv = it.l || []; if (!lv.length) continue; const lo = lv[0][0]; WALL[n] = lv.filter(x => x[0] <= lo * 1.05).reduce((a, x) => a + x[1], 0); }
+}
+// exact units posted when recorded (from listing IDs); otherwise estimated from the change in units listed
+const postedAt = (rows, i) => rows[i].posted !== null && rows[i].posted !== undefined ? rows[i].posted : Math.max(rows[i].qty - rows[i - 1].qty + (rows[i].sold || 0), 0);
+function flowStats(name) {
+  const rows = DATA[name]; if (!rows || rows.length < 2) return null;
+  const last = rows[rows.length - 1], now = last.t;
+  const win = d => { let b = 0, p = 0, pv = 0, sv = 0; for (let i = 1; i < rows.length; i++) { const r = rows[i]; if (r.t <= now - d * DAY) continue; const sd = r.sold || 0; b += sd; p += postedAt(rows, i); if (r.min !== null && sd > 0) { pv += r.min * sd; sv += sd; } } return {b, p, vwap: sv ? pv / sv : null}; };
+  const w1 = win(1), w7 = win(7);
+  const hrs = Math.max(1, Math.min(24, (now - rows[0].t) / 3600e3));
+  const boughtH = w1.b / hrs, postedH = w1.p / hrs;
+  const mins = rows.filter(r => r.t > now - 7 * DAY && r.min !== null).map(r => r.min);
+  const lastPriced = [...rows].reverse().find(r => r.min !== null);
+  let z = null;
+  if (mins.length >= 24 && lastPriced) { const mean = mins.reduce((a, b) => a + b, 0) / mins.length; const sd = Math.sqrt(mins.reduce((a, b) => a + (b - mean) ** 2, 0) / mins.length); if (sd > 0) z = (lastPriced.min - mean) / sd; }
+  const perDay = boughtH * 24;
+  const lastWall = [...rows].reverse().find(r => r.wall !== null && r.wall !== undefined);
+  const wall = lastWall && lastWall.t === now ? lastWall.wall : name in WALL ? WALL[name] : null;
+  return {boughtH, postedH, thru: postedH > 0 ? boughtH / postedH : null, net24: w1.b - w1.p, net7: w7.b - w7.p, dos: perDay > 0 ? last.qty / perDay : null,
+    vwap24: w1.vwap, vwap7: w7.vwap, z, wall, clearH: wall !== null && boughtH > 0 ? wall / boughtH : null};
+}
+const fmtRate = v => v >= 100 ? Math.round(v).toLocaleString() : v >= 10 ? v.toFixed(0) : v.toFixed(1);
+const fmtHours = h => h < 1 ? '<1 h' : h < 48 ? Math.round(h) + ' h' : (h / 24).toFixed(1) + ' days';
+const fmtDays = d => d < 1 ? Math.max(1, Math.round(d * 24)) + ' h' : d.toFixed(1) + ' days';
+const fmtZ = z => (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(1) + 'σ';
+
 let VOL_SORT = {k: 'v1', dir: 1}, VOL_DIR = '', VOL_PER = 1, BG_LOADED = false;
 function avgIn(rows, a, b, key) { const v = rows.filter(r => r.t > a && r.t <= b && r[key] !== null).map(r => r[key]); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; }
 function volStats(name) {
@@ -728,8 +801,10 @@ function volStats(name) {
     else if (sv >= 0.10 && pv <= -0.03) state = 'Undercut race';
     else if (sv >= 0.10) state = 'Sellers chasing price';
   }
+  const fs = flowStats(name) || {};
   return {name, now: last.qty, a24, a7, d1u: a24 !== null && p24 !== null ? a24 - p24 : null, v1, v3, v7,
-    pnow: lastPriced ? lastPriced.min : null, p1, p3, state};
+    pnow: lastPriced ? lastPriced.min : null, p1, p3, state,
+    boughtH: fs.boughtH ?? null, postedH: fs.postedH ?? null, net24: fs.net24 ?? null, thru: fs.thru ?? null, dos: fs.dos ?? null, clearH: fs.clearH ?? null, vwap24: fs.vwap24 ?? null, z: fs.z ?? null};
 }
 const STATE_CLASS = {'Squeeze': 'up', 'Undercut race': 'down'};
 function loadBackground() {
@@ -776,18 +851,23 @@ async function drawVol() {
   const cls = v => v === null || Math.round(v * 100) === 0 ? '' : v < 0 ? 'down' : 'up';
   for (const r of list) {
     const tr = document.createElement('tr');
-    const cells = [r.name, num(r.now), num(r.a24), num(r.a7), signed(r.d1u), arrow(r.v1), arrow(r.v3), arrow(r.v7), money(r.pnow), pct(r.p1), pct(r.p3), r.state];
+    const cells = [r.name, num(r.now), num(r.a24), num(r.a7), signed(r.d1u), arrow(r.v1), arrow(r.v3), arrow(r.v7),
+      r.boughtH === null ? '–' : fmtRate(r.boughtH), r.postedH === null ? '–' : fmtRate(r.postedH), signed(r.net24), r.thru === null ? '–' : Math.round(r.thru * 100) + '%', r.dos === null ? '–' : fmtDays(r.dos), r.clearH === null ? '–' : fmtHours(r.clearH),
+      money(r.pnow), r.vwap24 === null ? '–' : money(r.vwap24), r.z === null ? '–' : fmtZ(r.z), pct(r.p1), pct(r.p3), r.state];
     cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c;
       if (i === 0) { const ct = catOf(r.name); if (ct) td.prepend(dotEl(ct)); else { const d = document.createElement('span'); d.className = 'dot'; d.style.background = 'transparent'; d.style.border = '1px solid var(--muted)'; td.prepend(d); } }
-      if (i === 9) td.className = cls(r.p1);
-      if (i === 10) td.className = cls(r.p3);
-      if (i === 11) td.className = STATE_CLASS[r.state] || '';
+      if (i === 10) td.className = r.net24 === null ? '' : cls(r.net24 / Math.max(Math.abs(r.net24), 1));
+      if (i === 11) td.className = r.thru !== null && r.thru >= 1 ? 'up' : '';
+      if (i === 16) td.className = r.z !== null && Math.abs(r.z) >= 1.5 ? (r.z < 0 ? 'up' : 'down') : '';
+      if (i === 17) td.className = cls(r.p1);
+      if (i === 18) td.className = cls(r.p3);
+      if (i === 19) td.className = STATE_CLASS[r.state] || '';
       tr.append(td); });
     if (shown.has(r.name)) tr.onclick = () => { CUR = r.name; $('#item').value = r.name; draw(); openChart(); };
     else tr.style.cursor = 'default';
     tb.append(tr);
   }
-  if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 12; td.className = 'sub'; td.style.textAlign = 'left'; td.textContent = 'No items match these filters.'; tr.append(td); tb.append(tr); }
+  if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 20; td.className = 'sub'; td.style.textAlign = 'left'; td.textContent = 'No items match these filters.'; tr.append(td); tb.append(tr); }
   $('#volNote').textContent = list.length + ' items. Change columns fill in as history builds (1d after a day, 3d after three, 7d after a week). Hollow dots are background items, which have no chart yet.';
 }
 
@@ -1386,7 +1466,7 @@ function afterShow(card) {
   if (f === 'book') paintBook();
   if (f === 'bots' && BOT_CHART) BOT_CHART.resize();
   if (f === 'live') Object.values(LIVE_CHARTS).forEach(c => c.resize());
-  if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); }
+  if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); fc && fc.resize(); }
 }
 function showView(pg, view, push = true) {
   if (!VIEWS[pg]) pg = 'market';
@@ -1552,6 +1632,7 @@ async function init() {
   NEWS = await getJSON('data/events.json', []);
   for (const m of M.months) { try { const r = await fetch('data/prices/' + m + '.csv?v=' + Date.now()); if (r.ok) parseCSV(await r.text()); } catch {} }
   for (const k in DATA) DATA[k].sort((a, b) => a.t - b.t);
+  await loadWalls();
 
   $('#meta').textContent = `${(M.region || '').toUpperCase()} · ${M.ruleset || ''} · ${M.faction || ''} · last snapshot ${M.last_snapshot ? fmtTime(Date.parse(M.last_snapshot)) : '–'}`;
   const sel = $('#item');
