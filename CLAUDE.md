@@ -141,9 +141,14 @@ reserved for price up/down. Favorites live in the browser's localStorage.
 up, don't chase" or "it's rising, buy". Price changes are context only, never the
 recommendation. Base every buy/sell/hold/farm recommendation on **supply and demand
 mechanics** plus **upcoming events**:
-- **Demand:** what consumes it (recipes, and whether those are used up each raid or
-  bought once), who buys it (raiders, levellers, crafters levelling a skill), and how
-  much sells per day.
+- **Demand = the measured numbers first.** Lead with them, from the tracker:
+  - units listed now, and the usual level;
+  - units bought per hour and per day (est. sold, noting it includes cancels);
+  - **days of supply** = units listed ÷ units bought per day (how long the current pile
+    lasts at today's pace);
+  - **refill speed**: new units posted per hour, and how fast listings recover after a
+    buyout.
+  Only after those, add why buyers buy it (recipes, used up each raid or not, who buys).
 - **Supply:** where it comes from (herb/skill level, zone, drop rate, cooldowns), how
   many people can produce it, and how fast listings refill after a buyout.
 - **Balance:** listings vs units sold per day; walls at the lowest price; whether
@@ -229,3 +234,4 @@ before answering any "what's happening in the market" question.
 - 2026-11-26: Transmute group (Arcanite Bar, Arcane Crystal, Legionite Bar, Fel Crystal, Heavy Thorium Bar) on the dashboard; Arcanite and Legionite transmute recipes; Transmute monitor section; market-item history now merges into existing history instead of being skipped.
 - 2026-11-26: Big movers section (price/listing anomaly scanner with filters) at the top of the dashboard; supply-chain rule for demand-theme questions; fixed a race where two sections loading background data at once could see it empty.
 - 2026-11-30: Owner rule: no up/down price signals; recommendations must come from supply/demand mechanics and upcoming events.
+- 2026-11-30: Demand means measured numbers first: listed, bought per hour/day, days of supply, refill speed.
