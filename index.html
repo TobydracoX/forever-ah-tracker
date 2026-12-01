@@ -1691,7 +1691,8 @@ async function drawSqueeze() {
   const st = (l, v, cls) => stats.append(mk('div', {class: 'ls'}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));
   st('Loaded (thin + cheap)', String(S.loaded.length)); st('Lifted now (sell window)', String(S.lifted.length), S.lifted.length ? 'up' : ''); st('Unwinding', String(S.unwinding.length));
   body.append(stats);
-  const link = t => { t.querySelectorAll('tbody tr').forEach(tr => { const td = tr.firstChild; if (td.hasAttribute('colspan')) return; td.style.cursor = 'pointer'; td.style.textDecoration = 'underline dotted'; td.title = 'Quick chart'; td.onclick = () => openQuick(td.textContent); }); return t; };
+  const link = t => { t.querySelectorAll('tbody tr').forEach(tr => { const td = tr.firstChild; if (td.hasAttribute('colspan')) return; const name = td.textContent;
+    const b = mk('button', {type: 'button', class: 'qc-link', title: 'Quick chart'}, 'chart'); b.onclick = ev => { ev.stopPropagation(); openQuick(name); }; td.append(b); }); return t; };
   const ago = h => h === 0 ? 'this hour' : h + 'h ago';
   body.append(mk('h3', {class: 'subhead', style: 'margin-top:14px'}, 'Loaded: thin, cheap, and people buy it'));
   body.append(mk('p', {class: 'sub', style: 'margin:2px 0 0'}, `Buying out everything up to ${R.lift_mult}× the floor costs ${R.max_lift_gold}g or less, the floor is at or under its 7-day median, and at least ${R.min_daily} units leave the book a day. Items that squeezed before in the last 7 days come first. This describes the order book, not a prediction: a loaded book still needs a buyer to show up. "≈" = estimated from price quartiles (no saved order book for that item).`));
