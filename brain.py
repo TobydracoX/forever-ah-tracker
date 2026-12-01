@@ -582,11 +582,52 @@ def scan_setups(feats, flows, cfg):
     return out
 
 
+def update_watch(bot, strat, setups, t, events, cfg):
+    """Each bot keeps its own watchlist. An item goes on it when it is within one check of a setup
+    (raid prep: its basket candidates), and comes off after 6 snapshots in a row more than one check
+    away. A bot only buys items that were already on its watchlist BEFORE this snapshot."""
+    w = bot.setdefault("watch", {})
+    res = setups.get(strat, {})
+    basket = set(bot.get("basket") or []) if strat == "raid_prep" else None
+    # an item is "interesting" when the 3 shared checks (liquid, not piled up, not spiking) pass and
+    # at most one of the strategy's own checks fails; only the 15 closest are added at a time
+    def is_near(v):
+        return all(c[1] for c in v["checks"][:3]) and v["met"] >= v["total"] - 1
+    ranked = sorted((item for item, v in res.items() if is_near(v)), key=lambda i: (-res[i]["met"], -res[i]["strength"]))
+    room = max(0, 15 - len(w))
+    addable = set([i for i in ranked if i not in w][:room])
+    for item, v in res.items():
+        near = is_near(v)
+        if basket is not None:
+            near = near or item in basket
+        missing = [c[0] for c in v["checks"] if not c[1]]
+        if item in w:
+            e = w[item]
+            e.update({"met": v["met"], "total": v["total"], "missing": missing, "last": t, "ready": v["full"]})
+            e["best"] = max(e.get("best", 0), v["met"])
+            e["away"] = 0 if near else e.get("away", 0) + 1
+            if e["away"] >= 6 and item not in bot["pos"]:
+                events.append([iso(t), bot["name"], item, "dropped", v["met"], v["total"], "; ".join(missing)])
+                del w[item]
+        elif near and (item in addable or (basket is not None and item in basket)):
+            w[item] = {"since": t, "met": v["met"], "total": v["total"], "best": v["met"], "missing": missing, "last": t, "ready": v["full"], "away": 0}
+            events.append([iso(t), bot["name"], item, "added", v["met"], v["total"], "; ".join(missing)])
+    for item in list(w):  # items that left the scan entirely (no data this hour)
+        if item not in res and item not in bot["pos"] and t - w[item]["last"] >= 6 * HOUR:
+            events.append([iso(t), bot["name"], item, "dropped", w[item]["met"], w[item]["total"], "no data"])
+            del w[item]
+
+
+def watched_before(bot, item, t):
+    e = bot.get("watch", {}).get(item)
+    return e is not None and e["since"] < t
+
+
 def take_best(bot, strat, setups, feats, flows, books, t, log, value, reason):
     """Only full setups, strongest first, within the house rules (cash reserve, per-item cap, max open).
     No limit on how many per snapshot, but no setup = no trade: a bot never has to spend."""
     cands = sorted(((-v["strength"], item) for item, v in setups[strat].items()
-                    if v["full"] and item not in bot["pos"] and t - bot["cool"].get(item, 0) >= DAY and books.get(item)),)
+                    if v["full"] and watched_before(bot, item, t) and item not in bot["pos"] and t - bot["cool"].get(item, 0) >= DAY and books.get(item)),)
     for _, item in cands:
         if len(bot["pos"]) >= MAX_OPEN:
             return
@@ -644,7 +685,7 @@ def strat_raid_prep(bot, feats, flows, books, setups, t, log, value, ev):
                 log.append([iso(t), bot["name"], "plan", "", 0, 0, 0, "Basket: " + ", ".join(bot["basket"]), ""])
         for item in bot.get("basket", []):
             v = rp.get(item)
-            if not v or not v["checks"][-1][1] or not books.get(item):  # only buy at or under the 7-day average paid
+            if not v or not v["checks"][-1][1] or not books.get(item) or not watched_before(bot, item, t):  # only buy at or under the 7-day average paid
                 continue
             have = bot["pos"].get(item, {}).get("cost", 0)
             new = item not in bot["pos"]
@@ -710,8 +751,13 @@ def live_step(ls, feats, entered, series, t, log, equity, cfg):
         if t <= b.get("created", 0):
             continue
         run_live_strategy(b, cfg, feats, flows, books, setups, series, t, log)
+        if b.get("strategy") in SETUP_STRATEGIES:
+            update_watch(b, b["strategy"], setups, t, ls.setdefault("watch_events", []), cfg)
         equity.append([iso(t), name, int(value_of(b, series, t)), int(b["cash"]), len(b["pos"])])
     bought_now = {(r[1], r[3]) for r in log[n0:] if r[2] == "buy"}
+    for bname, item in bought_now:
+        w = ls["bots"][bname].get("watch", {}).get(item)
+        ls.setdefault("watch_events", []).append([iso(t), bname, item, "bought", w["met"] if w else "", w["total"] if w else "", ""])
     strat_bot = {b.get("strategy"): n for n, b in ls["bots"].items()}
     # log every NEW full setup (once per strategy + item per 24h), taken or not, to grade setups later
     last = ls.setdefault("setup_last", {})
@@ -762,12 +808,22 @@ def live_save(ls, series, t, trades, equity):
         for item, v in res.items():
             now.append({"strategy": strat, "label": STRATEGY_LABELS.get(strat, strat), "item": item, **v,
                          "checks": [[c[0], bool(c[1]), c[2]] for c in v["checks"]]})
+    append_csv(os.path.join(LIVE, "watch_log.csv"), ["ts", "bot", "item", "event", "met", "total", "missing"], ls.pop("watch_events", []))
+    bot_watch = {}
+    for name, b in ls["bots"].items():
+        rows = []
+        for item, e in (b.get("watch") or {}).items():
+            status = "Holding" if item in b["pos"] else "Ready" if e.get("ready") else "Watching"
+            rows.append({"item": item, "since": iso(e["since"]), "met": e["met"], "total": e["total"], "best": e.get("best"),
+                         "missing": e.get("missing", []), "status": status})
+        rows.sort(key=lambda r: ({"Ready": 0, "Holding": 1, "Watching": 2}[r["status"]], -(r["met"] / max(r["total"], 1))))
+        bot_watch[name] = {"strategy": b.get("strategy"), "label": STRATEGY_LABELS.get(b.get("strategy") or "", ""), "items": rows}
     conf = {}
     for e in now:
         if e["full"]:
             conf[e["item"]] = conf.get(e["item"], 0) + 1
     with open(os.path.join(LIVE, "setups_now.json"), "w") as fh:
-        json.dump({"updated": iso(ls["last_setups_t"]) if ls.get("last_setups_t") else None, "setups": now, "confluence": conf,
+        json.dump({"updated": iso(ls["last_setups_t"]) if ls.get("last_setups_t") else None, "setups": now, "confluence": conf, "bot_watch": bot_watch,
                    "open": [{**{k: v for k, v in o.items() if k != "t"}, "ts": iso(o["t"])} for o in sorted(ls.get("open_setups", []), key=lambda o: -o["t"])[:60]]},
                   fh, indent=1)
     slim = {k: v for k, v in ls.items() if k not in ("last_setups",)}
@@ -998,8 +1054,11 @@ def scan_only():
                                  for item, v in res.items() if v["met"] >= v["total"] - 1}
                          for strat, res in setups.items()}
     ls["last_setups_t"] = t
+    for b in ls["bots"].values():
+        if b.get("strategy") in SETUP_STRATEGIES:
+            update_watch(b, b["strategy"], setups, t, ls.setdefault("watch_events", []), cfg)
     live_save(ls, series, ls.get("last_ts", t), [], [])
-    print("brain: setups refreshed for", iso(t))
+    print("brain: setups and bot watchlists refreshed for", iso(t))
 
 
 if __name__ == "__main__":

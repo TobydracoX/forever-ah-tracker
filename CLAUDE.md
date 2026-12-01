@@ -85,6 +85,7 @@ prices, supply and full order books, and publishes a dashboard.
 | `data/live/` | **Live bots** (`config.json` → `live_bots`: name, `start_gold`, `strategy`). Same files as `data/brain/` (state.json, summary.json, equity.csv, trades.csv). Created 1 Dec 2026 06:26 UTC with 25g each and no strategy. `--rebuild` never touches it; a live bot only acts on snapshots after its `created` time. Add a strategy by writing a function in `brain.py` → `LIVE_STRATEGIES` and putting its name in the bot's `strategy`. |
 | `data/live/setups_now.json` | What the **Watchlist** tab reads (rewritten every snapshot): for each strategy, items where every check passes (setup) or all but one (watch), with the checklist `[label, passed, value]`, depth floor, strength; `confluence` = item → number of strategies with a full setup; `open` = latest logged setups with 24h/72h results so far. |
 | `data/live/setups.csv` | Every new full setup (once per strategy + item per 24h), taken by a bot or not, with its numbers (floor, z, z_prev, listed_vs_usual, sell-through by day, wall clear hours, days of supply, price vs 7-day VWAP, bought 24h) and the price/return 24h and 72h later. Rows are written once the 72h result is in; open ones live in `state.json`. **Use this to grade setups.** |
+| `data/live/watch_log.csv` | Bot watchlist events: `ts,bot,item,event (added/bought/dropped),met,total,missing`. |
 | `data/live/positions.csv` | Every closed live-bot position: bot, strategy, item, entry/exit time, hold hours, units, cost, proceeds, P/L, return, exit and entry reason, plus the same entry numbers (`f_*`). For grading similar positions later. |
 | `data/brain/state.json` | Bot cash/positions, previous state per item, open signals, baseline counters. |
 | `backfill_flow.py` | One-off: fills `posted`/`wall5` in the price CSVs from `data/ladders/`. Safe to re-run. |
@@ -165,11 +166,11 @@ labels are colored pills. Chart series
 colors stay on the validated sets (`--s1..--s4`, light and dark); themes only change
 surfaces, text, borders and accents. Theme changes call `redrawAll()` to rebuild charts.
 
-**Watchlist** tab (URL `#watchlist`, card `setups`, `data/live/setups_now.json`): stats strip (buy setups, watch, confluence),
+**Watchlist** tab (URL `#watchlist`, card `setups`, `data/live/setups_now.json`): one card per bot with its own watchlist (Ready / Holding / Watching, checks passed bar, hours watched, missing checks), then a stats strip (buy setups, watch, confluence),
 table of setups and watch items per strategy (status, checks passed, how many strategies
 agree, depth floor, which checks are missing, which bot holds it); click a row for the full
-checklist with values; filters by strategy, setups/watch, search; plus the log of recent
-setups with whether a bot took them and the 24h/72h result.
+checklist with values; filters by strategy, setups/watch, search; plus watchlist activity (started watching, bought, stopped
+watching) and the log of recent setups with whether a bot took them and the 24h/72h result.
 
 **Bots** tab has two views. **Live trading** (default): stats strip, one colored card per
 live bot (balance, P/L, strategy, cash vs locked, win rate, sparkline of balance), holdings
@@ -288,6 +289,12 @@ the depth floor is > 15% over its 24h median or z > +1.5 (never buy right after 
 days of supply must be ≤ 3. The backtest (`data/brain/`) still uses the older simple fill.
 
 ## Live bots (started 1 Dec 2026; strategies in `brain.py`, settings in `config.json`)
+**Bot watchlists (owner: bots must track items before buying):** each bot keeps
+`bot["watch"]` in `data/live/state.json`. An item is added when the 3 shared checks pass and at
+most one of the strategy's own checks fails (raid prep: its basket), at most 15 on the list,
+closest first; it is dropped after 6 snapshots in a row further away (never while held). **A bot
+only buys items that were on its watchlist before the current snapshot.** Added / bought /
+dropped events go to `data/live/watch_log.csv`.
 Owner's rule: **bots never have to buy.** Each strategy is a checklist (`checks_for` in
 `brain.py`); a bot buys only items where every check passes, strongest first (no per-hour limit; owner:
 "no need to cap how much they can spend per hour"), within the house rules, and otherwise
@@ -377,3 +384,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Setups tab (setups + watchlist, checklists, confluence, setup log); bots never have to buy: checklist-based, max one new position per snapshot; setups.csv and positions.csv logged for grading; exits/asks on 3h median floor; z-score MAD floor.
 - 2026-12-01: Removed the one-buy-per-snapshot cap (owner); bots still only buy full setups and never have to spend.
 - 2026-12-01: Setups tab renamed **Watchlist**; `brain.py --scan` refreshes the watchlist without trading.
+- 2026-12-01: Each live bot keeps its own watchlist and only buys items it was already watching; Watchlist tab shows each bot's list and activity (`watch_log.csv`).

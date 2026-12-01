@@ -187,7 +187,17 @@ html[data-page="watchlist"]{--pa:#2e9e6a;--pa2:var(--s1)}
 .chk .ok{color:var(--good);font-weight:700;width:14px} .chk .no{color:var(--bad);font-weight:700;width:14px}
 .chk .val{color:var(--text2);margin-left:auto;padding-left:12px;white-space:nowrap}
 tr.detail td{background:color-mix(in srgb,var(--pa) 4%,var(--raised));cursor:default}
-.tag.setup{color:var(--good)} .tag.watch{color:var(--warn)} .tag.strat{color:var(--text2)}
+.tag.setup{color:var(--good)} .tag.watch{color:var(--warn)} .tag.strat{color:var(--text2)} .tag.hold{color:var(--s1)}
+.bwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.bw{border-radius:14px;border:1px solid color-mix(in srgb,var(--bc) 30%,var(--border));background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 10%,var(--surface)),var(--surface) 60%);padding:12px 14px;position:relative;overflow:hidden}
+.bw::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--bc)}
+.bw .hd{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.bw .hd .n{font-weight:650;font-size:13.5px} .bw .hd .s{font-size:12px;color:var(--text2)} .bw .hd .c{flex-basis:100%;font-size:12px;color:var(--text2)}
+.bw ul{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.bw li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;border-top:1px solid var(--border);font-size:12.5px}
+.bw li .it{font-weight:550} .bw li .mi{grid-column:1/3;color:var(--text2);font-size:11.5px}
+.bw .bar{height:4px;border-radius:3px;background:var(--grid);grid-column:1/3;overflow:hidden}
+.bw .bar i{display:block;height:100%;background:var(--bc)}
 body{background:radial-gradient(1200px 420px at 8% -120px,color-mix(in srgb,var(--pa) 13%,transparent),transparent 70%),radial-gradient(900px 380px at 100% -80px,color-mix(in srgb,var(--pa2) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;transition:background .3s}
 .logo{background:linear-gradient(135deg,var(--pa),var(--pa2)) !important;transition:background .3s}
 .tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border2),inset 0 -2px 0 var(--pa)}
@@ -393,7 +403,10 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
 
   <div class="card" id="setupCard" data-fold="setups" data-page="watchlist">
     <h2>Watchlist</h2>
-    <p class="sub">What each strategy's checklist says right now. <b>Setup</b> = every check passes (a bot may buy it). <b>Watch</b> = one check short. When several strategies agree on the same item, that's confluence. Click a row to see the checklist. Bots never have to buy: no setup, no trade, so they can sit on their gold waiting for better deals.</p>
+    <p class="sub">Each bot keeps its own watchlist. An item goes on it when it is one check short of a setup (or ready), and comes off after six hours of drifting away. <b>A bot only buys an item that was already on its watchlist before</b>, once every check passes, and it never has to buy: no setup, no trade.</p>
+    <div id="bwGrid" class="bwgrid"></div>
+    <h3 class="subhead">All strategies: setups and near misses</h3>
+    <p class="sub" style="margin:2px 0 0"><b>Setup</b> = every check passes. <b>Watch</b> = one check short. When several strategies agree on the same item, that's confluence. Click a row to see the checklist.</p>
     <div class="vctl">
       <label>Strategy <select id="suStrat"><option value="">All strategies</option></select></label>
       <span class="seg" id="suShow" role="group" aria-label="Show"><button data-v="" class="on">Setups + watch</button><button data-v="full">Setups only</button><button data-v="watch">Watch only</button></span>
@@ -401,6 +414,8 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     </div>
     <div id="suStats" class="livestats" style="margin-top:12px"></div>
     <div id="suBody"></div>
+    <h3 class="subhead">Watchlist activity</h3>
+    <div id="bwLog"></div>
     <h3 class="subhead">Logged setups and how they played out</h3>
     <p class="sub" style="margin:2px 0 0">Every new setup is logged with its numbers, whether a bot took it, and the price 24h and 72h later. Once there are enough of them, similar setups get graded by how they turned out.</p>
     <div id="suLog"></div>
@@ -1643,14 +1658,44 @@ async function drawLive() {
 let SU = null, SU_SHOW = '', SU_OPEN = new Set();
 async function loadSetups() {
   const get = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
-  const [now, live] = await Promise.all([get('data/live/setups_now.json'), get('data/live/summary.json')]);
-  return now ? {now, live} : null;
+  const getT = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.text() : null; } catch { return null; } };
+  const [now, live, wl] = await Promise.all([get('data/live/setups_now.json'), get('data/live/summary.json'), getT('data/live/watch_log.csv')]);
+  return now ? {now, live, wl} : null;
 }
 async function drawSetups() {
   SU = SU || await loadSetups();
   const body = $('#suBody');
   if (!SU) { body.innerHTML = '<p class="empty">Setups appear after the next hourly snapshot.</p>'; return; }
-  const {now, live} = SU;
+  const {now, live, wl} = SU;
+  // each bot's own watchlist
+  const grid = $('#bwGrid'); grid.innerHTML = '';
+  const names = Object.keys(now.bot_watch || {});
+  names.forEach((bn, i) => {
+    const bw = now.bot_watch[bn], col = css(LIVE_COLORS[i % 4]);
+    const card = mk('div', {class: 'bw', style: '--bc:' + col});
+    const counts = ['Ready', 'Holding', 'Watching'].map(k => bw.items.filter(r => r.status === k).length);
+    card.append(mk('div', {class: 'hd'}, mk('span', {class: 'lb-avatar', style: 'width:28px;height:28px;border-radius:8px;font-size:13px'}, bn.slice(-1)),
+      mk('div', {}, mk('div', {class: 'n'}, bn), mk('div', {class: 's'}, bw.label)), mk('div', {class: 'c'}, `${counts[0]} ready · ${counts[1]} held · ${counts[2]} watching`)));
+    const ul = mk('ul');
+    for (const r of bw.items) {
+      const hrs = Math.max(0, Math.round((Date.parse(now.updated) - Date.parse(r.since)) / 3600e3));
+      const li = mk('li', {},
+        mk('span', {class: 'it'}, r.item),
+        mk('span', {class: 'tag ' + (r.status === 'Ready' ? 'setup' : r.status === 'Holding' ? 'hold' : 'watch')}, r.status),
+        mk('span', {class: 'bar'}, mk('i', {style: 'width:' + Math.round(r.met / r.total * 100) + '%'})),
+        mk('span', {class: 'mi'}, `${r.met}/${r.total} checks · watched ${hrs ? hrs + 'h' : 'since this hour'}` + (r.status !== 'Holding' && r.missing && r.missing.length ? ' · missing: ' + r.missing.join('; ') : '')));
+      ul.append(li);
+    }
+    if (!bw.items.length) ul.append(mk('li', {}, mk('span', {class: 'mi'}, 'Nothing interesting right now. Sitting on gold.')));
+    card.append(ul); grid.append(card);
+  });
+  // watchlist activity log
+  const wrows = (() => { if (!wl) return []; const [h, ...l] = wl.trim().split(/\r?\n/); const k = h.split(','); return l.map(x => { const v = x.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')); const o = {}; k.forEach((kk, i) => o[kk] = v[i]); return o; }); })();
+  const evName = {added: 'Started watching', bought: 'Bought', dropped: 'Stopped watching'};
+  $('#bwLog').innerHTML = '';
+  $('#bwLog').append(simpleTable(['Time', 'Bot', 'Item', 'What happened', 'Checks', 'Missing then'],
+    wrows.slice(-40).reverse().map(r => [fmtTime(Date.parse(r.ts)), r.bot, r.item, {v: evName[r.event] || r.event, cls: r.event === 'bought' ? 'up' : r.event === 'dropped' ? 'down' : ''}, r.met ? r.met + '/' + r.total : '–', r.missing || '–']),
+    {empty: 'No watchlist activity yet.', left: [0, 1, 2, 3, 5], maxh: '340px'}));
   const sel = $('#suStrat');
   if (sel.options.length === 1) [...new Set(now.setups.map(e => e.strategy))].forEach(k => sel.append(new Option(now.setups.find(e => e.strategy === k).label, k)));
   const held = {}; (live && live.bots || []).forEach(b => (b.positions || []).forEach(p => (held[p.item] = held[p.item] || []).push(b.name)));
