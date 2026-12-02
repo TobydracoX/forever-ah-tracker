@@ -1869,7 +1869,8 @@ async function drawTradeLog() {
   const OPEN = TL.trades.filter(t => t.status === 'Open');
   const T = TL.trades.filter(t => t.status !== 'Open' && (t.sales || []).length).sort((a, b) => tClose(a) - tClose(b));
   // ---- portfolio at the top: what's invested, what it's worth now, realized + unrealized ----
-  const realized = T.reduce((a, t) => a + (t.profit || 0), 0);
+  // closed trades plus partial sells on positions still open
+  const realized = T.reduce((a, t) => a + (t.profit || 0), 0) + OPEN.reduce((a, t) => a + (t.realized || 0), 0);
   const top = mk('div', {class: 'livestats', style: 'margin-bottom:14px'}); body.append(top);
   const fillTop = (inFor, worth, worthNet, known) => { top.innerHTML = '';
     const tile = (l, v, cls, title) => top.append(mk('div', {class: 'ls', title: title || ''}, mk('div', {class: 'l'}, l), mk('div', {class: 'v' + (cls ? ' ' + cls : '')}, v)));

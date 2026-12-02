@@ -24,7 +24,7 @@ prices, supply and full order books, and publishes a dashboard.
 - **Trading style (1 Dec):** quick flips and repeat, not holding thin items for multi-gold prices;
   plays squeezes on thin items (Black Pearl, +10g 81s) and holds raid consumables into raid week.
   Real trades and open positions are in the **Trade log** (`data/journal/trades.json`,
-  `notes/trade_journal.md`): holding 23 Elixir of the Sages @ 42s 77c, 15 Elixir of the Mongoose
+  `notes/trade_journal.md`): holding 19 Elixir of the Sages @ 42s 77c (sold 4 for 3g 56s on 2 Dec), 15 Elixir of the Mongoose
   @ 78s 67c (5 @ 74s + 10 @ 81s), 5 Major Mana Potion @ 1g 15s. Update them when the owner buys or
   sells. Asked about TradeSkillMaster: advised skipping it for now (steep setup, edge is speed at
   the AH, limited playtime); Auctionator if anything, plus Squeeze watch to know when to log in.
@@ -503,3 +503,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-02: Fix: auto-tracked items (e.g. Burning Charm) showed only a few hours of history after moving to prices-bg; the dashboard now merges their older whole-market history (`loadBgItem`), and dedupes rows per snapshot when background loads after a market merge.
 - 2026-12-02: Fix: whole-market history rows on the dashboard now keep their auction count (were 0, which skewed listings history and thin-market checks).
 - 2026-12-02: Holding alerts (`alerts.py`) + hourly scheduled task that messages the owner when something they hold gets lifted or doubles (owner missed the Sages squeeze at 9pm).
+- 2026-12-02: Trade log: open positions can carry partial `sells` (units, amount before cut, net, profit) and `realized`; units drop, realized counts in the top tiles. Owner sold 4 Sages for 3g 56s.
