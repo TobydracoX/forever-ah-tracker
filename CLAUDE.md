@@ -500,3 +500,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-01: Auto-tracking of every useful item (`data/background_auto.json`, 563 items) with full metrics; listing state moved to the `state` branch (workflow restore/save steps), main stops committing `data/state.json`; brain/lab universe unchanged.
 - 2026-12-02: Squeeze watch also skips Waylaid Crate quest/collectible items.
 - 2026-12-02: Fix: auto-tracked items (e.g. Burning Charm) showed only a few hours of history after moving to prices-bg; the dashboard now merges their older whole-market history (`loadBgItem`), and dedupes rows per snapshot when background loads after a market merge.
+- 2026-12-02: Fix: whole-market history rows on the dashboard now keep their auction count (were 0, which skewed listings history and thin-market checks).

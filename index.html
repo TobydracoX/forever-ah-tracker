@@ -1226,8 +1226,8 @@ async function loadMarketItem(name) {
   const files = M.market || [];
   const parsed = await Promise.all(files.map(loadMarketFile));
   const rows = [];
-  files.forEach((p, i) => { const d = parsed[i]; if (!d || !d[id]) return; const [min, med, qty] = d[id];
-    rows.push({t: Date.parse(p.split('/').pop().replace('.csv.gz', '').replace(/T(\d\d)-(\d\d)-(\d\d)Z/, 'T$1:$2:$3Z')), min, med, qty, pf: min, n: 0, sold: null}); });
+  files.forEach((p, i) => { const d = parsed[i]; if (!d || !d[id]) return; const [min, med, qty, n] = d[id];
+    rows.push({t: Date.parse(p.split('/').pop().replace('.csv.gz', '').replace(/T(\d\d)-(\d\d)-(\d\d)Z/, 'T$1:$2:$3Z')), min, med, qty, pf: min, n: n || 0, sold: null}); });
   const have = new Set((DATA[name] || []).map(r => r.t));
   DATA[name] = (DATA[name] || []).concat(rows.filter(r => !have.has(r.t))).sort((a, b) => a.t - b.t);
 }
