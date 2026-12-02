@@ -975,7 +975,8 @@ function loadBackground() {
   if (BG_LOADED) return BG_LOADED;
   return (BG_LOADED = (async () => {
     for (const m of M.months) { try { const r = await fetch('data/prices-bg/' + m + '.csv?v=' + Date.now()); if (r.ok) parseCSV(await r.text()); } catch {} }
-    for (const k in DATA) DATA[k].sort((a, b) => a.t - b.t);
+    // an item may already hold whole-market rows (searched earlier): keep one row per snapshot, preferring full rows
+    for (const k in DATA) { const by = new Map(); for (const r of DATA[k]) { const o = by.get(r.t); if (!o || (o.sold == null && r.sold != null)) by.set(r.t, r); } DATA[k] = [...by.values()].sort((a, b) => a.t - b.t); }
   })());
 }
 function volGroups(bg) {
@@ -1231,6 +1232,14 @@ async function loadMarketItem(name) {
   DATA[name] = (DATA[name] || []).concat(rows.filter(r => !have.has(r.t))).sort((a, b) => a.t - b.t);
 }
 const shownNames = () => new Set(Object.values(M.categories).flat());
+// Auto-tracked items (added 1 Dec) only have full rows from when they were added; their older history is
+// in the whole-market scan, so merge that in too (same snapshot times, so nothing is doubled).
+async function loadBgItem(name) {
+  await loadBackground();
+  const auto = (M.background_categories || {})['Auto: useful items'] || [];
+  const first = (DATA[name] || [])[0];
+  if (auto.includes(name) || !first || first.t > Date.now() - 6 * DAY) { try { await loadMarketItem(name); } catch {} }
+}
 const bgNames = () => new Set(Object.values(M.background_categories || {}).flat());
 async function fillSearch() {
   const dl = $('#allItems'); dl.innerHTML = '';
@@ -1244,7 +1253,7 @@ async function fillSearch() {
 async function selectItem(name) {
   if (!name) return;
   if (!shownNames().has(name)) {
-    if (bgNames().has(name)) await loadBackground();
+    if (bgNames().has(name)) await loadBgItem(name);
     else await loadMarketItem(name);
     if (!DATA[name] || !DATA[name].length) { $('#itemSearch').setCustomValidity('No data for that item yet'); $('#itemSearch').reportValidity(); return; }
     EXTRA.add(name);
@@ -1286,7 +1295,7 @@ function holdings() {
 }
 async function ensureLoaded(name) {
   if (DATA[name] && DATA[name].length) return;
-  if (bgNames().has(name)) await loadBackground(); else await loadMarketItem(name);
+  if (bgNames().has(name)) await loadBgItem(name); else await loadMarketItem(name);
 }
 async function drawInv() {
   const h = holdings();
@@ -1877,7 +1886,7 @@ async function drawTradeLog() {
     body.append(mk('h3', {class: 'subhead', style: 'margin-top:0'}, 'Holding now'));
     const hw = mk('div'); body.append(hw);
     (async () => {
-      for (const t of OPEN) { if (!DATA[t.item] || !DATA[t.item].length) { try { if (bgNames().has(t.item)) await loadBackground(); else await loadMarketItem(t.item); } catch {} } }
+      for (const t of OPEN) { if (!DATA[t.item] || !DATA[t.item].length) { try { if (bgNames().has(t.item)) await loadBgItem(t.item); else await loadMarketItem(t.item); } catch {} } }
       let uTot = 0, uKnown = true, ginTot = 0, worthTot = 0;
       const rowsH = OPEN.map(t => { const r = DATA[t.item] || [], last = r[r.length - 1], fs = (r.length && flowStats(t.item)) || {};
         const fl = last ? (last.pf || last.min) : null, net = fl ? fl * 0.95 : null, ch = net ? net / t.avg_cost - 1 : null;
@@ -2284,7 +2293,7 @@ function setupSetups() {
 let QC = {name: null, days: 7, pc: null, qc: null};
 async function openQuick(name) {
   if (!name) return;
-  if (!DATA[name] || !DATA[name].length) { if (bgNames().has(name)) await loadBackground(); else await loadMarketItem(name); }
+  if (!DATA[name] || DATA[name].length < 48) { if (bgNames().has(name)) await loadBgItem(name); else await loadMarketItem(name); }
   if (!DATA[name] || !DATA[name].length) return;
   QC.name = name; $('#qc').hidden = false; document.body.style.overflow = 'hidden'; drawQuick();
 }
