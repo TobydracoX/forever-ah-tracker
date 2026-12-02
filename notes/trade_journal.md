@@ -12,7 +12,7 @@ Mail "Incoming Amount" matches the listed prices, so it's treated as the sale pr
 | Elixir of the Sages | 42s 77c | Raid prep hold | 19 left (in for 8g 12s 63c); sold 4 for 3g 56s on 2 Dec ~02:30 (89s each, ≈ +1g 67s after cut) |
 | Elixir of the Mongoose | 78s 67c (5 @ 74s + 10 @ 81s, 17:22) | Raid prep hold | 15 (in for 11g 80s) |
 | Major Mana Potion (owner said "major mana") | 1g 15s 00c | Raid prep hold | 5 (in for 5g 75s) |
-| Perfect Deviate Scale (18:20, AH empty right after) | ≈11s | Thin-market squeeze flip | 6 (in for ≈66s) |
+| ~~Perfect Deviate Scale~~ | ≈11s | Thin-market squeeze flip | closed 2 Dec ~10:49 at break-even |
 
 ---
 
@@ -74,3 +74,7 @@ Deposits on cancelled listings not counted (tiny); deposits on sold listings are
 - **Size against the buyers, not the listings:** 20 pearls against ~257–300 listed at 80s+ was
   already hard to sell; few people buy at 7× the normal price.
 - Hourly snapshots can't see a 20-minute cascade; the owner's notes are the record.
+
+
+## 2. Perfect Deviate Scale squeeze (1–2 Dec 2026): break-even
+Bought ~6 at ~11s on 1 Dec ~18:20 right after someone emptied the book; zero buyers at the squeezed price (only 2 leatherworking recipes use it); sellers flooded 109 → 675 listed overnight while buying was 2–40/h. Owner worked out at break-even by 2 Dec ~10:49. Lessons: a squeeze needs real buyers underneath; an empty book isn't demand; check uses before joining; small size kept it cheap.
