@@ -12,7 +12,7 @@ Mail "Incoming Amount" matches the listed prices, so it's treated as the sale pr
 | Elixir of the Sages | 42s 77c | Raid prep hold | 19 left (in for 8g 12s 63c); sold 4 for 3g 56s on 2 Dec ~02:30 (89s each, ≈ +1g 67s after cut) |
 | Elixir of the Mongoose | 78s 67c (5 @ 74s + 10 @ 81s, 17:22) | Raid prep hold | 15 (in for 11g 80s) |
 | Major Mana Potion (owner said "major mana") | 1g 15s 00c | Raid prep hold | 5 (in for 5g 75s) |
-| Red Dragonscale (4 Dec 11:28) | ≈16s 65c (25 @ ≈16s est. + 9 @ 16s 44c + 6 @ 19s 67c) | Thin-market squeeze flip | 40 (in for ≈6g 66s); owner cleared the whole book |
+| Red Dragonscale (4 Dec 11:28) | ≈16s 65c (25 @ ≈16s est. + 9 @ 16s 44c + 6 @ 19s 67c) | Thin-market squeeze flip | 3 left; whole ladder of 37 sold 4 Dec ~14–15:00 Halifax for 12g 44s 64c (≈ +5g 66s after cut) |
 | ~~Perfect Deviate Scale~~ | ≈11s | Thin-market squeeze flip | closed 2 Dec ~10:49 at break-even |
 
 ---

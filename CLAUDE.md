@@ -320,6 +320,11 @@ before answering any "what's happening in the market" question.
     Only 2 leatherworking recipes use it, so nobody needs it at a premium. Lesson: a squeeze needs real
     buyers underneath (pearls had ~1,000/day); the scanner's 'gone per day' for untracked items wasn't
     real demand. Owner aiming to exit at break-even.
+  - **Red Dragonscale (4 Dec, owner's ladder):** owner cleared the whole book (40 @ avg 16s 65c), listed a
+    ladder 23s 78c / 30s 5c / 35s 25c ×2 / 50s (37) and kept 3. Others undercut at 20s and listings rebuilt
+    to 123, then in the hour to 15:04 Halifax 102 were bought: the whole book including every ladder step
+    cleared (floor 95s after). ≈ +5g 66s. Lesson: on lumpy crafter demand, a ladder of small steps above
+    the market fills all at once when the big order comes; being undercut below it didn't matter.
   - To learn: how far and how fast cascades go, and where they stop (back to the pre-squeeze
     floor?). Hourly snapshots can't see a 15-minute cascade; read the ladders before/after
     (number of sellers near the floor, posted units) and compare with the owner's notes.
