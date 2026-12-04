@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:04:47Z",
+ "updated": "2026-12-04T02:04:50Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 500055,
-   "cash": 49117,
-   "ret": -0.4999,
-   "realized": -469916,
-   "closed": 88,
-   "win_rate": 0.318,
+   "equity": 529933,
+   "cash": 41770,
+   "ret": -0.4701,
+   "realized": -452759,
+   "closed": 89,
+   "win_rate": 0.326,
    "positions": [
     {
      "item": "Large Radiant Shard",
@@ -26,7 +26,7 @@
     },
     {
      "item": "Elixir of Fortitude",
-     "qty": 11,
+     "qty": 10,
      "entry": 2774,
      "now": 3500,
      "since": "2026-12-03T20:04:39Z",
@@ -36,11 +36,11 @@
     },
     {
      "item": "Red Dragonscale",
-     "qty": 19,
+     "qty": 18,
      "entry": 1915,
-     "now": 1644,
+     "now": 1642,
      "since": "2026-12-03T20:04:39Z",
-     "ret": -0.1844,
+     "ret": -0.1854,
      "reason": "Entered Squeeze",
      "selling": true
     },
@@ -55,12 +55,12 @@
      "selling": false
     },
     {
-     "item": "Superior Mana Potion",
-     "qty": 20,
-     "entry": 7034,
-     "now": 6897,
-     "since": "2026-12-04T00:04:47Z",
-     "ret": -0.0685,
+     "item": "Dark Iron Ore",
+     "qty": 96,
+     "entry": 1769,
+     "now": 1899,
+     "since": "2026-12-04T02:04:50Z",
+     "ret": 0.0198,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -69,9 +69,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 1541988,
-   "cash": 1169215,
-   "ret": 0.542,
+   "equity": 1556246,
+   "cash": 1122361,
+   "ret": 0.5562,
    "realized": 568727,
    "closed": 53,
    "win_rate": 0.642,
@@ -90,9 +90,9 @@
      "item": "Fel Crystal",
      "qty": 1,
      "entry": 168298,
-     "now": 169900,
+     "now": 172545,
      "since": "2026-12-03T12:04:36Z",
-     "ret": -0.041,
+     "ret": -0.026,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -110,9 +110,19 @@
      "item": "Elixir of the Whale",
      "qty": 2,
      "entry": 16695,
-     "now": 16368,
+     "now": 24944,
      "since": "2026-12-04T00:04:47Z",
-     "ret": -0.0686,
+     "ret": 0.4194,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
+    },
+    {
+     "item": "Stranglevine",
+     "qty": 36,
+     "entry": 1301,
+     "now": 1237,
+     "since": "2026-12-04T02:04:50Z",
+     "ret": -0.0967,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -121,16 +131,16 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 2368726,
-   "cash": 1620451,
-   "ret": 1.3687,
-   "realized": 1367944,
+   "equity": 2361033,
+   "cash": 1621326,
+   "ret": 1.361,
+   "realized": 1367595,
    "closed": 43,
    "win_rate": 0.628,
    "positions": [
     {
      "item": "Runn Tum Tuber Surprise",
-     "qty": 29,
+     "qty": 28,
      "entry": 1224,
      "now": 999,
      "since": "2026-11-30T19:26:17Z",
@@ -142,9 +152,9 @@
      "item": "Thorium Bar",
      "qty": 103,
      "entry": 1930,
-     "now": 1900,
+     "now": 1899,
      "since": "2026-12-02T00:04:47Z",
-     "ret": -0.0648,
+     "ret": -0.0653,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -152,9 +162,9 @@
      "item": "Thorium Ore",
      "qty": 117,
      "entry": 1707,
-     "now": 1700,
+     "now": 1605,
      "since": "2026-12-02T06:04:57Z",
-     "ret": -0.0539,
+     "ret": -0.1068,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -172,9 +182,9 @@
      "item": "Stranglevine",
      "qty": 123,
      "entry": 1020,
-     "now": 1211,
+     "now": 1237,
      "since": "2026-12-03T22:04:41Z",
-     "ret": 0.1279,
+     "ret": 0.1521,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -193,9 +203,9 @@
   {
    "name": "Raid prep",
    "desc": "Buys a fixed basket of raid consumables early, then sells it in the days before the event (config.json bot_events).",
-   "equity": 1405241,
+   "equity": 1390574,
    "cash": 240498,
-   "ret": 0.4052,
+   "ret": 0.3906,
    "realized": 0,
    "closed": 0,
    "win_rate": null,
@@ -204,9 +214,9 @@
      "item": "Elixir of the Mongoose",
      "qty": 16,
      "entry": 6936,
-     "now": 9740,
+     "now": 9500,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.3341,
+     "ret": 0.3012,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -224,9 +234,9 @@
      "item": "Major Mana Potion",
      "qty": 12,
      "entry": 9078,
-     "now": 16989,
+     "now": 16250,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.7779,
+     "ret": 0.7005,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -244,9 +254,9 @@
      "item": "Mightfish Steak",
      "qty": 65,
      "entry": 1712,
-     "now": 1900,
+     "now": 2055,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.0543,
+     "ret": 0.1403,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -264,9 +274,9 @@
      "item": "Greater Arcane Elixir",
      "qty": 12,
      "entry": 8976,
-     "now": 15995,
+     "now": 15592,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.6929,
+     "ret": 0.6502,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -274,9 +284,9 @@
      "item": "Limited Invulnerability Potion",
      "qty": 5,
      "entry": 6528,
-     "now": 9594,
+     "now": 8000,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.3962,
+     "ret": 0.1642,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     }
@@ -285,23 +295,13 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1116681,
-   "cash": 586335,
-   "ret": 0.1167,
-   "realized": 185418,
-   "closed": 9,
-   "win_rate": 0.556,
+   "equity": 1110411,
+   "cash": 757715,
+   "ret": 0.1104,
+   "realized": 170894,
+   "closed": 10,
+   "win_rate": 0.5,
    "positions": [
-    {
-     "item": "Enchanted Leather",
-     "qty": 11,
-     "entry": 16900,
-     "now": 17000,
-     "since": "2026-12-02T01:04:54Z",
-     "ret": -0.0444,
-     "reason": "Random pick",
-     "selling": false
-    },
     {
      "item": "Greater Fire Protection Potion",
      "qty": 17,
@@ -339,15 +339,15 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 211,
-   "scored24": 175,
-   "hit24": 0.371,
-   "miss24": 0.451,
-   "avg24": 0.008,
-   "scored72": 116,
-   "hit72": 0.552,
-   "miss72": 0.397,
-   "avg72": 0.1369
+   "signals": 213,
+   "scored24": 176,
+   "hit24": 0.369,
+   "miss24": 0.449,
+   "avg24": 0.0079,
+   "scored72": 120,
+   "hit72": 0.55,
+   "miss72": 0.4,
+   "avg72": 0.1381
   },
   {
    "state": "Sellers backing off",
@@ -357,36 +357,36 @@
    "hit24": 0.543,
    "miss24": 0.353,
    "avg24": 0.1688,
-   "scored72": 79,
-   "hit72": 0.646,
-   "miss72": 0.329,
-   "avg72": 0.1695
+   "scored72": 80,
+   "hit72": 0.65,
+   "miss72": 0.325,
+   "avg72": 0.1683
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 176,
-   "scored24": 155,
-   "hit24": 0.329,
-   "miss24": 0.503,
-   "avg24": 0.1994,
-   "scored72": 104,
-   "hit72": 0.25,
-   "miss72": 0.654,
-   "avg72": 0.1523
+   "scored24": 157,
+   "hit24": 0.325,
+   "miss24": 0.51,
+   "avg24": 0.1986,
+   "scored72": 106,
+   "hit72": 0.264,
+   "miss72": 0.642,
+   "avg72": 0.1471
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 279,
-   "scored24": 244,
-   "hit24": 0.512,
-   "miss24": 0.352,
-   "avg24": -0.0252,
-   "scored72": 151,
-   "hit72": 0.43,
-   "miss72": 0.457,
-   "avg72": 0.014
+   "signals": 281,
+   "scored24": 246,
+   "hit24": 0.508,
+   "miss24": 0.358,
+   "avg24": -0.0241,
+   "scored72": 155,
+   "hit72": 0.432,
+   "miss72": 0.458,
+   "avg72": 0.0138
   }
  ],
  "baseline": {
@@ -396,6 +396,50 @@
   "avg": 0.0709
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-04T02:04:50Z",
+   "item": "Flask of Supreme Power",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 288400,
+   "qty": 21,
+   "usual_q": 67,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-04T02:04:50Z",
+   "item": "Dream Dust",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1649,
+   "qty": 7337,
+   "usual_q": 3898,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-04T02:04:50Z",
+   "item": "Dark Iron Ore",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1899,
+   "qty": 967,
+   "usual_q": 1859,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-04T02:04:50Z",
+   "item": "Gromsblood",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 4343,
+   "qty": 2659,
+   "usual_q": 1597,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-04T01:04:47Z",
    "item": "Dense Dynamite",
@@ -789,50 +833,6 @@
    "p0": 1107,
    "qty": 812,
    "usual_q": 786,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-03T15:04:37Z",
-   "item": "Ironweb Spider Silk",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 12593,
-   "qty": 1381,
-   "usual_q": 850,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-03T14:04:35Z",
-   "item": "Lesser Mana Oil",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1099,
-   "qty": 346,
-   "usual_q": 275,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-03T14:04:35Z",
-   "item": "Dark Iron Bar",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 17596,
-   "qty": 177,
-   "usual_q": 328,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-03T14:04:35Z",
-   "item": "Azerothian Diamond",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 11400,
-   "qty": 59,
-   "usual_q": 225,
    "r24": null,
    "res24": ""
   }
