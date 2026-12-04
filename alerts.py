@@ -8,6 +8,8 @@ where something NEW happens, so an hourly check never repeats itself:
   - "lifted"  the depth floor is >= 2x its median over the previous 24h, and wasn't at the snapshot before
               (same idea as Squeeze watch "Lifted": someone bought out the cheap end)
   - "2x"      selling at the floor after the 5% cut is >= 2x the owner's average cost, and wasn't before
+  - "target"  a buy target in data/journal/targets.json was hit: the depth floor dropped to or below the
+              owner's price and wasn't at the snapshot before (works for items the owner doesn't hold)
 Each alert has the floor, listed units, bought/posted that hour, and the gold if sold at the floor.
 Squeezes usually unwind within hours (Black Pearl 80s -> 22s in 20 min; Sages 1g 50s -> 97s in 5 h).
 """
@@ -37,7 +39,11 @@ def main():
     at = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv else None
     trades = json.load(open(os.path.join(DATA, "journal", "trades.json")))["trades"]
     held = {t["item"]: t for t in trades if t.get("status") == "Open" and t.get("units")}
-    rows = {n: [] for n in held}
+    try:
+        targets = {x["item"]: x for x in json.load(open(os.path.join(DATA, "journal", "targets.json")))["targets"]}
+    except Exception:
+        targets = {}
+    rows = {n: [] for n in list(held) + list(targets)}
     for f in sorted(glob.glob(os.path.join(DATA, "prices", "*.csv")) + glob.glob(os.path.join(DATA, "prices-bg", "*.csv"))):
         with open(f, newline="") as fh:
             for r in csv.DictReader(fh):
@@ -59,6 +65,13 @@ def main():
             w = [fl(r) for r in R[:i] if ti - 86400 <= ts(r["ts"]) < ti]
             return statistics.median(w) if len(w) >= 6 else None
 
+        tg = targets.get(name)
+        if tg and fl(last) <= tg["at_or_below"] < fl(prev):
+            alerts.append({"item": name, "kinds": ["target"], "snapshot": last["ts"], "floor": fl(last), "floor_text": money(fl(last)),
+                           "target_text": money(tg["at_or_below"]), "why": tg.get("why"), "listed": int(last["qty"]),
+                           "auctions": int(last["listings"]), "bought_hour": last.get("est_sold") or None, "posted_hour": last.get("posted") or None})
+        if name not in held:
+            continue
         t = held[name]
         cost = t["avg_cost"]
         b_now, b_prev = base_at(len(R) - 1), base_at(len(R) - 2)
