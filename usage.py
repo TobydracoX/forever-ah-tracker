@@ -33,8 +33,9 @@ CONSUMABLE = {
     "Engineering": {"Explosives", "Consumable Devices", "Ammunition"},
     "Enchanting": {"Wizard Oils"},
     "Blacksmithing": {"Weapon Stones"},
-    "Leatherworking": {"Armor Kits"},
 }
+# Armor kits are NOT used up: they stay on the gear piece until it's replaced (owner, 4 Dec), so their
+# demand is once per piece (more when raid loot replaces gear), not every raid night.
 INTERMEDIATE = {"Reagents", "Parts"}
 
 # Owner: be careful around items used heavily to LEVEL professions. That demand is bursty (a wave of
