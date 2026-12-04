@@ -248,6 +248,11 @@ mechanics** plus **upcoming events**:
   sell/buy windows around it.
 Then give a concrete price recommendation (a price to buy at or under, or to list at)
 justified by those mechanics.
+**Be decisive (owner, 4 Dec):** "you're decent at spotting items, but you hesitate so much on the buy
+signals… I should have bought the things" (missed Powerful Mojo at ~1g 9s; it hit 1g 69s within ~2h).
+When asked about a buy, lead with a clear call: **Buy / Buy small / Wait / Skip**, with a size in gold and
+an entry price, then the risks in one or two lines. Still mechanics-based (no "it's going up" calls), but
+don't bury the answer under caveats.
 When the owner asks about an item, cover these, using this repo's data first:
 1. **What it is and where it comes from** (herb/ore/drop/crafted; zone or level range; gatherer skill).
 2. **How many recipes use it** and in which professions, from `data/reagent_uses.json`
@@ -505,3 +510,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-02: Holding alerts (`alerts.py`) + hourly scheduled task that messages the owner when something they hold gets lifted or doubles (owner missed the Sages squeeze at 9pm).
 - 2026-12-02: Trade log: open positions can carry partial `sells` (units, amount before cut, net, profit) and `realized`; units drop, realized counts in the top tiles. Owner sold 4 Sages for 3g 56s.
 - 2026-12-04: Armor kits no longer count as used-up consumables in usage scores / item info (owner: they're permanent on the gear piece, demand is once per piece).
+- 2026-12-04: Owner rule: give a clear Buy / Buy small / Wait / Skip call with size and entry price; keep caveats short.
