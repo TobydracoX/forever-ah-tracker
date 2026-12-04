@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:04:43Z",
+ "updated": "2026-12-04T23:04:44Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 535806,
-   "cash": 55583,
-   "ret": -0.4642,
-   "realized": -428038,
+   "equity": 583340,
+   "cash": 161047,
+   "ret": -0.4167,
+   "realized": -382223,
    "closed": 99,
    "win_rate": 0.343,
    "positions": [
@@ -36,13 +36,13 @@
     },
     {
      "item": "Limited Invulnerability Potion",
-     "qty": 6,
+     "qty": 1,
      "entry": 9277,
      "now": 9053,
      "since": "2026-12-04T12:04:35Z",
      "ret": -0.0729,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Imbued Vial",
@@ -56,13 +56,13 @@
     },
     {
      "item": "Wizard Oil",
-     "qty": 30,
+     "qty": 28,
      "entry": 6630,
-     "now": 6345,
+     "now": 6237,
      "since": "2026-12-04T19:04:40Z",
-     "ret": -0.0908,
+     "ret": -0.1063,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Frost Oil",
@@ -79,10 +79,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 1685429,
-   "cash": 1214445,
-   "ret": 0.6854,
-   "realized": 688860,
+   "equity": 1686622,
+   "cash": 1221832,
+   "ret": 0.6866,
+   "realized": 689719,
    "closed": 61,
    "win_rate": 0.672,
    "positions": [
@@ -100,15 +100,15 @@
      "item": "Frilled Lichen",
      "qty": 27,
      "entry": 4034,
-     "now": 4000,
+     "now": 4048,
      "since": "2026-12-04T09:04:39Z",
-     "ret": -0.058,
+     "ret": -0.0467,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
     {
      "item": "Truesilver Bar",
-     "qty": 66,
+     "qty": 62,
      "entry": 1632,
      "now": 2044,
      "since": "2026-12-04T14:04:36Z",
@@ -140,9 +140,9 @@
      "item": "Warbear Leather",
      "qty": 36,
      "entry": 1074,
-     "now": 1053,
+     "now": 1063,
      "since": "2026-12-04T21:04:43Z",
-     "ret": -0.0686,
+     "ret": -0.0597,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 2665477,
+   "equity": 2666560,
    "cash": 2026945,
-   "ret": 1.6655,
+   "ret": 1.6666,
    "realized": 1710899,
    "closed": 53,
    "win_rate": 0.604,
@@ -162,9 +162,9 @@
      "item": "Thorium Bar",
      "qty": 103,
      "entry": 1930,
-     "now": 1803,
+     "now": 1796,
      "since": "2026-12-02T00:04:47Z",
-     "ret": -0.1125,
+     "ret": -0.116,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +192,9 @@
      "item": "Perfect Deviate Scale",
      "qty": 33,
      "entry": 1326,
-     "now": 1300,
+     "now": 1295,
      "since": "2026-12-04T17:04:37Z",
-     "ret": -0.0686,
+     "ret": -0.0722,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Heavy Scorpid Scale",
      "qty": 135,
      "entry": 1472,
-     "now": 1520,
+     "now": 1535,
      "since": "2026-12-04T17:04:37Z",
-     "ret": -0.019,
+     "ret": -0.0093,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -223,9 +223,9 @@
   {
    "name": "Raid prep",
    "desc": "Buys a fixed basket of raid consumables early, then sells it in the days before the event (config.json bot_events).",
-   "equity": 1354598,
+   "equity": 1328258,
    "cash": 240498,
-   "ret": 0.3546,
+   "ret": 0.3283,
    "realized": 0,
    "closed": 0,
    "win_rate": null,
@@ -234,9 +234,9 @@
      "item": "Elixir of the Mongoose",
      "qty": 16,
      "entry": 6936,
-     "now": 8444,
+     "now": 8399,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.1565,
+     "ret": 0.1504,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -254,9 +254,9 @@
      "item": "Major Mana Potion",
      "qty": 12,
      "entry": 9078,
-     "now": 12593,
+     "now": 12755,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.3178,
+     "ret": 0.3348,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -264,9 +264,9 @@
      "item": "Mighty Rage Potion",
      "qty": 14,
      "entry": 7617,
-     "now": 13918,
+     "now": 13911,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.7359,
+     "ret": 0.735,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -284,9 +284,9 @@
      "item": "Greater Fire Protection Potion",
      "qty": 14,
      "entry": 8007,
-     "now": 16500,
+     "now": 14998,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.9577,
+     "ret": 0.7795,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -294,9 +294,9 @@
      "item": "Greater Arcane Elixir",
      "qty": 12,
      "entry": 8976,
-     "now": 15000,
+     "now": 14348,
      "since": "2026-11-27T21:26:23Z",
-     "ret": 0.5876,
+     "ret": 0.5186,
      "reason": "Raid prep basket: First raids (Dec 9)",
      "selling": false
     },
@@ -315,9 +315,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1198634,
+   "equity": 1200748,
    "cash": 831168,
-   "ret": 0.1986,
+   "ret": 0.2007,
    "realized": 171273,
    "closed": 12,
    "win_rate": 0.5,
@@ -336,9 +336,9 @@
      "item": "Sungrass",
      "qty": 89,
      "entry": 1720,
-     "now": 1663,
+     "now": 1688,
      "since": "2026-12-04T19:04:40Z",
-     "ret": -0.0815,
+     "ret": -0.0677,
      "reason": "Random pick",
      "selling": false
     },
@@ -360,14 +360,14 @@
    "state": "Squeeze",
    "expect": "up",
    "signals": 255,
-   "scored24": 206,
-   "hit24": 0.398,
+   "scored24": 208,
+   "hit24": 0.399,
    "miss24": 0.447,
    "avg24": 0.0174,
-   "scored72": 143,
-   "hit72": 0.552,
-   "miss72": 0.406,
-   "avg72": 0.1289
+   "scored72": 145,
+   "hit72": 0.559,
+   "miss72": 0.4,
+   "avg72": 0.1308
   },
   {
    "state": "Sellers backing off",
@@ -385,11 +385,11 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 192,
-   "scored24": 174,
-   "hit24": 0.322,
-   "miss24": 0.5,
-   "avg24": 0.1984,
+   "signals": 193,
+   "scored24": 175,
+   "hit24": 0.32,
+   "miss24": 0.503,
+   "avg24": 0.1979,
    "scored72": 127,
    "hit72": 0.283,
    "miss72": 0.606,
@@ -398,15 +398,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 319,
-   "scored24": 276,
-   "hit24": 0.518,
-   "miss24": 0.355,
-   "avg24": -0.0213,
-   "scored72": 194,
+   "signals": 320,
+   "scored24": 277,
+   "hit24": 0.52,
+   "miss24": 0.354,
+   "avg24": -0.0219,
+   "scored72": 196,
    "hit72": 0.418,
    "miss72": 0.469,
-   "avg72": 0.0241
+   "avg72": 0.0216
   }
  ],
  "baseline": {
@@ -416,6 +416,28 @@
   "avg": 0.0709
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-04T23:04:44Z",
+   "item": "Major Healing Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 2500,
+   "qty": 1513,
+   "usual_q": 935,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-04T23:04:44Z",
+   "item": "Mightfish Steak",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1800,
+   "qty": 304,
+   "usual_q": 477,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-04T22:04:43Z",
    "item": "Greater Fire Protection Potion",
@@ -831,28 +853,6 @@
    "p0": 3348,
    "qty": 306,
    "usual_q": 262,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-04T13:04:35Z",
-   "item": "Dense Dynamite",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 2416,
-   "qty": 85,
-   "usual_q": 234,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-04T12:04:35Z",
-   "item": "Limited Invulnerability Potion",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 9096,
-   "qty": 64,
-   "usual_q": 149,
    "r24": null,
    "res24": ""
   }
