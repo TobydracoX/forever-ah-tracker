@@ -13,6 +13,8 @@ Mail "Incoming Amount" matches the listed prices, so it's treated as the sale pr
 | Elixir of the Mongoose | 78s 67c (5 @ 74s + 10 @ 81s, 17:22) | Raid prep hold | 15 (in for 11g 80s) |
 | Major Mana Potion (owner said "major mana") | 1g 15s 00c | Raid prep hold | 5 (in for 5g 75s) |
 | Red Dragonscale (4 Dec 11:28) | ≈16s 65c (25 @ ≈16s est. + 9 @ 16s 44c + 6 @ 19s 67c) | Thin-market squeeze flip | 3 left; whole ladder of 37 sold 4 Dec ~14–15:00 Halifax for 12g 44s 64c (≈ +5g 66s after cut) |
+| Globe of Water (6 Dec 15:15) | 4s 49c | Thin-market squeeze flip | 21 (in for 94s 29c) |
+| Powerful Mojo (6 Dec 15:15) | 36s 99c | Value buy (below usual) | 10 (in for 3g 69s 90c); will add lower |
 | ~~Perfect Deviate Scale~~ | ≈11s | Thin-market squeeze flip | closed 2 Dec ~10:49 at break-even |
 
 ---
