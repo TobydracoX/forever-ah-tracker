@@ -549,4 +549,5 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-06: Owner confirmed transmutes share one ~2-day cooldown; Undeath to Water recipe is 159g.
 - 2026-12-06: Fix: `brain.run()` crashed every snapshot from 5 Dec 00:23Z (KeyError: Dragonbreath Chili, a baseline item that left the brain universe), so bots, test bots, Watchlist setups and Squeeze watch froze ~42h. `score_baseline` now skips items no longer in the series; caught up locally.
 - 2026-12-06: Owner bought 21 Globe of Water @ 4s 49c and 10 Powerful Mojo @ 36s 99c (Trade log, open); Mojo buy target lowered to 33s.
-\n- 2026-12-06: Added 'Market notes 4–6 Dec' (pending listings, laddering logic, Mojo/Globe plans, profession cost scans, Sungrass, food lesson).\n
+
+- 2026-12-06: Added 'Market notes 4–6 Dec' (pending listings, laddering logic, Mojo/Globe plans, profession cost scans, Sungrass, food lesson).
