@@ -527,3 +527,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-04: Owner rule: market scans are tables of items to look at, no buy/sell calls unless asked; alerts are facts only.
 - 2026-12-06: Owner profile: level ~47, dropped Skinning for Alchemy; logged alchemy margin scan.
 - 2026-12-06: Owner confirmed transmutes share one ~2-day cooldown; Undeath to Water recipe is 159g.
+- 2026-12-06: Fix: `brain.run()` crashed every snapshot from 5 Dec 00:23Z (KeyError: Dragonbreath Chili, a baseline item that left the brain universe), so bots, test bots, Watchlist setups and Squeeze watch froze ~42h. `score_baseline` now skips items no longer in the series; caught up locally.

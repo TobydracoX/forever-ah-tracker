@@ -1,369 +1,369 @@
 {
- "generated": "2026-12-01T08:21:11Z",
+ "generated": "2026-12-06T19:12:34Z",
  "window": [
   "2026-11-27T18:26:17Z",
-  "2026-12-01T07:26:21Z"
+  "2026-12-06T18:04:48Z"
  ],
- "snapshots": 86,
+ "snapshots": 215,
  "simulations": 1964,
  "start_gold": 25.0,
  "market_drift": {
-  "median": 0.0867,
-  "mean": 0.0766,
+  "median": 0.3278,
+  "mean": 0.4103,
   "items": 26
  },
  "random": {
-  "median": 0.007,
-  "p90": 0.0608,
-  "min": -0.0913,
-  "max": 0.2258
+  "median": 0.047,
+  "p90": 0.2062,
+  "min": -0.1621,
+  "max": 0.618
  },
  "families": {
   "bottom": {
    "variants": 432,
-   "median_ret": 0.0161,
-   "share_profitable": 0.569,
-   "share_beats_random90": 0.38,
-   "best": "bottom [s=0.7, shrink=False, hold=False] exit +8%, stop -12%, max 3d"
+   "median_ret": -0.0109,
+   "share_profitable": 0.481,
+   "share_beats_random90": 0.382,
+   "best": "bottom [s=0.5, shrink=False, hold=False] exit +8%, stop -12%, max 3d"
   },
   "chain": {
    "variants": 32,
-   "median_ret": 0.0,
-   "share_profitable": 0.469,
-   "share_beats_random90": 0.25,
-   "best": "chain [n=1, v=1.05] exit +10%, stop -10%, max 3d"
+   "median_ret": 0.032,
+   "share_profitable": 0.5,
+   "share_beats_random90": 0.219,
+   "best": "chain [n=1, v=1.05] exit +15%, stop -12%, max 5d"
   },
   "confluence": {
    "variants": 16,
-   "median_ret": 0.4243,
+   "median_ret": 0.777,
    "share_profitable": 1.0,
    "share_beats_random90": 1.0,
-   "best": "confluence [n=2] exit +15% or trailing -6%, stop -12%, max 4d"
+   "best": "confluence [n=3] exit +15% or trailing -6%, stop -12%, max 4d"
   },
   "dip": {
    "variants": 360,
-   "median_ret": 0.4221,
-   "share_profitable": 1.0,
-   "share_beats_random90": 1.0,
-   "best": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d"
+   "median_ret": 0.5443,
+   "share_profitable": 0.997,
+   "share_beats_random90": 0.936,
+   "best": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d"
   },
   "drain": {
    "variants": 870,
-   "median_ret": 0.1702,
-   "share_profitable": 0.945,
-   "share_beats_random90": 0.871,
-   "best": "drain [q=0.8, grow=1.0, wall=3, v=1.05] exit +10%, stop -10%, max 3d"
+   "median_ret": 0.3289,
+   "share_profitable": 0.987,
+   "share_beats_random90": 0.733,
+   "best": "drain [q=0.7, grow=0.9, wall=6, v=1.05] exit +10%, stop -10%, max 3d"
   },
   "lowsupply": {
    "variants": 48,
-   "median_ret": 0.2695,
-   "share_profitable": 0.979,
-   "share_beats_random90": 0.938,
-   "best": "lowsupply [d=0.4, q=1.0, s=0.4] exit +10%, stop -10%, max 3d"
+   "median_ret": 0.4285,
+   "share_profitable": 1.0,
+   "share_beats_random90": 0.875,
+   "best": "lowsupply [d=0.15, q=0.8, s=0.6] exit +10%, stop -10%, max 3d"
   },
   "nightowl": {
    "variants": 24,
-   "median_ret": 0.0203,
+   "median_ret": 0.2353,
    "share_profitable": 1.0,
-   "share_beats_random90": 0.25,
-   "best": "nightowl [f=0.92, r=0.04] exit +15%, stop -10%, max 2d"
+   "share_beats_random90": 0.542,
+   "best": "nightowl [f=0.97, r=0.04] exit +15%, stop -10%, max 2d"
   },
   "surge": {
    "variants": 48,
-   "median_ret": 0.1686,
+   "median_ret": 0.5363,
    "share_profitable": 1.0,
-   "share_beats_random90": 0.896,
-   "best": "surge [k=1.3, q=0.9] exit +12%, stop -10%, max 3d"
+   "share_beats_random90": 0.958,
+   "best": "surge [k=1.3, q=0.9] exit +8%, stop -10%, max 3d"
   },
   "wallbreak": {
    "variants": 96,
-   "median_ret": 0.1709,
+   "median_ret": 0.2349,
    "share_profitable": 0.969,
-   "share_beats_random90": 0.844,
-   "best": "wallbreak [wall=2, rising=False, v=1.05] exit +6%, stop -8%, max 2d"
+   "share_beats_random90": 0.562,
+   "best": "wallbreak [wall=1, rising=False, v=1.0] exit +10%, stop -8%, max 2d"
   }
  },
  "universes": {
   "all": {
-   "median_ret": 0.1815,
-   "share_profitable": 0.886
+   "median_ret": 0.4289,
+   "share_profitable": 0.907
   },
   "nolevelling": {
-   "median_ret": 0.158,
+   "median_ret": 0.3514,
    "share_profitable": 0.85
   },
   "usage60": {
-   "median_ret": 0.1595,
-   "share_profitable": 0.845
+   "median_ret": 0.2923,
+   "share_profitable": 0.857
   },
   "raidchain": {
-   "median_ret": 0.2001,
-   "share_profitable": 0.879
+   "median_ret": 0.2757,
+   "share_profitable": 0.833
   }
  },
  "sensitivity": {
   "bottom": {
    "s": {
-    "0.5": 0.0649,
-    "0.6": 0.0162,
-    "0.7": -0.0109
+    "0.5": 0.1285,
+    "0.6": -0.0577,
+    "0.7": -0.0199
    },
    "shrink": {
-    "true": 0.0124,
-    "false": 0.0269
+    "true": -0.034,
+    "false": 0.0043
    },
    "hold": {
-    "true": -0.0566,
-    "false": 0.1354
+    "true": -0.1512,
+    "false": 0.4529
    },
    "universe": {
-    "\"all\"": 0.0123,
-    "\"nolevelling\"": 0.0161,
-    "\"usage60\"": 0.0115,
-    "\"raidchain\"": 0.0594
+    "\"all\"": -0.0149,
+    "\"nolevelling\"": 0.0067,
+    "\"usage60\"": 0.0181,
+    "\"raidchain\"": -0.0999
    },
    "usage_tilt": {
-    "false": 0.0161
+    "false": -0.0109
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.08, \"target\": 0.08}": -0.0114,
-    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.08}": -0.0114,
-    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.08}": 0.0146,
-    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.08}": 0.0146,
+    "{\"hold\": 3, \"stop\": 0.08, \"target\": 0.08}": 0.003,
+    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.08}": 0.0092,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.08}": 0.0624,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.08}": 0.0236,
     "{\"hold\": 3, \"stop\": 0.08, \"target\": 0.12}": 0.0328,
-    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.12}": 0.0328,
-    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.12}": 0.0763,
-    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.12}": 0.0763,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": -0.0528,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": -0.1152,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": -0.0586,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": -0.1444,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.0335,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": -0.1217
+    "{\"hold\": 5, \"stop\": 0.08, \"target\": 0.12}": 0.0732,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.12}": 0.1205,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.12}": 0.1371,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": -0.1471,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": -0.2414,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": -0.1113,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": -0.223,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": -0.0621,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": -0.1653
    }
   },
   "chain": {
    "n": {
-    "1": 0.0615,
-    "2": -0.056
+    "1": 0.1708,
+    "2": -0.1006
    },
    "v": {
-    "1.0": 0.0,
-    "1.05": 0.016
+    "1.0": 0.0325,
+    "1.05": 0.0276
    },
    "universe": {
-    "\"all\"": -0.0192,
-    "\"nolevelling\"": -0.0254,
-    "\"usage60\"": -0.0192,
-    "\"raidchain\"": 0.046
+    "\"all\"": 0.012,
+    "\"nolevelling\"": 0.0075,
+    "\"usage60\"": 0.012,
+    "\"raidchain\"": 0.0943
    },
    "usage_tilt": {
-    "false": 0.0
+    "false": 0.032
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.0046,
-    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.15}": 0.0
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.032,
+    "{\"hold\": 5, \"stop\": 0.12, \"target\": 0.15}": 0.0543
    }
   },
   "confluence": {
    "n": {
-    "2": 0.3548,
-    "3": 0.4778
+    "2": 0.7589,
+    "3": 0.8216
    },
    "universe": {
-    "\"all\"": 0.2968,
-    "\"nolevelling\"": 0.3993,
-    "\"usage60\"": 0.4063,
-    "\"raidchain\"": 0.53
+    "\"all\"": 0.6213,
+    "\"nolevelling\"": 0.7016,
+    "\"usage60\"": 0.5935,
+    "\"raidchain\"": 1.0324
    },
    "usage_tilt": {
-    "false": 0.4243
+    "false": 0.777
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.4394,
-    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15, \"trail\": 0.06}": 0.3973
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.8521,
+    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15, \"trail\": 0.06}": 0.5635
    }
   },
   "dip": {
    "z": {
-    "-1.5": 0.4702,
-    "-2.0": 0.3864,
-    "-2.5": 0.4052
+    "-1.5": 0.5332,
+    "-2.0": 0.5117,
+    "-2.5": 0.7101
    },
    "confirm": {
-    "true": 0.3947,
-    "false": 0.4349
+    "true": 0.593,
+    "false": 0.5248
    },
    "demand": {
-    "0.6": 0.4319,
-    "0.8": 0.4052
+    "0.6": 0.5692,
+    "0.8": 0.5364
    },
    "universe": {
-    "\"all\"": 0.4194,
-    "\"nolevelling\"": 0.4265,
-    "\"usage60\"": 0.4194,
-    "\"raidchain\"": 0.4264
+    "\"all\"": 0.7115,
+    "\"nolevelling\"": 0.705,
+    "\"usage60\"": 0.3165,
+    "\"raidchain\"": 0.4154
    },
    "usage_tilt": {
-    "false": 0.4221,
-    "true": 0.4194
+    "false": 0.4857,
+    "true": 0.7
    },
    "exit": {
-    "{\"hold\": 2, \"stop\": 0.08, \"target\": \"vwap\"}": 0.4194,
-    "{\"hold\": 4, \"stop\": 0.08, \"target\": \"vwap\"}": 0.4668,
-    "{\"hold\": 2, \"stop\": 0.15, \"target\": \"vwap\"}": 0.4194,
-    "{\"hold\": 4, \"stop\": 0.15, \"target\": \"vwap\"}": 0.4668,
-    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.1}": 0.2328,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.3634,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.3367,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.3582,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.3335,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.355,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.3335
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": \"vwap\"}": 0.6423,
+    "{\"hold\": 4, \"stop\": 0.08, \"target\": \"vwap\"}": 0.6685,
+    "{\"hold\": 2, \"stop\": 0.15, \"target\": \"vwap\"}": 0.6895,
+    "{\"hold\": 4, \"stop\": 0.15, \"target\": \"vwap\"}": 0.6722,
+    "{\"hold\": 3, \"stop\": 0.12, \"target\": 0.1}": 0.339,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.5162,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.5022,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.6091,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.4224,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.6738,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.4801
    }
   },
   "drain": {
    "q": {
-    "0.6": 0.1748,
-    "0.7": 0.1526,
-    "0.8": 0.1637
+    "0.6": 0.2349,
+    "0.7": 0.3451,
+    "0.8": 0.4004
    },
    "grow": {
-    "0.9": 0.2059,
-    "1.0": 0.1913,
-    "1.2": 0.0742
+    "0.9": 0.4079,
+    "1.0": 0.3808,
+    "1.2": 0.2174
    },
    "wall": {
-    "3": 0.1447,
-    "6": 0.1739,
-    "12": 0.1875
+    "3": 0.3342,
+    "6": 0.3392,
+    "12": 0.3123
    },
    "v": {
-    "1.0": 0.1691,
-    "1.05": 0.1738
+    "1.0": 0.3026,
+    "1.05": 0.3519
    },
    "universe": {
-    "\"all\"": 0.1743,
-    "\"nolevelling\"": 0.1687,
-    "\"usage60\"": 0.1743,
-    "\"raidchain\"": 0.149
+    "\"all\"": 0.3894,
+    "\"nolevelling\"": 0.3498,
+    "\"usage60\"": 0.3106,
+    "\"raidchain\"": 0.2208
    },
    "usage_tilt": {
-    "false": 0.1687,
-    "true": 0.1748
+    "false": 0.3106,
+    "true": 0.4095
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": \"refill\"}": 0.1743,
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.1321,
-    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15}": 0.1784,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.1906,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.1848,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.206,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.1909,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.2355,
-    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.2284
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": \"refill\"}": 0.3275,
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.3031,
+    "{\"hold\": 4, \"stop\": 0.12, \"target\": 0.15}": 0.3337,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.04}": 0.4398,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.04}": 0.3193,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.07}": 0.3565,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.07}": 0.3186,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.2, \"trail\": 0.1}": 0.3887,
+    "{\"hold\": 5, \"stop\": 0.1, \"target\": 0.3, \"trail\": 0.1}": 0.4155
    }
   },
   "lowsupply": {
    "d": {
-    "0.15": 0.2801,
-    "0.25": 0.2925,
-    "0.4": 0.2413
+    "0.15": 0.4346,
+    "0.25": 0.4821,
+    "0.4": 0.3372
    },
    "q": {
-    "0.8": 0.2242,
-    "1.0": 0.3834
+    "0.8": 0.4051,
+    "1.0": 0.4346
    },
    "s": {
-    "0.4": 0.2634,
-    "0.6": 0.2735
+    "0.4": 0.3859,
+    "0.6": 0.4508
    },
    "universe": {
-    "\"all\"": 0.2763,
-    "\"nolevelling\"": 0.2822,
-    "\"usage60\"": 0.2549,
-    "\"raidchain\"": 0.3317
+    "\"all\"": 0.3859,
+    "\"nolevelling\"": 0.4855,
+    "\"usage60\"": 0.2994,
+    "\"raidchain\"": 0.7642
    },
    "usage_tilt": {
-    "false": 0.2695
+    "false": 0.4285
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.2695
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.1}": 0.4285
    }
   },
   "nightowl": {
    "f": {
-    "0.97": 0.0203,
-    "0.95": 0.0203,
-    "0.92": 0.0203
+    "0.97": 0.2793,
+    "0.95": 0.19,
+    "0.92": 0.1566
    },
    "r": {
-    "0.04": 0.0203,
-    "0.07": 0.0203
+    "0.04": 0.2215,
+    "0.07": 0.2376
    },
    "universe": {
-    "\"all\"": 0.0203,
-    "\"nolevelling\"": 0.0203,
-    "\"usage60\"": 0.0203,
-    "\"raidchain\"": 0.2153
+    "\"all\"": 0.1852,
+    "\"nolevelling\"": 0.1852,
+    "\"usage60\"": 0.1927,
+    "\"raidchain\"": 0.51
    },
    "usage_tilt": {
-    "false": 0.0203
+    "false": 0.2353
    },
    "exit": {
-    "{\"hold\": 2, \"stop\": 0.1, \"target\": 0.15}": 0.0203
+    "{\"hold\": 2, \"stop\": 0.1, \"target\": 0.15}": 0.2353
    }
   },
   "surge": {
    "k": {
-    "1.3": 0.2301,
-    "1.6": 0.1361,
-    "2.0": 0.1699
+    "1.3": 0.6648,
+    "1.6": 0.5441,
+    "2.0": 0.4362
    },
    "q": {
-    "1.0": 0.2008,
-    "0.9": 0.1361
+    "1.0": 0.5671,
+    "0.9": 0.4242
    },
    "universe": {
-    "\"all\"": 0.1075,
-    "\"nolevelling\"": 0.1327,
-    "\"usage60\"": 0.195,
-    "\"raidchain\"": 0.1941
+    "\"all\"": 0.5897,
+    "\"nolevelling\"": 0.5419,
+    "\"usage60\"": 0.4001,
+    "\"raidchain\"": 0.5364
    },
    "usage_tilt": {
-    "false": 0.1686
+    "false": 0.5363
    },
    "exit": {
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.08}": 0.1543,
-    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.12}": 0.1893
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.08}": 0.5342,
+    "{\"hold\": 3, \"stop\": 0.1, \"target\": 0.12}": 0.5364
    }
   },
   "wallbreak": {
    "wall": {
-    "1": 0.1538,
-    "2": 0.1605,
-    "4": 0.1769
+    "1": 0.2264,
+    "2": 0.2358,
+    "4": 0.2329
    },
    "rising": {
-    "true": 0.1293,
-    "false": 0.1755
+    "true": 0.2341,
+    "false": 0.2463
    },
    "v": {
-    "1.0": 0.2032,
-    "1.05": 0.1281
+    "1.0": 0.2746,
+    "1.05": 0.1821
    },
    "universe": {
-    "\"all\"": 0.1345,
-    "\"nolevelling\"": 0.1281,
-    "\"usage60\"": 0.1245,
-    "\"raidchain\"": 0.3151
+    "\"all\"": 0.2162,
+    "\"nolevelling\"": 0.1745,
+    "\"usage60\"": 0.178,
+    "\"raidchain\"": 0.4178
    },
    "usage_tilt": {
-    "false": 0.1709
+    "false": 0.2349
    },
    "exit": {
-    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.06}": 0.2061,
-    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.1}": 0.1356
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.06}": 0.207,
+    "{\"hold\": 2, \"stop\": 0.08, \"target\": 0.1}": 0.2485
    }
   }
  },
@@ -376,164 +376,755 @@
     "demand": 0.8
    },
    "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.4593,
+   "ret_h1": 0.5326,
+   "ret_h2": 0.6046,
+   "max_dd": -0.3502,
+   "trades": 36,
+   "win_rate": 0.611,
+   "avg_trade": 0.1849,
+   "profit_factor": 4.91,
+   "open_end": 4,
+   "cash_end_share": 0.355,
+   "beats_random90": true,
+   "robust": 0.5326
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": false,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=False, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.3529,
+   "ret_h1": 0.5425,
+   "ret_h2": 0.5254,
+   "max_dd": -0.2947,
+   "trades": 34,
+   "win_rate": 0.618,
+   "avg_trade": 0.257,
+   "profit_factor": 6.12,
+   "open_end": 5,
+   "cash_end_share": 0.159,
+   "beats_random90": true,
+   "robust": 0.5254
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": false,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=False, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 1.251,
+   "ret_h1": 0.5425,
+   "ret_h2": 0.4593,
+   "max_dd": -0.3009,
+   "trades": 31,
+   "win_rate": 0.645,
+   "avg_trade": 0.2696,
+   "profit_factor": 7.53,
+   "open_end": 5,
+   "cash_end_share": 0.147,
+   "beats_random90": true,
+   "robust": 0.4593
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": false,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": 0.2,
+    "stop": 0.1,
+    "hold": 5,
+    "trail": 0.1
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=False, demand=0.6] exit +20% or trailing -10%, stop -10%, max 5d",
+   "ret": 1.3362,
+   "ret_h1": 0.6066,
+   "ret_h2": 0.4541,
+   "max_dd": -0.1326,
+   "trades": 33,
+   "win_rate": 0.667,
+   "avg_trade": 0.2118,
+   "profit_factor": 6.18,
+   "open_end": 5,
+   "cash_end_share": 0.194,
+   "beats_random90": true,
+   "robust": 0.4541
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.0504,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.4508,
+   "max_dd": -0.1185,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1912,
+   "profit_factor": 3.74,
+   "open_end": 3,
+   "cash_end_share": 0.306,
+   "beats_random90": true,
+   "robust": 0.4133
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.0504,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.4508,
+   "max_dd": -0.1185,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1912,
+   "profit_factor": 3.74,
+   "open_end": 3,
+   "cash_end_share": 0.306,
+   "beats_random90": true,
+   "robust": 0.4133
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.0504,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.4508,
+   "max_dd": -0.1185,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1912,
+   "profit_factor": 3.74,
+   "open_end": 3,
+   "cash_end_share": 0.306,
+   "beats_random90": true,
+   "robust": 0.4133
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.0504,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.4508,
+   "max_dd": -0.1185,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1912,
+   "profit_factor": 3.74,
+   "open_end": 3,
+   "cash_end_share": 0.306,
+   "beats_random90": true,
+   "robust": 0.4133
+  },
+  {
+   "family": "drain",
+   "params": {
+    "q": 0.7,
+    "grow": 0.9,
+    "wall": 6,
+    "v": 1.05
+   },
+   "exit": {
     "target": 0.1,
-    "stop": 0.12,
+    "stop": 0.1,
     "hold": 3
    },
    "universe": "all",
    "usage_tilt": true,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
-   "ret": 0.563,
-   "ret_h1": 0.254,
-   "ret_h2": 0.2465,
-   "max_dd": -0.2449,
-   "trades": 19,
-   "win_rate": 0.737,
-   "avg_trade": 0.1257,
-   "profit_factor": 5.35,
+   "label": "drain [q=0.7, grow=0.9, wall=6, v=1.05] exit +10%, stop -10%, max 3d",
+   "ret": 1.0258,
+   "ret_h1": 0.4366,
+   "ret_h2": 0.4101,
+   "max_dd": -0.3473,
+   "trades": 57,
+   "win_rate": 0.667,
+   "avg_trade": 0.222,
+   "profit_factor": 6.63,
    "open_end": 6,
-   "cash_end_share": 0.208,
+   "cash_end_share": 0.18,
    "beats_random90": true,
-   "robust": 0.2465
+   "robust": 0.4101
   },
   {
-   "family": "wallbreak",
+   "family": "dip",
    "params": {
-    "wall": 2,
-    "rising": false,
-    "v": 1.05
+    "z": -1.5,
+    "confirm": true,
+    "demand": 0.6
    },
    "exit": {
-    "target": 0.06,
+    "target": "vwap",
     "stop": 0.08,
-    "hold": 2
+    "hold": 4
    },
-   "universe": "raidchain",
+   "universe": "nolevelling",
    "usage_tilt": false,
-   "label": "wallbreak [wall=2, rising=False, v=1.05] exit +6%, stop -8%, max 2d",
-   "ret": 0.5287,
-   "ret_h1": 0.2272,
-   "ret_h2": 0.2456,
-   "max_dd": -0.0989,
-   "trades": 40,
-   "win_rate": 0.75,
-   "avg_trade": 0.1267,
-   "profit_factor": 7.51,
-   "open_end": 6,
-   "cash_end_share": 0.282,
+   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 1.1307,
+   "ret_h1": 0.5211,
+   "ret_h2": 0.4008,
+   "max_dd": -0.2682,
+   "trades": 31,
+   "win_rate": 0.613,
+   "avg_trade": 0.2241,
+   "profit_factor": 6.27,
+   "open_end": 5,
+   "cash_end_share": 0.26,
    "beats_random90": true,
-   "robust": 0.2272
+   "robust": 0.4008
   },
   {
-   "family": "wallbreak",
+   "family": "dip",
    "params": {
-    "wall": 2,
-    "rising": false,
-    "v": 1.0
+    "z": -1.5,
+    "confirm": false,
+    "demand": 0.6
    },
    "exit": {
-    "target": 0.06,
-    "stop": 0.08,
-    "hold": 2
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
    },
-   "universe": "raidchain",
+   "universe": "nolevelling",
    "usage_tilt": false,
-   "label": "wallbreak [wall=2, rising=False, v=1.0] exit +6%, stop -8%, max 2d",
-   "ret": 0.6504,
-   "ret_h1": 0.2247,
-   "ret_h2": 0.3475,
-   "max_dd": -0.0658,
-   "trades": 45,
-   "win_rate": 0.756,
-   "avg_trade": 0.1475,
-   "profit_factor": 8.22,
-   "open_end": 6,
-   "cash_end_share": 0.412,
-   "beats_random90": true,
-   "robust": 0.2247
-  },
-  {
-   "family": "wallbreak",
-   "params": {
-    "wall": 2,
-    "rising": true,
-    "v": 1.0
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.08,
-    "hold": 2
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "wallbreak [wall=2, rising=True, v=1.0] exit +10%, stop -8%, max 2d",
-   "ret": 0.572,
-   "ret_h1": 0.2919,
-   "ret_h2": 0.2169,
-   "max_dd": -0.0737,
-   "trades": 30,
-   "win_rate": 0.867,
-   "avg_trade": 0.2699,
-   "profit_factor": 21.74,
-   "open_end": 3,
-   "cash_end_share": 0.543,
-   "beats_random90": true,
-   "robust": 0.2169
-  },
-  {
-   "family": "confluence",
-   "params": {
-    "n": 2
-   },
-   "exit": {
-    "target": 0.15,
-    "stop": 0.12,
-    "hold": 4,
-    "trail": 0.06
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "confluence [n=2] exit +15% or trailing -6%, stop -12%, max 4d",
-   "ret": 0.6651,
-   "ret_h1": 0.3881,
-   "ret_h2": 0.1996,
-   "max_dd": -0.11,
-   "trades": 28,
-   "win_rate": 0.857,
-   "avg_trade": 0.2696,
-   "profit_factor": 13.8,
-   "open_end": 6,
-   "cash_end_share": 0.261,
-   "beats_random90": true,
-   "robust": 0.1996
-  },
-  {
-   "family": "wallbreak",
-   "params": {
-    "wall": 2,
-    "rising": false,
-    "v": 1.0
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.08,
-    "hold": 2
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "wallbreak [wall=2, rising=False, v=1.0] exit +10%, stop -8%, max 2d",
-   "ret": 0.4251,
-   "ret_h1": 0.2015,
-   "ret_h2": 0.1861,
-   "max_dd": -0.0578,
+   "label": "dip [z=-1.5, confirm=False, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 1.1673,
+   "ret_h1": 0.5495,
+   "ret_h2": 0.3987,
+   "max_dd": -0.3023,
    "trades": 34,
-   "win_rate": 0.824,
-   "avg_trade": 0.1494,
-   "profit_factor": 12.3,
-   "open_end": 6,
-   "cash_end_share": 0.342,
+   "win_rate": 0.618,
+   "avg_trade": 0.2687,
+   "profit_factor": 7.18,
+   "open_end": 4,
+   "cash_end_share": 0.298,
    "beats_random90": true,
-   "robust": 0.1861
+   "robust": 0.3987
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -1.5,
+    "confirm": false,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 2
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-1.5, confirm=False, demand=0.6] exit back to 7d avg, stop -15%, max 2d",
+   "ret": 0.9495,
+   "ret_h1": 0.397,
+   "ret_h2": 0.3955,
+   "max_dd": -0.241,
+   "trades": 39,
+   "win_rate": 0.462,
+   "avg_trade": 0.1592,
+   "profit_factor": 3.63,
+   "open_end": 5,
+   "cash_end_share": 0.26,
+   "beats_random90": true,
+   "robust": 0.3955
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9253,
+   "ret_h1": 0.3899,
+   "ret_h2": 0.3852,
+   "max_dd": -0.0909,
+   "trades": 18,
+   "win_rate": 0.444,
+   "avg_trade": 0.1727,
+   "profit_factor": 3.1,
+   "open_end": 2,
+   "cash_end_share": 0.484,
+   "beats_random90": true,
+   "robust": 0.3852
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9253,
+   "ret_h1": 0.3899,
+   "ret_h2": 0.3852,
+   "max_dd": -0.0909,
+   "trades": 18,
+   "win_rate": 0.444,
+   "avg_trade": 0.1727,
+   "profit_factor": 3.1,
+   "open_end": 2,
+   "cash_end_share": 0.484,
+   "beats_random90": true,
+   "robust": 0.3852
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.9907,
+   "ret_h1": 0.4373,
+   "ret_h2": 0.3851,
+   "max_dd": -0.144,
+   "trades": 17,
+   "win_rate": 0.529,
+   "avg_trade": 0.205,
+   "profit_factor": 3.63,
+   "open_end": 3,
+   "cash_end_share": 0.297,
+   "beats_random90": true,
+   "robust": 0.3851
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 4
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
+   "ret": 0.9907,
+   "ret_h1": 0.4373,
+   "ret_h2": 0.3851,
+   "max_dd": -0.144,
+   "trades": 17,
+   "win_rate": 0.529,
+   "avg_trade": 0.205,
+   "profit_factor": 3.63,
+   "open_end": 3,
+   "cash_end_share": 0.297,
+   "beats_random90": true,
+   "robust": 0.3851
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.9566,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.3844,
+   "max_dd": -0.1456,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1808,
+   "profit_factor": 3.25,
+   "open_end": 3,
+   "cash_end_share": 0.273,
+   "beats_random90": true,
+   "robust": 0.3844
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.9566,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.3844,
+   "max_dd": -0.1456,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1808,
+   "profit_factor": 3.25,
+   "open_end": 3,
+   "cash_end_share": 0.273,
+   "beats_random90": true,
+   "robust": 0.3844
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.9566,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.3844,
+   "max_dd": -0.1456,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1808,
+   "profit_factor": 3.25,
+   "open_end": 3,
+   "cash_end_share": 0.273,
+   "beats_random90": true,
+   "robust": 0.3844
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 4
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
+   "ret": 0.9566,
+   "ret_h1": 0.4133,
+   "ret_h2": 0.3844,
+   "max_dd": -0.1456,
+   "trades": 19,
+   "win_rate": 0.579,
+   "avg_trade": 0.1808,
+   "profit_factor": 3.25,
+   "open_end": 3,
+   "cash_end_share": 0.273,
+   "beats_random90": true,
+   "robust": 0.3844
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9434,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.4172,
+   "max_dd": -0.0902,
+   "trades": 20,
+   "win_rate": 0.45,
+   "avg_trade": 0.1576,
+   "profit_factor": 3.07,
+   "open_end": 2,
+   "cash_end_share": 0.489,
+   "beats_random90": true,
+   "robust": 0.3713
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.6
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9434,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.4172,
+   "max_dd": -0.0902,
+   "trades": 20,
+   "win_rate": 0.45,
+   "avg_trade": 0.1576,
+   "profit_factor": 3.07,
+   "open_end": 2,
+   "cash_end_share": 0.489,
+   "beats_random90": true,
+   "robust": 0.3713
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "all",
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9434,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.4172,
+   "max_dd": -0.0902,
+   "trades": 20,
+   "win_rate": 0.45,
+   "avg_trade": 0.1576,
+   "profit_factor": 3.07,
+   "open_end": 2,
+   "cash_end_share": 0.489,
+   "beats_random90": true,
+   "robust": 0.3713
+  },
+  {
+   "family": "dip",
+   "params": {
+    "z": -2.5,
+    "confirm": true,
+    "demand": 0.8
+   },
+   "exit": {
+    "target": "vwap",
+    "stop": 0.08,
+    "hold": 2
+   },
+   "universe": "all",
+   "usage_tilt": true,
+   "label": "dip [z=-2.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 2d",
+   "ret": 0.9434,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.4172,
+   "max_dd": -0.0902,
+   "trades": 20,
+   "win_rate": 0.45,
+   "avg_trade": 0.1576,
+   "profit_factor": 3.07,
+   "open_end": 2,
+   "cash_end_share": 0.489,
+   "beats_random90": true,
+   "robust": 0.3713
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.5,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.12,
+    "hold": 3
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "bottom [s=0.5, shrink=False, hold=False] exit +8%, stop -12%, max 3d",
+   "ret": 0.8915,
+   "ret_h1": 0.3809,
+   "ret_h2": 0.3698,
+   "max_dd": -0.4826,
+   "trades": 59,
+   "win_rate": 0.559,
+   "avg_trade": 0.1233,
+   "profit_factor": 2.93,
+   "open_end": 6,
+   "cash_end_share": 0.219,
+   "beats_random90": true,
+   "robust": 0.3698
+  },
+  {
+   "family": "lowsupply",
+   "params": {
+    "d": 0.15,
+    "q": 0.8,
+    "s": 0.6
+   },
+   "exit": {
+    "target": 0.1,
+    "stop": 0.1,
+    "hold": 3
+   },
+   "universe": "raidchain",
+   "usage_tilt": false,
+   "label": "lowsupply [d=0.15, q=0.8, s=0.6] exit +10%, stop -10%, max 3d",
+   "ret": 0.9032,
+   "ret_h1": 0.3628,
+   "ret_h2": 0.3966,
+   "max_dd": -0.2116,
+   "trades": 36,
+   "win_rate": 0.806,
+   "avg_trade": 0.3609,
+   "profit_factor": 13.24,
+   "open_end": 5,
+   "cash_end_share": 0.45,
+   "beats_random90": true,
+   "robust": 0.3628
+  },
+  {
+   "family": "bottom",
+   "params": {
+    "s": 0.5,
+    "shrink": false,
+    "hold": false
+   },
+   "exit": {
+    "target": 0.08,
+    "stop": 0.12,
+    "hold": 5
+   },
+   "universe": "nolevelling",
+   "usage_tilt": false,
+   "label": "bottom [s=0.5, shrink=False, hold=False] exit +8%, stop -12%, max 5d",
+   "ret": 0.8741,
+   "ret_h1": 0.3809,
+   "ret_h2": 0.3572,
+   "max_dd": -0.4736,
+   "trades": 57,
+   "win_rate": 0.614,
+   "avg_trade": 0.1331,
+   "profit_factor": 3.51,
+   "open_end": 6,
+   "cash_end_share": 0.21,
+   "beats_random90": true,
+   "robust": 0.3572
   },
   {
    "family": "dip",
@@ -550,662 +1141,74 @@
    "universe": "nolevelling",
    "usage_tilt": false,
    "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 2d",
-   "ret": 0.5945,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1791,
-   "max_dd": -0.254,
-   "trades": 12,
-   "win_rate": 0.667,
-   "avg_trade": 0.399,
-   "profit_factor": 16.09,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1791
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 2
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 2d",
-   "ret": 0.5945,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1791,
-   "max_dd": -0.254,
-   "trades": 12,
-   "win_rate": 0.667,
-   "avg_trade": 0.399,
-   "profit_factor": 16.09,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1791
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "usage60",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.596,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1786,
-   "max_dd": -0.1699,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.208,
-   "beats_random90": true,
-   "robust": 0.1786
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 4
-   },
-   "universe": "usage60",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.596,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1786,
-   "max_dd": -0.1699,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.208,
-   "beats_random90": true,
-   "robust": 0.1786
-  },
-  {
-   "family": "lowsupply",
-   "params": {
-    "d": 0.4,
-    "q": 1.0,
-    "s": 0.4
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.1,
-    "hold": 3
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "lowsupply [d=0.4, q=1.0, s=0.4] exit +10%, stop -10%, max 3d",
-   "ret": 0.4738,
-   "ret_h1": 0.2547,
-   "ret_h2": 0.1746,
-   "max_dd": -0.287,
-   "trades": 29,
-   "win_rate": 0.793,
-   "avg_trade": 0.2426,
-   "profit_factor": 6.79,
-   "open_end": 6,
-   "cash_end_share": 0.537,
-   "beats_random90": true,
-   "robust": 0.1746
-  },
-  {
-   "family": "lowsupply",
-   "params": {
-    "d": 0.4,
-    "q": 1.0,
-    "s": 0.6
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.1,
-    "hold": 3
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "lowsupply [d=0.4, q=1.0, s=0.6] exit +10%, stop -10%, max 3d",
-   "ret": 0.4465,
-   "ret_h1": 0.2315,
-   "ret_h2": 0.1746,
-   "max_dd": -0.1476,
-   "trades": 21,
-   "win_rate": 0.81,
-   "avg_trade": 0.209,
-   "profit_factor": 8.47,
-   "open_end": 3,
-   "cash_end_share": 0.434,
-   "beats_random90": true,
-   "robust": 0.1746
-  },
-  {
-   "family": "bottom",
-   "params": {
-    "s": 0.7,
-    "shrink": false,
-    "hold": false
-   },
-   "exit": {
-    "target": 0.08,
-    "stop": 0.12,
-    "hold": 3
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "bottom [s=0.7, shrink=False, hold=False] exit +8%, stop -12%, max 3d",
-   "ret": 0.3903,
-   "ret_h1": 0.1844,
-   "ret_h2": 0.1739,
-   "max_dd": -0.3745,
-   "trades": 19,
-   "win_rate": 0.737,
-   "avg_trade": 0.2049,
-   "profit_factor": 8.94,
-   "open_end": 6,
-   "cash_end_share": 0.348,
-   "beats_random90": true,
-   "robust": 0.1739
-  },
-  {
-   "family": "bottom",
-   "params": {
-    "s": 0.7,
-    "shrink": false,
-    "hold": false
-   },
-   "exit": {
-    "target": 0.08,
-    "stop": 0.12,
-    "hold": 5
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "bottom [s=0.7, shrink=False, hold=False] exit +8%, stop -12%, max 5d",
-   "ret": 0.3903,
-   "ret_h1": 0.1844,
-   "ret_h2": 0.1739,
-   "max_dd": -0.3745,
-   "trades": 19,
-   "win_rate": 0.737,
-   "avg_trade": 0.2049,
-   "profit_factor": 8.94,
-   "open_end": 6,
-   "cash_end_share": 0.348,
-   "beats_random90": true,
-   "robust": 0.1739
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.6
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5857,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1726,
-   "max_dd": -0.2344,
-   "trades": 11,
-   "win_rate": 0.818,
-   "avg_trade": 0.4725,
-   "profit_factor": 40.13,
-   "open_end": 6,
-   "cash_end_share": 0.207,
-   "beats_random90": true,
-   "robust": 0.1726
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.6
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 4
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.5857,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1726,
-   "max_dd": -0.2344,
-   "trades": 11,
-   "win_rate": 0.818,
-   "avg_trade": 0.4725,
-   "profit_factor": 40.13,
-   "open_end": 6,
-   "cash_end_share": 0.207,
-   "beats_random90": true,
-   "robust": 0.1726
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5857,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1726,
-   "max_dd": -0.2344,
-   "trades": 11,
-   "win_rate": 0.818,
-   "avg_trade": 0.4725,
-   "profit_factor": 40.13,
-   "open_end": 6,
-   "cash_end_share": 0.207,
-   "beats_random90": true,
-   "robust": 0.1726
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 4
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.5857,
-   "ret_h1": 0.3522,
-   "ret_h2": 0.1726,
-   "max_dd": -0.2344,
-   "trades": 11,
-   "win_rate": 0.818,
-   "avg_trade": 0.4725,
-   "profit_factor": 40.13,
-   "open_end": 6,
-   "cash_end_share": 0.207,
-   "beats_random90": true,
-   "robust": 0.1726
-  },
-  {
-   "family": "wallbreak",
-   "params": {
-    "wall": 2,
-    "rising": true,
-    "v": 1.05
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.08,
-    "hold": 2
-   },
-   "universe": "raidchain",
-   "usage_tilt": false,
-   "label": "wallbreak [wall=2, rising=True, v=1.05] exit +10%, stop -8%, max 2d",
-   "ret": 0.3759,
-   "ret_h1": 0.1707,
-   "ret_h2": 0.1753,
-   "max_dd": -0.0885,
-   "trades": 32,
-   "win_rate": 0.812,
-   "avg_trade": 0.198,
-   "profit_factor": 8.68,
+   "ret": 0.9597,
+   "ret_h1": 0.4447,
+   "ret_h2": 0.3565,
+   "max_dd": -0.3132,
+   "trades": 37,
+   "win_rate": 0.486,
+   "avg_trade": 0.1345,
+   "profit_factor": 2.85,
    "open_end": 5,
-   "cash_end_share": 0.675,
+   "cash_end_share": 0.327,
    "beats_random90": true,
-   "robust": 0.1707
+   "robust": 0.3565
   },
   {
    "family": "dip",
    "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.12,
-    "hold": 3
-   },
-   "universe": "nolevelling",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
-   "ret": 0.3824,
-   "ret_h1": 0.1672,
-   "ret_h2": 0.1844,
-   "max_dd": -0.2988,
-   "trades": 16,
-   "win_rate": 0.75,
-   "avg_trade": 0.1003,
-   "profit_factor": 3.82,
-   "open_end": 6,
-   "cash_end_share": 0.205,
-   "beats_random90": true,
-   "robust": 0.1672
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
+    "z": -2.5,
     "confirm": true,
     "demand": 0.6
    },
    "exit": {
-    "target": 0.1,
-    "stop": 0.12,
-    "hold": 3
+    "target": "vwap",
+    "stop": 0.15,
+    "hold": 2
    },
    "universe": "all",
-   "usage_tilt": true,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit +10%, stop -12%, max 3d",
-   "ret": 0.4609,
-   "ret_h1": 0.254,
-   "ret_h2": 0.165,
-   "max_dd": -0.2699,
+   "usage_tilt": false,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 2d",
+   "ret": 0.8572,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.3543,
+   "max_dd": -0.1443,
    "trades": 20,
-   "win_rate": 0.7,
-   "avg_trade": 0.1102,
-   "profit_factor": 4.01,
-   "open_end": 6,
-   "cash_end_share": 0.209,
+   "win_rate": 0.45,
+   "avg_trade": 0.1477,
+   "profit_factor": 2.72,
+   "open_end": 2,
+   "cash_end_share": 0.465,
    "beats_random90": true,
-   "robust": 0.165
+   "robust": 0.3543
   },
   {
    "family": "dip",
    "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.12,
-    "hold": 3
-   },
-   "universe": "usage60",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
-   "ret": 0.3902,
-   "ret_h1": 0.1643,
-   "ret_h2": 0.194,
-   "max_dd": -0.2377,
-   "trades": 18,
-   "win_rate": 0.722,
-   "avg_trade": 0.1002,
-   "profit_factor": 3.92,
-   "open_end": 6,
-   "cash_end_share": 0.209,
-   "beats_random90": true,
-   "robust": 0.1643
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": 0.1,
-    "stop": 0.12,
-    "hold": 3
-   },
-   "universe": "all",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit +10%, stop -12%, max 3d",
-   "ret": 0.385,
-   "ret_h1": 0.1643,
-   "ret_h2": 0.1895,
-   "max_dd": -0.2377,
-   "trades": 18,
-   "win_rate": 0.722,
-   "avg_trade": 0.1002,
-   "profit_factor": 3.92,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1643
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.6
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.6
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": true,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
+    "z": -2.5,
     "confirm": true,
     "demand": 0.6
    },
    "exit": {
     "target": "vwap",
     "stop": 0.15,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.6
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 4
+    "hold": 2
    },
    "universe": "all",
    "usage_tilt": true,
-   "label": "dip [z=-1.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
+   "label": "dip [z=-2.5, confirm=True, demand=0.6] exit back to 7d avg, stop -15%, max 2d",
+   "ret": 0.8572,
+   "ret_h1": 0.3713,
+   "ret_h2": 0.3543,
+   "max_dd": -0.1443,
+   "trades": 20,
+   "win_rate": 0.45,
+   "avg_trade": 0.1477,
+   "profit_factor": 2.72,
+   "open_end": 2,
+   "cash_end_share": 0.465,
    "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.08,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": true,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -8%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
-  },
-  {
-   "family": "dip",
-   "params": {
-    "z": -1.5,
-    "confirm": true,
-    "demand": 0.8
-   },
-   "exit": {
-    "target": "vwap",
-    "stop": 0.15,
-    "hold": 4
-   },
-   "universe": "all",
-   "usage_tilt": false,
-   "label": "dip [z=-1.5, confirm=True, demand=0.8] exit back to 7d avg, stop -15%, max 4d",
-   "ret": 0.5747,
-   "ret_h1": 0.3541,
-   "ret_h2": 0.1629,
-   "max_dd": -0.1738,
-   "trades": 12,
-   "win_rate": 0.75,
-   "avg_trade": 0.4281,
-   "profit_factor": 29.03,
-   "open_end": 6,
-   "cash_end_share": 0.206,
-   "beats_random90": true,
-   "robust": 0.1629
+   "robust": 0.3543
   }
  ],
  "baskets": [
@@ -1217,16 +1220,16 @@
     "v": 1.03
    },
    "label": "raid basket size=4 pick by thru buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1242,20 +1245,20 @@
     "v": 1.03
    },
    "label": "raid basket size=4 pick by usage buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1267,16 +1270,16 @@
     "v": 1.03
    },
    "label": "raid basket size=4 pick by both buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1292,16 +1295,16 @@
     "v": 1.03
    },
    "label": "raid basket size=6 pick by thru buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1317,20 +1320,20 @@
     "v": 1.03
    },
    "label": "raid basket size=6 pick by usage buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1342,16 +1345,16 @@
     "v": 1.03
    },
    "label": "raid basket size=6 pick by both buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1367,16 +1370,16 @@
     "v": 1.03
    },
    "label": "raid basket size=8 pick by thru buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1392,20 +1395,20 @@
     "v": 1.03
    },
    "label": "raid basket size=8 pick by usage buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1417,16 +1420,16 @@
     "v": 1.03
    },
    "label": "raid basket size=8 pick by both buy<= 1.03x avg paid",
-   "ret": 0.4101,
-   "ret_h1": 0.0506,
-   "ret_h2": 0.3422,
+   "ret": 0.4478,
+   "ret_h1": 0.5151,
+   "ret_h2": -0.0444,
    "max_dd": -0.5634,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.116,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1442,16 +1445,16 @@
     "v": 1.0
    },
    "label": "raid basket size=4 pick by thru buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1467,20 +1470,20 @@
     "v": 1.0
    },
    "label": "raid basket size=4 pick by usage buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1492,16 +1495,16 @@
     "v": 1.0
    },
    "label": "raid basket size=4 pick by both buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1517,16 +1520,16 @@
     "v": 1.0
    },
    "label": "raid basket size=6 pick by thru buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1542,20 +1545,20 @@
     "v": 1.0
    },
    "label": "raid basket size=6 pick by usage buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1567,16 +1570,16 @@
     "v": 1.0
    },
    "label": "raid basket size=6 pick by both buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1592,16 +1595,16 @@
     "v": 1.0
    },
    "label": "raid basket size=8 pick by thru buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",
@@ -1617,20 +1620,20 @@
     "v": 1.0
    },
    "label": "raid basket size=8 pick by usage buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Major Mana Potion",
-    "Superior Mana Potion",
     "Limited Invulnerability Potion",
+    "Superior Mana Potion",
     "Elixir of the Sages"
    ]
   },
@@ -1642,16 +1645,16 @@
     "v": 1.0
    },
    "label": "raid basket size=8 pick by both buy<= 1.0x avg paid",
-   "ret": 0.4088,
-   "ret_h1": 0.0493,
-   "ret_h2": 0.3426,
+   "ret": 0.4465,
+   "ret_h1": 0.5138,
+   "ret_h2": -0.0444,
    "max_dd": -0.5637,
    "trades": 0,
    "win_rate": null,
    "avg_trade": null,
    "profit_factor": null,
    "open_end": 4,
-   "cash_end_share": 0.119,
+   "cash_end_share": 0.115,
    "basket": [
     "Limited Invulnerability Potion",
     "Superior Mana Potion",

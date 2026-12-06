@@ -1087,6 +1087,8 @@ def score_baseline(base, series, t, agg):
     still = []
     for b in base:
         if t >= b["t"] + 24 * HOUR:
+            if b["item"] not in series:  # item left the brain universe (e.g. now auto-tracked)
+                continue
             p = ref_price(series[b["item"]], b["t"] + 24 * HOUR)
             if p:
                 r = p / b["p0"] - 1
