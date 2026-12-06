@@ -352,6 +352,37 @@ before answering any "what's happening in the market" question.
   30–40 per craft, lumpy demand; Black Pearl = mostly levelling gear + Runed Truesilver Rod;
   Mightfish Steak = stamina raid food, sellers posting ~3× what's bought, supply elastic (fishing).
 
+## Lessons learned (owner's trading playbook, kept up to date)
+What the real trades taught us, so the same reasoning gets applied next time:
+1. **A squeeze needs real buyers underneath.** Black Pearl worked (~1,000 bought/day, many crafters);
+   Perfect Deviate Scale didn't (2 recipes, zero buyers after the lift). Check measured bought/day and
+   recipe count before playing a lift; "gone per day" on untracked items includes cancels.
+2. **Cheap to clear + repeated squeezes = the setup.** Thin books that cost ≤ ~15–20g to lift and have
+   squeezed before (Black Pearl 3× in a week, Globe of Water 3×) are where squeezers act again.
+3. **Sell into the lift, in pieces, fast.** Cascades are quick (pearls: 80s → 22s in ~20 min; Burning
+   Charm unwound over ~14h). Holders who anchor on the peak give it back. When a holding gets lifted, sell
+   part right away (owner on a missed ~2.5× potion spike: "should have sold the rip").
+4. **Buyers read the order book, not history:** mid-cascade units still sell if they look cheap vs the
+   listings above. Small undercuts (1–2s) slow the race; big undercuts invite bigger ones.
+5. **Ladders catch lumpy crafter demand.** Red Dragonscale: the whole ladder cleared at once when a big
+   order came; being undercut below it didn't matter. Steps ~25–30% apart, most units mid-ladder,
+   small lottery on top, keep a reserve.
+6. **After a squeeze, sellers flood and price can overshoot below the pre-squeeze level.** Powerful
+   Mojo: ~1g 9s (4 Dec morning) → 1g 69s → 37–45s on 6 Dec with 1,032 listed (1.7× usual) and 410
+   posted in one hour. Buy the flood in stages, and only add when posted/h falls back to bought/h.
+7. **Don't overbuy thin items.** "I bought way too much" (Deviate Scale): size to what the market
+   buys per day, not to what's listed.
+8. **Be decisive when the mechanics line up** (missed Mojo at 1g 9s on 4 Dec). Hesitating cost more than
+   a small position would have risked.
+9. **Raid consumables: crowding matters.** Niche ones (Sages) were stockpiled less and squeezed;
+   widely held ones (Mongoose: 1,223 listed on 6 Dec vs cost 78s) sit near cost into raid week.
+10. **Profession-levelling mats are wave demand:** it fades as people hit 300 and levellers farm the
+    same mats. Weigh real endgame use.
+11. **Owner prefers not to buy on weekends** (prices feel a touch higher, more competition); bargains
+    showed up Sunday afternoon anyway (Mojo flood), so scan, but expect fewer.
+12. **Data sanity first:** when an item's numbers look wrong (Elixir of Nature Power, Fire Charm
+    history, AH "bugged"), check the tracker and the pipeline (e.g. the 5–6 Dec brain crash) before trusting a signal.
+
 ## Market notes from conversations (4–6 Dec 2026)
 - **Owner's listings not yet confirmed sold** (log when reported): Elixir of the Sages 3 @ 1g 66s 99c and
   4 @ 1g 75s 25c, Major Mana Potion 3 @ 2g 15s 21c (Auctionator, ~5 Dec), plus a ladder for the 15
@@ -551,3 +582,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-06: Owner bought 21 Globe of Water @ 4s 49c and 10 Powerful Mojo @ 36s 99c (Trade log, open); Mojo buy target lowered to 33s.
 
 - 2026-12-06: Added 'Market notes 4–6 Dec' (pending listings, laddering logic, Mojo/Globe plans, profession cost scans, Sungrass, food lesson).
+- 2026-12-06: Added 'Lessons learned' section (owner: keep the logic and what we learn, not just trades).
