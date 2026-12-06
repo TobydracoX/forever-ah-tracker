@@ -352,6 +352,26 @@ before answering any "what's happening in the market" question.
   30–40 per craft, lumpy demand; Black Pearl = mostly levelling gear + Runed Truesilver Rod;
   Mightfish Steak = stamina raid food, sellers posting ~3× what's bought, supply elastic (fishing).
 
+## Market notes from conversations (4–6 Dec 2026)
+- **Owner's listings not yet confirmed sold** (log when reported): Elixir of the Sages 3 @ 1g 66s 99c and
+  4 @ 1g 75s 25c, Major Mana Potion 3 @ 2g 15s 21c (Auctionator, ~5 Dec), plus a ladder for the 15
+  Mongoose. Still owed by owner: how many Sages sold earlier and at what price; whether the last 3 Red
+  Dragonscale sold; the real average of the first 25 Red Dragonscale (logged as ≈16s, estimated).
+- **Laddering logic (explained 4 Dec):** steps ~25–30% apart, small stacks; most units in the middle
+  steps (where real buyers pay), a small lottery stack at the top, keep a reserve to relist after the
+  first fills. Undercuts below the ladder don't matter when a big crafter order clears the book.
+- **Powerful Mojo plan (6 Dec):** owner holds 10 @ 36s 99c. Staged adds: 10 more ≤ 33s (alert set), another
+  10 ≤ 28s only once posted/h drops back to about bought/h. Mojo is a troll drop, so supply is elastic.
+- **Globe of Water (6 Dec):** 21 @ 4s 49c as a squeeze lottery (28 recipes, ~1,670 gone/day, 3 squeezes
+  in 7 days). Plan: ladder above the market and wait.
+- **Alchemy levelling costs (5 Dec ladder walks):** Alchemy 1–300 ≈ 28.6g mats (30–35g all-in); vials from
+  vendors, not the AH. Also priced: Blacksmithing ≈ 93g to 245, Enchanting ≈ 83g plus rods (Arcanite Bar 32.8g).
+  Black Lotus ≈ 13.7g (5 Dec).
+- **Sungrass (6 Dec):** don't buy herbs to craft Greater Fortitude (~53s margin, 466 listed); pick it while
+  questing in Hinterlands/Feralas and craft for skill-ups. Sell raw herbs when they spike instead.
+- **Food lesson (5 Dec):** recommend food by the owner's level (level ~47), never by sorting on price
+  (recommending Roasted Boar Meat was wrong).
+
 ## Bot liquidity rules (owner's requirement, 1 Dec 2026)
 Every simulated bot trade must be one the real market could fill, even though no real
 auctions happen. Apply these to every bot (live and backtest) when strategies are built:
@@ -529,3 +549,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-06: Owner confirmed transmutes share one ~2-day cooldown; Undeath to Water recipe is 159g.
 - 2026-12-06: Fix: `brain.run()` crashed every snapshot from 5 Dec 00:23Z (KeyError: Dragonbreath Chili, a baseline item that left the brain universe), so bots, test bots, Watchlist setups and Squeeze watch froze ~42h. `score_baseline` now skips items no longer in the series; caught up locally.
 - 2026-12-06: Owner bought 21 Globe of Water @ 4s 49c and 10 Powerful Mojo @ 36s 99c (Trade log, open); Mojo buy target lowered to 33s.
+\n- 2026-12-06: Added 'Market notes 4–6 Dec' (pending listings, laddering logic, Mojo/Globe plans, profession cost scans, Sungrass, food lesson).\n
