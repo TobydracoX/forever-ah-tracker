@@ -17,9 +17,11 @@ prices, supply and full order books, and publishes a dashboard.
 - Market tracked: **US · Normal (PvE) ruleset · Alliance** auction house **#111**
 
 ## Owner context
-- Hunter, Alliance, US Normal. Level 40 with the mount (1 Dec). Herbalism 225 + Skinning; had
-  planned Alchemy + Transmute: Arcanite at 275 (recipe 5g, Alchemist Pestlezugg, Gadgetzan) but
-  decided not to rush transmutes before the raids. Limited play time. Interested in raid
+- Hunter, Alliance, US Normal. Level ~47 (6 Dec). Herbalism 225 + Alchemy (dropped Skinning for
+  Alchemy on 6 Dec; may add Enchanting later). Transmute: Arcanite at 275 (recipe 5g, Alchemist
+  Pestlezugg, Gadgetzan). Alchemy margin scan 6 Dec 08:04Z: Arcanite transmute ~+17g/craft,
+  Undeath to Water ~+5.5g, Fire to Earth ~+2.5g (transmutes share one daily cooldown);
+  Titans flask ~+4.8g; volume elixirs only ~0.2-0.5g each (Greater Fortitude, Frost Prot). Limited play time. Interested in raid
   consumables, scarce materials, and supply/volume-based trading.
 - **Trading style (1 Dec):** quick flips and repeat, not holding thin items for multi-gold prices;
   plays squeezes on thin items (Black Pearl, +10g 81s) and holds raid consumables into raid week.
@@ -523,3 +525,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-04: Owner rule: give a clear Buy / Buy small / Wait / Skip call with size and entry price; keep caveats short.
 - 2026-12-04: Buy-target alerts (`data/journal/targets.json`) in `alerts.py` and the hourly alert task.
 - 2026-12-04: Owner rule: market scans are tables of items to look at, no buy/sell calls unless asked; alerts are facts only.
+- 2026-12-06: Owner profile: level ~47, dropped Skinning for Alchemy; logged alchemy margin scan.
