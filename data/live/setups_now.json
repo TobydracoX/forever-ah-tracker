@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-06T19:04:49Z",
+ "updated": "2026-12-06T20:04:50Z",
  "setups": [
   {
    "strategy": "raid_prep",
    "label": "Raid prep holder",
-   "item": "Superior Mana Potion",
+   "item": "Major Mana Potion",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.676,
+   "strength": 0.562,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,266 bought/24h"
+     "2,760 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.2 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -32,40 +32,87 @@
     ],
     [
      "Sellers not piling up: listings at most 5% over usual",
-     true,
-     "98%"
+     false,
+     "150%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "68%"
+     "56%"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "1g 19s vs 1g 26s"
+    ]
+   ],
+   "floor": 11969
+  },
+  {
+   "strategy": "raid_prep",
+   "label": "Raid prep holder",
+   "item": "Superior Mana Potion",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.809,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "1,391 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.0 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.5"
+    ],
+    [
+     "On the raid consumables list",
+     true,
+     ""
+    ],
+    [
+     "Sellers not piling up: listings at most 5% over usual",
+     true,
+     "93%"
+    ],
+    [
+     "Sell-through 30%+",
+     true,
+     "81%"
     ],
     [
      "Price at or under the 7-day average paid",
      false,
-     "68s 0c vs 66s 72c"
+     "77s 84c vs 66s 92c"
     ]
    ],
-   "floor": 6800
+   "floor": 7784
   },
   {
    "strategy": "raid_prep",
    "label": "Raid prep holder",
    "item": "Mighty Rage Potion",
-   "met": 7,
+   "met": 6,
    "total": 7,
-   "full": true,
-   "strength": 0.535,
+   "full": false,
+   "strength": 0.512,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "828 bought/24h"
+     "800 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -85,15 +132,15 @@
     [
      "Sell-through 30%+",
      true,
-     "53%"
+     "51%"
     ],
     [
      "Price at or under the 7-day average paid",
-     true,
-     "1g 14s vs 1g 23s"
+     false,
+     "1g 25s vs 1g 23s"
     ]
    ],
-   "floor": 11450
+   "floor": 12596
   },
   {
    "strategy": "raid_prep",
@@ -102,17 +149,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.815,
+   "strength": 0.835,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "699 bought/24h"
+     "690 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.2 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -127,20 +174,20 @@
     [
      "Sellers not piling up: listings at most 5% over usual",
      true,
-     "62%"
+     "58%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "81%"
+     "84%"
     ],
     [
      "Price at or under the 7-day average paid",
      false,
-     "1g 16s vs 99s 6c"
+     "1g 18s vs 99s 30c"
     ]
    ],
-   "floor": 11600
+   "floor": 11800
   },
   {
    "strategy": "raid_prep",
@@ -149,17 +196,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.583,
+   "strength": 0.537,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,603 bought/24h"
+     "1,515 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.0 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -174,67 +221,20 @@
     [
      "Sellers not piling up: listings at most 5% over usual",
      true,
-     "77%"
+     "73%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "58%"
+     "54%"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "99s 99c vs 1g 10s"
+     "99s 99c vs 1g 11s"
     ]
    ],
    "floor": 9999
-  },
-  {
-   "strategy": "raid_prep",
-   "label": "Raid prep holder",
-   "item": "Greater Stoneshield Potion",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.681,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "1,670 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.0 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.0"
-    ],
-    [
-     "On the raid consumables list",
-     true,
-     ""
-    ],
-    [
-     "Sellers not piling up: listings at most 5% over usual",
-     false,
-     "114%"
-    ],
-    [
-     "Sell-through 30%+",
-     true,
-     "68%"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "29s 99c vs 31s 3c"
-    ]
-   ],
-   "floor": 2999
   },
   {
    "strategy": "raid_prep",
@@ -243,17 +243,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.483,
+   "strength": 0.494,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,905 bought/24h"
+     "3,977 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -273,15 +273,15 @@
     [
      "Sell-through 30%+",
      true,
-     "48%"
+     "49%"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "79s 45c vs 84s 71c"
+     "74s 97c vs 84s 68c"
     ]
    ],
-   "floor": 7945
+   "floor": 7497
   },
   {
    "strategy": "raid_prep",
@@ -290,17 +290,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.622,
+   "strength": 0.694,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "476 bought/24h"
+     "479 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -315,17 +315,17 @@
     [
      "Sellers not piling up: listings at most 5% over usual",
      true,
-     "104%"
+     "91%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "62%"
+     "69%"
     ],
     [
      "Price at or under the 7-day average paid",
      false,
-     "1g 46s vs 1g 30s"
+     "1g 46s vs 1g 31s"
     ]
    ],
    "floor": 14699
@@ -337,17 +337,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.516,
+   "strength": 0.564,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "442 bought/24h"
+     "451 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.4 days"
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -362,20 +362,20 @@
     [
      "Sellers not piling up: listings at most 5% over usual",
      true,
-     "56%"
+     "55%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "52%"
+     "56%"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "60s 75c vs 70s 38c"
+     "60s 78c vs 70s 38c"
     ]
    ],
-   "floor": 6075
+   "floor": 6078
   },
   {
    "strategy": "raid_prep",
@@ -384,12 +384,12 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.48,
+   "strength": 0.501,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "4,315 bought/24h"
+     "4,503 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -409,17 +409,17 @@
     [
      "Sellers not piling up: listings at most 5% over usual",
      true,
-     "99%"
+     "104%"
     ],
     [
      "Sell-through 30%+",
      true,
-     "48%"
+     "50%"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "17s 88c vs 21s 4c"
+     "17s 88c vs 21s 3c"
     ]
    ],
    "floor": 1788
@@ -427,21 +427,115 @@
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Mighty Rage Potion",
-   "met": 7,
+   "item": "Flask of the Titans",
+   "met": 6,
    "total": 7,
-   "full": true,
-   "strength": 0.216,
+   "full": false,
+   "strength": -0.909,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "828 bought/24h"
+     "310 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.4 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.0"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "191%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "310 vs 180"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "4.1 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "28g 0s vs 29g 11s"
+    ]
+   ],
+   "floor": 280000
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Major Mana Potion",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.502,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "2,760 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.2"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "150%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "2,760 vs 2,251"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.1 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "1g 19s vs 1g 26s"
+    ]
+   ],
+   "floor": 11969
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Mighty Rage Potion",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.218,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "800 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -456,20 +550,20 @@
     [
      "Buying at least as strong as the day before",
      true,
-     "828 vs 483"
+     "800 vs 554"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "2.0 h"
+     "2.4 h"
     ],
     [
      "Price at or under the 7-day average paid",
-     true,
-     "1g 14s vs 1g 23s"
+     false,
+     "1g 25s vs 1g 23s"
     ]
    ],
-   "floor": 11450
+   "floor": 12596
   },
   {
    "strategy": "drain_refill",
@@ -478,59 +572,59 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -1.919,
+   "strength": -1.791,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "312 bought/24h"
+     "297 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.4 days"
+     "0.5 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.2"
+     "z +0.0"
     ],
     [
      "Listings 20%+ under usual",
      false,
-     "292%"
+     "279%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "312 vs 173"
+     "297 vs 179"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.5 h"
+     "4.6 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "1g 50s vs 1g 61s"
+     "1g 48s vs 1g 61s"
     ]
    ],
-   "floor": 15098
+   "floor": 14898
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Major Frenzy Potion",
+   "item": "Limited Invulnerability Potion",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.068,
+   "strength": 0.416,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,245 bought/24h"
+     "690 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -540,77 +634,30 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.7"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "107%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "1,245 vs 879"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.2 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "1g 74s vs 1g 93s"
-    ]
-   ],
-   "floor": 17499
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Limited Invulnerability Potion",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.375,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "699 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.2 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
      "z +1.1"
     ],
     [
      "Listings 20%+ under usual",
      true,
-     "62%"
+     "58%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "699 vs 529"
+     "690 vs 561"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "4.3 h"
+     "2.5 h"
     ],
     [
      "Price at or under the 7-day average paid",
      false,
-     "1g 16s vs 99s 6c"
+     "1g 18s vs 99s 30c"
     ]
    ],
-   "floor": 11600
+   "floor": 11800
   },
   {
    "strategy": "drain_refill",
@@ -619,17 +666,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.227,
+   "strength": 0.272,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,603 bought/24h"
+     "1,515 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.0 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -639,22 +686,22 @@
     [
      "Listings 20%+ under usual",
      true,
-     "77%"
+     "73%"
     ],
     [
      "Buying at least as strong as the day before",
      false,
-     "1,603 vs 1,992"
+     "1,515 vs 1,880"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "0.7 h"
+     "0.8 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "99s 99c vs 1g 10s"
+     "99s 99c vs 1g 11s"
     ]
    ],
    "floor": 9999
@@ -666,205 +713,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.35,
+   "strength": 0.366,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "216 bought/24h"
+     "226 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
      "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.2"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "65%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     false,
-     "216 vs 702"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "1.3 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "66s 87c vs 75s 53c"
-    ]
-   ],
-   "floor": 6687
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Greater Stoneshield Potion",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.137,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "1,670 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.0 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.0"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "114%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "1,670 vs 1,481"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.9 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "29s 99c vs 31s 3c"
-    ]
-   ],
-   "floor": 2999
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Elixir of the Sages",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.444,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "442 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.4 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.2"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "56%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "442 vs 392"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     false,
-     "9.2 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "60s 75c vs 70s 38c"
-    ]
-   ],
-   "floor": 6075
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Tender Wolf Steak",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.49,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "5,375 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.0"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "51%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "5,375 vs 4,508"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "1.1 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "3s 90c vs 4s 9c"
-    ]
-   ],
-   "floor": 390
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Wizard Oil",
-   "met": 7,
-   "total": 7,
-   "full": true,
-   "strength": 0.455,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "968 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.6 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -874,39 +733,86 @@
     [
      "Listings 20%+ under usual",
      true,
-     "55%"
+     "63%"
     ],
     [
      "Buying at least as strong as the day before",
-     true,
-     "968 vs 773"
+     false,
+     "226 vs 642"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.4 h"
+     "0.6 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "24s 99c vs 37s 59c"
+     "66s 87c vs 75s 47c"
     ]
    ],
-   "floor": 2499
+   "floor": 6687
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Shadow Oil",
+   "item": "Elixir of the Mongoose",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -1.659,
+   "strength": 0.134,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "6,480 bought/24h"
+     "3,977 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.6"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "87%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "3,977 vs 3,324"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.8 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "74s 97c vs 84s 68c"
+    ]
+   ],
+   "floor": 7497
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Elixir of the Sages",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.447,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "451 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -916,49 +822,49 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.2"
+     "z -0.2"
     ],
     [
      "Listings 20%+ under usual",
-     false,
-     "266%"
+     true,
+     "55%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "6,480 vs 2,736"
+     "451 vs 439"
     ],
     [
      "Cheap wall clears in under 6h",
-     true,
-     "5.4 h"
+     false,
+     "6.1 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "25s 73c vs 25s 87c"
+     "60s 78c vs 70s 38c"
     ]
    ],
-   "floor": 2573
+   "floor": 6078
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Elemental Earth",
+   "item": "Smoked Desert Dumplings",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.089,
+   "strength": -0.043,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,628 bought/24h"
+     "4,503 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -968,39 +874,39 @@
     [
      "Listings 20%+ under usual",
      false,
-     "109%"
+     "104%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "3,628 vs 3,253"
+     "4,503 vs 4,124"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "0.1 h"
+     "2.0 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "35s 0c vs 41s 31c"
+     "17s 88c vs 21s 3c"
     ]
    ],
-   "floor": 3500
+   "floor": 1788
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Essence of Fire",
-   "met": 6,
+   "item": "Wizard Oil",
+   "met": 7,
    "total": 7,
-   "full": false,
-   "strength": -1.034,
+   "full": true,
+   "strength": 0.489,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "2,152 bought/24h"
+     "956 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1010,30 +916,124 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +1.0"
+     "z -0.8"
     ],
     [
      "Listings 20%+ under usual",
-     false,
-     "203%"
+     true,
+     "51%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "2,152 vs 730"
+     "956 vs 788"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "2.1 h"
+     "2.5 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "1g 33s vs 1g 54s"
+     "24s 0c vs 37s 65c"
     ]
    ],
-   "floor": 13303
+   "floor": 2400
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Shadow Oil",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -1.736,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "6,701 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.2"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "274%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "6,701 vs 2,845"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.6 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "24s 26c vs 25s 86c"
+    ]
+   ],
+   "floor": 2426
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Essence of Fire",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -1.187,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "1,943 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.7 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.6"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "219%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "1,943 vs 936"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.2 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "1g 24s vs 1g 54s"
+    ]
+   ],
+   "floor": 12495
   },
   {
    "strategy": "drain_refill",
@@ -1042,12 +1042,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.296,
+   "strength": -0.238,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "708 bought/24h"
+     "705 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1057,30 +1057,30 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.4"
+     "z -0.1"
     ],
     [
      "Listings 20%+ under usual",
      false,
-     "130%"
+     "124%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "708 vs 550"
+     "705 vs 566"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.4 h"
+     "1.7 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "3g 85s vs 3g 99s"
+     "3g 98s vs 3g 99s"
     ]
    ],
-   "floor": 38500
+   "floor": 39890
   },
   {
    "strategy": "drain_refill",
@@ -1089,12 +1089,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.294,
+   "strength": -0.281,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "2,092 bought/24h"
+     "2,115 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1104,77 +1104,30 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.9"
+     "z -1.2"
     ],
     [
      "Listings 20%+ under usual",
      false,
-     "129%"
+     "128%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "2,092 vs 1,397"
+     "2,115 vs 1,420"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "3.1 h"
+     "1.8 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "6g 12s vs 6g 41s"
+     "5g 99s vs 6g 41s"
     ]
    ],
-   "floor": 61287
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Essence of Air",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.374,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "1,032 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.4 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.8"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "137%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "1,032 vs 748"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "3.8 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "1g 98s vs 2g 44s"
-    ]
-   ],
-   "floor": 19896
+   "floor": 59975
   },
   {
    "strategy": "drain_refill",
@@ -1183,153 +1136,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.251,
+   "strength": -0.24,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,797 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.2 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.0"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "125%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "1,797 vs 1,684"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.1 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "23s 74c vs 28s 69c"
-    ]
-   ],
-   "floor": 2374
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Righteous Orb",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.14,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "506 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -2.4"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "114%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "506 vs 505"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "3.1 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "6g 0s vs 8g 20s"
-    ]
-   ],
-   "floor": 60000
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Heart of Fire",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.186,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "2,023 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.4"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "119%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "2,023 vs 2,010"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "1.5 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "87s 90c vs 98s 40c"
-    ]
-   ],
-   "floor": 8790
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Ichor of Undeath",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.556,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "3,695 bought/24h"
+     "1,841 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1343,87 +1155,40 @@
     ],
     [
      "Listings 20%+ under usual",
-     true,
-     "44%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "3,695 vs 3,663"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "5.9 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "4s 0c vs 4s 4c"
-    ]
-   ],
-   "floor": 400
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Illusion Dust",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.355,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "15,683 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      false,
-     "z -1.0"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "64%"
+     "124%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "15,683 vs 15,207"
+     "1,841 vs 1,669"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "0.0 h"
+     "0.3 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "16s 99c vs 17s 20c"
+     "19s 98c vs 28s 44c"
     ]
    ],
-   "floor": 1699
+   "floor": 1998
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Dream Dust",
+   "item": "Heart of Fire",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.359,
+   "strength": -0.102,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "21,715 bought/24h"
+     "2,083 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1433,64 +1198,17 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +1.2"
+     "z -0.3"
     ],
     [
      "Listings 20%+ under usual",
-     true,
-     "64%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "21,715 vs 14,337"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "2.2 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
      false,
-     "18s 49c vs 17s 87c"
-    ]
-   ],
-   "floor": 1849
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Greater Nether Essence",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.208,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "3,821 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.0 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.8"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "79%"
+     "110%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "3,821 vs 2,715"
+     "2,083 vs 1,955"
     ],
     [
      "Cheap wall clears in under 6h",
@@ -1499,25 +1217,72 @@
     ],
     [
      "Price at or under the 7-day average paid",
-     false,
-     "1g 64s vs 1g 59s"
+     true,
+     "94s 75c vs 98s 47c"
     ]
    ],
-   "floor": 16499
+   "floor": 9475
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Small Brilliant Shard",
+   "item": "Illusion Dust",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.208,
+   "strength": 0.37,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "475 bought/24h"
+     "14,704 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.4"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "63%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "14,704 vs 14,853"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "1.1 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "16s 53c vs 17s 14c"
+    ]
+   ],
+   "floor": 1653
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Dream Dust",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.36,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "21,016 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1527,7 +1292,54 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.8"
+     "z +0.7"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "64%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "21,016 vs 13,921"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "3.9 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     false,
+     "18s 47c vs 17s 87c"
+    ]
+   ],
+   "floor": 1847
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Greater Nether Essence",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.215,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "3,556 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.7"
     ],
     [
      "Listings 20%+ under usual",
@@ -1536,21 +1348,68 @@
     ],
     [
      "Buying at least as strong as the day before",
-     false,
-     "475 vs 699"
+     true,
+     "3,556 vs 2,909"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "2.2 h"
+     "2.1 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     false,
+     "1g 63s vs 1g 59s"
+    ]
+   ],
+   "floor": 16335
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Small Brilliant Shard",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.247,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "460 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.4"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "75%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "460 vs 667"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "2.3 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "61s 74c vs 72s 29c"
+     "61s 99c vs 70s 80c"
     ]
    ],
-   "floor": 6174
+   "floor": 6199
   },
   {
    "strategy": "drain_refill",
@@ -1559,17 +1418,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.5,
+   "strength": -0.475,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,909 bought/24h"
+     "3,666 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -1579,25 +1438,72 @@
     [
      "Listings 20%+ under usual",
      false,
-     "150%"
+     "147%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "3,909 vs 2,802"
+     "3,666 vs 3,031"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "3.0 h"
+     "4.5 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "1g 89s vs 1g 94s"
+     "1g 86s vs 1g 94s"
     ]
    ],
-   "floor": 18900
+   "floor": 18645
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Enchanted Thorium Bar",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.291,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "660 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -1.1"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "71%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "660 vs 1,257"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "4.8 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "61s 47c vs 79s 72c"
+    ]
+   ],
+   "floor": 6147
   },
   {
    "strategy": "drain_refill",
@@ -1606,17 +1512,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.329,
+   "strength": 0.305,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "4,421 bought/24h"
+     "4,283 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.2 days"
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -1626,25 +1532,25 @@
     [
      "Listings 20%+ under usual",
      true,
-     "67%"
+     "69%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "4,421 vs 3,772"
+     "4,283 vs 3,781"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "2.6 h"
+     "5.3 h"
     ],
     [
      "Price at or under the 7-day average paid",
      false,
-     "20s 50c vs 18s 46c"
+     "20s 49c vs 18s 47c"
     ]
    ],
-   "floor": 2050
+   "floor": 2049
   },
   {
    "strategy": "drain_refill",
@@ -1653,12 +1559,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.074,
+   "strength": 0.014,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "26,953 bought/24h"
+     "26,196 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1673,39 +1579,39 @@
     [
      "Listings 20%+ under usual",
      false,
-     "107%"
+     "99%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "26,953 vs 19,426"
+     "26,196 vs 20,576"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "0.0 h"
+     "1.0 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "17s 0c vs 17s 38c"
+     "16s 50c vs 17s 37c"
     ]
    ],
-   "floor": 1700
+   "floor": 1650
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Star Ruby",
+   "item": "Truesilver Ore",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.085,
+   "strength": 0.212,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,718 bought/24h"
+     "4,129 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1715,64 +1621,17 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.3"
+     "z +0.8"
     ],
     [
      "Listings 20%+ under usual",
-     false,
-     "108%"
+     true,
+     "79%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "1,718 vs 1,480"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "1.6 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "56s 50c vs 59s 31c"
-    ]
-   ],
-   "floor": 5650
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Large Opal",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.17,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "508 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.9"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "117%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "508 vs 397"
+     "4,129 vs 3,385"
     ],
     [
      "Cheap wall clears in under 6h",
@@ -1781,11 +1640,152 @@
     ],
     [
      "Price at or under the 7-day average paid",
-     true,
-     "72s 33c vs 79s 9c"
+     false,
+     "17s 80c vs 17s 16c"
     ]
    ],
-   "floor": 7233
+   "floor": 1780
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Dark Iron Ore",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.645,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "11,335 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +1.1"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "165%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "11,335 vs 10,534"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.5 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "18s 50c vs 18s 73c"
+    ]
+   ],
+   "floor": 1850
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Star Ruby",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.109,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "1,767 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.3"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "111%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "1,767 vs 1,431"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "2.6 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "54s 40c vs 59s 29c"
+    ]
+   ],
+   "floor": 5440
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Large Opal",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.108,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "515 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.4 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.8"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "111%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "515 vs 293"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "4.9 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "70s 99c vs 79s 12c"
+    ]
+   ],
+   "floor": 7099
   },
   {
    "strategy": "drain_refill",
@@ -1799,7 +1799,7 @@
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "378 bought/24h"
+     "380 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1809,7 +1809,7 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.5"
+     "z -0.8"
     ],
     [
      "Listings 20%+ under usual",
@@ -1819,20 +1819,20 @@
     [
      "Buying at least as strong as the day before",
      true,
-     "378 vs 328"
+     "380 vs 336"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "5.3 h"
+     "5.7 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "1g 10s vs 2g 85s"
+     "1g 8s vs 2g 85s"
     ]
    ],
-   "floor": 11000
+   "floor": 10879
   },
   {
    "strategy": "drain_refill",
@@ -1841,12 +1841,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.097,
+   "strength": -0.07,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "528 bought/24h"
+     "518 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -1856,30 +1856,30 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.8"
+     "z -0.0"
     ],
     [
      "Listings 20%+ under usual",
      false,
-     "110%"
+     "107%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "528 vs 500"
+     "518 vs 513"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.1 h"
+     "0.1 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "4g 65s vs 6g 29s"
+     "4g 63s vs 6g 28s"
     ]
    ],
-   "floor": 46500
+   "floor": 46399
   },
   {
    "strategy": "drain_refill",
@@ -1888,17 +1888,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -1.019,
+   "strength": -0.912,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,597 bought/24h"
+     "1,555 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.4 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -1908,59 +1908,12 @@
     [
      "Listings 20%+ under usual",
      false,
-     "202%"
+     "191%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "1,597 vs 1,254"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "2.0 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "12s 6c vs 13s 78c"
-    ]
-   ],
-   "floor": 1206
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Bolt of Runecloth",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": -0.192,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "10,664 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.4"
-    ],
-    [
-     "Listings 20%+ under usual",
-     false,
-     "119%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "10,664 vs 9,348"
+     "1,555 vs 1,234"
     ],
     [
      "Cheap wall clears in under 6h",
@@ -1970,76 +1923,29 @@
     [
      "Price at or under the 7-day average paid",
      true,
-     "28s 50c vs 29s 11c"
+     "11s 98c vs 13s 79c"
     ]
    ],
-   "floor": 2850
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Mooncloth",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.265,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "414 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.2 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.2"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "73%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     false,
-     "414 vs 512"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.9 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "53g 0s vs 53g 6s"
-    ]
-   ],
-   "floor": 530000
+   "floor": 1198
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
    "item": "Bolt of Mageweave",
-   "met": 6,
+   "met": 7,
    "total": 7,
-   "full": false,
-   "strength": 0.333,
+   "full": true,
+   "strength": 0.323,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "7,454 bought/24h"
+     "7,650 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -2049,25 +1955,25 @@
     [
      "Listings 20%+ under usual",
      true,
-     "67%"
+     "68%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "7,454 vs 7,420"
+     "7,650 vs 7,187"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.3 h"
+     "0.4 h"
     ],
     [
      "Price at or under the 7-day average paid",
-     false,
-     "34s 89c vs 30s 12c"
+     true,
+     "29s 75c vs 30s 16c"
     ]
    ],
-   "floor": 3489
+   "floor": 2975
   },
   {
    "strategy": "drain_refill",
@@ -2076,12 +1982,59 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.072,
+   "strength": 0.025,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "4,967 bought/24h"
+     "4,724 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.0"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "97%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "4,724 vs 4,659"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "3.7 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "72s 80c vs 74s 35c"
+    ]
+   ],
+   "floor": 7280
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Black Dragonscale",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.784,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "3,632 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2091,96 +2044,49 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.1"
+     "z -2.4"
     ],
     [
      "Listings 20%+ under usual",
      false,
-     "93%"
+     "178%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "4,967 vs 4,573"
+     "3,632 vs 3,117"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "4.0 h"
+     "0.5 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "72s 80c vs 74s 26c"
+     "39s 98c vs 63s 31c"
     ]
    ],
-   "floor": 7280
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Blue Dragonscale",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.573,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "679 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.4 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     false,
-     "z +1.5"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "43%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "679 vs 364"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "3.2 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "10s 31c vs 10s 77c"
-    ]
-   ],
-   "floor": 1031
+   "floor": 3998
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
    "item": "Perfect Deviate Scale",
-   "met": 7,
+   "met": 6,
    "total": 7,
-   "full": true,
-   "strength": 0.219,
+   "full": false,
+   "strength": 0.22,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "803 bought/24h"
+     "851 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.5 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -2195,20 +2101,20 @@
     [
      "Buying at least as strong as the day before",
      true,
-     "803 vs 590"
+     "851 vs 569"
     ],
     [
      "Cheap wall clears in under 6h",
-     true,
-     "0.6 h"
+     false,
+     "9.4 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "13s 75c vs 19s 55c"
+     "16s 99c vs 19s 52c"
     ]
    ],
-   "floor": 1375
+   "floor": 1699
   },
   {
    "strategy": "drain_refill",
@@ -2217,7 +2123,7 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.226,
+   "strength": 0.214,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
@@ -2237,7 +2143,7 @@
     [
      "Listings 20%+ under usual",
      true,
-     "77%"
+     "79%"
     ],
     [
      "Buying at least as strong as the day before",
@@ -2264,17 +2170,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.529,
+   "strength": 0.559,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      false,
-     "146 bought/24h"
+     "153 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.2 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -2284,22 +2190,22 @@
     [
      "Listings 20%+ under usual",
      true,
-     "47%"
+     "44%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "146 vs 11"
+     "153 vs 11"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "3.5 h"
+     "2.4 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "9c vs 22c"
+     "9c vs 21c"
     ]
    ],
    "floor": 9
@@ -2311,12 +2217,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.514,
+   "strength": 0.593,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      false,
-     "569 bought/24h"
+     "598 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2331,22 +2237,22 @@
     [
      "Listings 20%+ under usual",
      true,
-     "49%"
+     "41%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "569 vs 233"
+     "598 vs 236"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.6 h"
+     "0.8 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "30c vs 1s 54c"
+     "30c vs 1s 52c"
     ]
    ],
    "floor": 30
@@ -2358,37 +2264,37 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.725,
+   "strength": 0.718,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "131 bought/24h"
+     "125 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -1.2"
+     "z -0.8"
     ],
     [
      "Listings 20%+ under usual",
      true,
-     "27%"
+     "28%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "131 vs 101"
+     "125 vs 105"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "1.6 h"
+     "5.0 h"
     ],
     [
      "Price at or under the 7-day average paid",
@@ -2405,17 +2311,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.439,
+   "strength": 0.423,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "104 bought/24h"
+     "94 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.8 days"
+     "0.6 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -2425,17 +2331,17 @@
     [
      "Listings 20%+ under usual",
      true,
-     "56%"
+     "58%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "104 vs 66"
+     "94 vs 74"
     ],
     [
      "Cheap wall clears in under 6h",
      false,
-     "18.5 h"
+     "15.3 h"
     ],
     [
      "Price at or under the 7-day average paid",
@@ -2448,204 +2354,16 @@
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Thorium Bar",
-   "met": 7,
-   "total": 7,
-   "full": true,
-   "strength": 0.286,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "24,455 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.2"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "71%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "24,455 vs 24,315"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.8 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "19s 0c vs 19s 52c"
-    ]
-   ],
-   "floor": 1900
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Viridian Dye",
+   "item": "Lesser Frenzy Potion",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.254,
+   "strength": 0.645,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "4,118 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.4 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -1.2"
-    ],
-    [
-     "Listings 20%+ under usual",
      false,
-     "125%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "4,118 vs 2,957"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "0.3 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "31s 0c vs 41s 13c"
-    ]
-   ],
-   "floor": 3100
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Magenta Dye",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.376,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "2,069 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.2 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.6"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "62%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     true,
-     "2,069 vs 1,250"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "3.6 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     false,
-     "29s 0c vs 26s 53c"
-    ]
-   ],
-   "floor": 2900
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Plaguebloom",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.319,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "9,131 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -0.3"
-    ],
-    [
-     "Listings 20%+ under usual",
-     true,
-     "68%"
-    ],
-    [
-     "Buying at least as strong as the day before",
-     false,
-     "9,131 vs 9,277"
-    ],
-    [
-     "Cheap wall clears in under 6h",
-     true,
-     "2.6 h"
-    ],
-    [
-     "Price at or under the 7-day average paid",
-     true,
-     "19s 98c vs 23s 36c"
-    ]
-   ],
-   "floor": 1998
-  },
-  {
-   "strategy": "drain_refill",
-   "label": "Drain & refill",
-   "item": "Icecap",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.147,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "6,876 bought/24h"
+     "167 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2659,26 +2377,308 @@
     ],
     [
      "Listings 20%+ under usual",
-     false,
-     "85%"
+     true,
+     "35%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "6,876 vs 4,366"
+     "167 vs 126"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "2.4 h"
+     "4.6 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "15s 33c vs 16s 92c"
+     "6s 75c vs 6s 83c"
     ]
    ],
-   "floor": 1533
+   "floor": 675
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Thorium Bar",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.295,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "23,717 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.3"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "71%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "23,717 vs 24,515"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "4.4 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "18s 50c vs 19s 51c"
+    ]
+   ],
+   "floor": 1850
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Viridian Dye",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.302,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "4,164 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.5 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -1.4"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "130%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "4,164 vs 2,952"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "2.6 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "31s 0c vs 40s 98c"
+    ]
+   ],
+   "floor": 3100
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Magenta Dye",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.359,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "2,081 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.5"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "64%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "2,081 vs 1,330"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.8 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     false,
+     "27s 78c vs 26s 56c"
+    ]
+   ],
+   "floor": 2778
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Plaguebloom",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.315,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "8,954 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.7"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "68%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "8,954 vs 9,328"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "1.7 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "18s 43c vs 23s 37c"
+    ]
+   ],
+   "floor": 1843
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Icecap",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.16,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "6,810 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.1"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "84%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "6,810 vs 4,541"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.7 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "14s 75c vs 16s 92c"
+    ]
+   ],
+   "floor": 1475
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Demonsage",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.014,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "3,578 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.9 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.7"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "99%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "3,578 vs 1,817"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "1.0 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "35s 0c vs 41s 24c"
+    ]
+   ],
+   "floor": 3500
   },
   {
    "strategy": "drain_refill",
@@ -2687,12 +2687,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.174,
+   "strength": -0.215,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "989 bought/24h"
+     "1,105 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2707,39 +2707,39 @@
     [
      "Listings 20%+ under usual",
      false,
-     "117%"
+     "121%"
     ],
     [
      "Buying at least as strong as the day before",
      true,
-     "989 vs 935"
+     "1,105 vs 931"
     ],
     [
      "Cheap wall clears in under 6h",
      true,
-     "3.2 h"
+     "0.6 h"
     ],
     [
      "Price at or under the 7-day average paid",
      true,
-     "40s 0c vs 55s 53c"
+     "37s 0c vs 55s 18c"
     ]
    ],
-   "floor": 4000
+   "floor": 3700
   },
   {
    "strategy": "drain_refill",
    "label": "Drain & refill",
-   "item": "Rosecap",
+   "item": "Death Lotus",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.256,
+   "strength": -0.545,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "2,322 bought/24h"
+     "677 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2749,17 +2749,17 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.3"
+     "z -0.3"
     ],
     [
      "Listings 20%+ under usual",
-     true,
-     "74%"
+     false,
+     "155%"
     ],
     [
      "Buying at least as strong as the day before",
-     false,
-     "2,322 vs 3,770"
+     true,
+     "677 vs 592"
     ],
     [
      "Cheap wall clears in under 6h",
@@ -2769,10 +2769,151 @@
     [
      "Price at or under the 7-day average paid",
      true,
-     "12s 89c vs 14s 0c"
+     "8g 25s vs 8g 84s"
     ]
    ],
-   "floor": 1289
+   "floor": 82500
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Rosecap",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.259,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "2,341 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.6 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.2"
+    ],
+    [
+     "Listings 20%+ under usual",
+     true,
+     "74%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     false,
+     "2,341 vs 3,434"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "1.0 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "12s 0c vs 14s 0c"
+    ]
+   ],
+   "floor": 1200
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Legionite Bar",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.397,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "164 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.5 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.0"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "140%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "164 vs 118"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "0.1 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "37g 0s vs 37g 10s"
+    ]
+   ],
+   "floor": 370000
+  },
+  {
+   "strategy": "drain_refill",
+   "label": "Drain & refill",
+   "item": "Heavy Thorium Bar",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": -0.507,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "3,978 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.1"
+    ],
+    [
+     "Listings 20%+ under usual",
+     false,
+     "151%"
+    ],
+    [
+     "Buying at least as strong as the day before",
+     true,
+     "3,978 vs 3,969"
+    ],
+    [
+     "Cheap wall clears in under 6h",
+     true,
+     "2.0 h"
+    ],
+    [
+     "Price at or under the 7-day average paid",
+     true,
+     "31s 50c vs 34s 97c"
+    ]
+   ],
+   "floor": 3150
   },
   {
    "strategy": "dip_buyer",
@@ -2781,40 +2922,40 @@
    "met": 6,
    "total": 6,
    "full": true,
-   "strength": 2.402,
+   "strength": 2.542,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "506 bought/24h"
+     "467 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.4 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -2.4"
+     "z -2.5"
     ],
     [
      "Unusually cheap now (z -2 or lower)",
      true,
-     "z -2.4"
+     "z -2.5"
     ],
     [
      "Still unusually cheap an hour later",
      true,
-     "z -2.2"
+     "z -2.4"
     ],
     [
      "Buying at 80%+ of normal (not a demand collapse)",
      true,
-     "103%"
+     "91%"
     ]
    ],
-   "floor": 60000
+   "floor": 59999
   },
   {
    "strategy": "dip_buyer",
@@ -2823,27 +2964,27 @@
    "met": 6,
    "total": 6,
    "full": true,
-   "strength": 2.238,
+   "strength": 2.406,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,649 bought/24h"
+     "3,632 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -2.2"
+     "z -2.4"
     ],
     [
      "Unusually cheap now (z -2 or lower)",
      true,
-     "z -2.2"
+     "z -2.4"
     ],
     [
      "Still unusually cheap an hour later",
@@ -2895,7 +3036,7 @@
     [
      "Buying at 80%+ of normal (not a demand collapse)",
      true,
-     "127%"
+     "128%"
     ]
    ],
    "floor": 1572
@@ -2907,54 +3048,12 @@
    "met": 5,
    "total": 6,
    "full": false,
-   "strength": 3.238,
+   "strength": 3.372,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      false,
-     "868 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -3.2"
-    ],
-    [
-     "Unusually cheap now (z -2 or lower)",
-     true,
-     "z -3.2"
-    ],
-    [
-     "Still unusually cheap an hour later",
-     true,
-     "z -3.2"
-    ],
-    [
-     "Buying at 80%+ of normal (not a demand collapse)",
-     true,
-     "101%"
-    ]
-   ],
-   "floor": 169
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Greater Fire Protection Potion",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.336,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "1,603 bought/24h"
+     "703 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -2964,22 +3063,153 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
+     "z -3.4"
+    ],
+    [
+     "Unusually cheap now (z -2 or lower)",
+     true,
+     "z -3.4"
+    ],
+    [
+     "Still unusually cheap an hour later",
+     true,
+     "z -3.2"
+    ],
+    [
+     "Buying at 80%+ of normal (not a demand collapse)",
+     true,
+     "87%"
+    ]
+   ],
+   "floor": 169
+  },
+  {
+   "strategy": "dip_buyer",
+   "label": "Dip buyer",
+   "item": "Thunder Ale",
+   "met": 5,
+   "total": 6,
+   "full": false,
+   "strength": 2.317,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     false,
+     "1,289 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.4 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -2.3"
+    ],
+    [
+     "Unusually cheap now (z -2 or lower)",
+     true,
+     "z -2.3"
+    ],
+    [
+     "Still unusually cheap an hour later",
+     true,
+     "z -2.5"
+    ],
+    [
+     "Buying at 80%+ of normal (not a demand collapse)",
+     true,
+     "83%"
+    ]
+   ],
+   "floor": 99
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Flask of Petrification",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.529,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     false,
+     "14 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.5 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.0"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "5%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     true,
+     "5% > 45% > 58%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-47%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "10g 90s vs 10g 90s"
+    ]
+   ],
+   "floor": 109000
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Greater Fire Protection Potion",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.206,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "1,515 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
      "z -0.4"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "25%"
+     "33%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "25% > 36% > 58%"
+     "33% > 34% > 54%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-50%"
+     "-55%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -2996,45 +3226,92 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.12,
+   "strength": -0.068,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "432 bought/24h"
+     "434 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "1.6 days"
+     "1.8 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +1.4"
+     "z +1.3"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "32%"
+     "26%"
     ],
     [
      "Sell-through rising two days in a row",
      false,
-     "32% > 34% > 20%"
+     "26% > 35% > 19%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-9%"
+     "-2%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "95s 98c vs 73s 64c"
+     "95s 98c vs 70s 0c"
     ]
    ],
-   "floor": 9369
+   "floor": 9267
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Greater Arcane Protection Potion",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.234,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "226 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.1 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.3"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "28%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     true,
+     "28% > 47% > 51%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-62%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     false,
+     "66s 88c vs 70s 76c"
+    ]
+   ],
+   "floor": 6687
   },
   {
    "strategy": "bottom_catcher",
@@ -3043,17 +3320,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.126,
+   "strength": 0.116,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,905 bought/24h"
+     "3,977 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -3063,25 +3340,25 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "36%"
+     "38%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "36% > 37% > 48%"
+     "38% > 40% > 49%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-32%"
+     "-30%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      false,
-     "80s 0c vs 82s 33c"
+     "80s 0c vs 82s 16c"
     ]
    ],
-   "floor": 7945
+   "floor": 7497
   },
   {
    "strategy": "bottom_catcher",
@@ -3090,17 +3367,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.409,
+   "strength": 0.499,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "476 bought/24h"
+     "479 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.3 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -3110,17 +3387,17 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "21%"
+     "20%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "21% > 28% > 62%"
+     "20% > 30% > 69%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-43%"
+     "-47%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -3137,59 +3414,59 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.145,
+   "strength": 0.223,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "1,193 bought/24h"
+     "1,233 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.2 days"
+     "0.1 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +1.1"
+     "z +1.0"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "50%"
+     "48%"
     ],
     [
      "Sell-through rising two days in a row",
      false,
-     "50% > 43% > 65%"
+     "48% > 43% > 70%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-37%"
+     "-38%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "1g 84s vs 1g 81s"
+     "1g 84s vs 1g 82s"
     ]
    ],
-   "floor": 18394
+   "floor": 18200
   },
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Mithril Casing",
+   "item": "Elixir of the Sages",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": -0.035,
+   "strength": 0.213,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "937 bought/24h"
+     "451 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -3199,22 +3476,69 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.9"
+     "z -0.2"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "55%"
+     "35%"
     ],
     [
      "Sell-through rising two days in a row",
-     false,
-     "55% > 58% > 51%"
+     true,
+     "35% > 37% > 56%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-28%"
+     "-55%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     false,
+     "61s 0c vs 64s 34c"
+    ]
+   ],
+   "floor": 6078
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Mithril Casing",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.011,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "1,059 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.2 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.4"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "57%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     false,
+     "57% > 54% > 58%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-30%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -3222,7 +3546,7 @@
      "37s 41c vs 30s 38c"
     ]
    ],
-   "floor": 3578
+   "floor": 3475
   },
   {
    "strategy": "bottom_catcher",
@@ -3231,45 +3555,45 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.262,
+   "strength": 0.238,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "21,715 bought/24h"
+     "21,016 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +1.2"
+     "z +0.7"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "52%"
+     "53%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "52% > 75% > 78%"
+     "53% > 71% > 77%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-15%"
+     "-12%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "17s 33c vs 17s 14c"
+     "17s 33c vs 17s 19c"
     ]
    ],
-   "floor": 1849
+   "floor": 1847
   },
   {
    "strategy": "bottom_catcher",
@@ -3278,17 +3602,17 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.211,
+   "strength": 0.206,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "4,684 bought/24h"
+     "4,543 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -3303,7 +3627,7 @@
     [
      "Sell-through rising two days in a row",
      true,
-     "54% > 67% > 75%"
+     "54% > 66% > 75%"
     ],
     [
      "Listings shrinking vs the day before",
@@ -3313,10 +3637,10 @@
     [
      "Price stopped falling: floor at or above the day before",
      false,
-     "3g 80s vs 3g 87s"
+     "3g 79s vs 3g 86s"
     ]
    ],
-   "floor": 36850
+   "floor": 36479
   },
   {
    "strategy": "bottom_catcher",
@@ -3325,153 +3649,12 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.362,
+   "strength": 0.294,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,821 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.0 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.8"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "59%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "59% > 67% > 95%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-19%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "1g 62s vs 1g 61s"
-    ]
-   ],
-   "floor": 16499
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Nexus Crystal",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.024,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "209 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +1.2"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "58%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "58% > 58% > 60%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     false,
-     "64%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "62g 90s vs 54g 85s"
-    ]
-   ],
-   "floor": 609999
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Enchanted Thorium Bar",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.356,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "724 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.4 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -1.0"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "23%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "23% > 34% > 59%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-70%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     false,
-     "69s 0c vs 78s 84c"
-    ]
-   ],
-   "floor": 6320
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Dark Iron Bar",
-   "met": 7,
-   "total": 7,
-   "full": true,
-   "strength": 0.166,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "1,979 bought/24h"
+     "3,556 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -3486,180 +3669,86 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "37%"
+     "56%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "37% > 44% > 53%"
+     "56% > 74% > 86%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-21%"
+     "-18%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "2g 14s vs 2g 10s"
+     "1g 62s vs 1g 61s"
     ]
    ],
-   "floor": 21098
+   "floor": 16335
   },
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Azerothian Diamond",
+   "item": "Nexus Crystal",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.045,
+   "strength": 0.077,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "378 bought/24h"
+     "222 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.7 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.5"
+     "z +1.0"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "27%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     false,
-     "27% > 25% > 31%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-2%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "1g 13s vs 1g 13s"
-    ]
-   ],
-   "floor": 11000
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Golden Pearl",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.323,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "843 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     false,
-     "z -0.9"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "38%"
+     "55%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "38% > 63% > 70%"
+     "55% > 57% > 63%"
     ],
     [
      "Listings shrinking vs the day before",
-     true,
-     "-42%"
+     false,
+     "75%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "1g 12s vs 1g 11s"
+     "62g 90s vs 54g 88s"
     ]
    ],
-   "floor": 69989
+   "floor": 609999
   },
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Bolt of Mageweave",
+   "item": "Enchanted Thorium Bar",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.113,
+   "strength": 0.401,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "7,454 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.1 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.6"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "45%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     false,
-     "45% > 57% > 56%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-25%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "30s 57c vs 30s 0c"
-    ]
-   ],
-   "floor": 3489
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Rugged Hide",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.205,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "3,527 bought/24h"
+     "660 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -3669,49 +3758,143 @@
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.5"
+     "z -1.1"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "25%"
+     "22%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "25% > 41% > 46%"
+     "22% > 40% > 62%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-45%"
+     "-69%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
-     true,
-     "5s 12c vs 5s 6c"
+     false,
+     "69s 0c vs 78s 84c"
     ]
    ],
-   "floor": 500
+   "floor": 6147
   },
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Imbued Vial",
-   "met": 6,
+   "item": "Dark Iron Bar",
+   "met": 7,
    "total": 7,
-   "full": false,
-   "strength": -0.015,
+   "full": true,
+   "strength": 0.068,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "149 bought/24h"
+     "1,971 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.5 days"
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.7"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "41%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     true,
+     "41% > 45% > 48%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-15%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "2g 14s vs 2g 10s"
+    ]
+   ],
+   "floor": 21091
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Azerothian Diamond",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.039,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "380 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.7 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.8"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "26%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     false,
+     "26% > 26% > 30%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-3%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "1g 13s vs 1g 13s"
+    ]
+   ],
+   "floor": 10879
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Bolt of Mageweave",
+   "met": 7,
+   "total": 7,
+   "full": true,
+   "strength": 0.101,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "7,650 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -3725,13 +3908,154 @@
     ],
     [
      "Sell-through rising two days in a row",
-     false,
-     "44% > 37% > 42%"
+     true,
+     "44% > 53% > 54%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-37%"
+     "-22%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "30s 20c vs 30s 0c"
+    ]
+   ],
+   "floor": 2975
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Rugged Hide",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.227,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     false,
+     "3,573 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.4"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "24%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     true,
+     "24% > 41% > 47%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-40%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "5s 12c vs 5s 2c"
+    ]
+   ],
+   "floor": 500
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Wicked Claw",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.25,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     false,
+     "3,446 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +1.2"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "36%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     true,
+     "36% > 60% > 60%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-14%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "5s 0c vs 5s 0c"
+    ]
+   ],
+   "floor": 518
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Imbued Vial",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.018,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "151 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.3 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z +0.0"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "42%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     false,
+     "42% > 36% > 44%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-40%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -3744,96 +4068,96 @@
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Scroll of Khadgar's Unlocking",
+   "item": "Aquadynamic Fish Lens",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.224,
+   "strength": 0.446,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "588 bought/24h"
+     true,
+     "404 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.7 days"
+     "0.9 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
+     false,
      "z -0.5"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "12%"
+     "6%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "12% > 32% > 35%"
+     "6% > 17% > 50%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-27%"
+     "-74%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "98c vs 48c"
+     "25c vs 25c"
     ]
    ],
-   "floor": 40
+   "floor": 2024
   },
   {
    "strategy": "bottom_catcher",
    "label": "Bottom catcher",
-   "item": "Spinefin Halibut",
+   "item": "Seed Hybridizer",
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.328,
+   "strength": 0.207,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "62 bought/24h"
+     false,
+     "33 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.4 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.2"
+     "z +0.3"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "23%"
+     "50%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "23% > 29% > 55%"
+     "50% > 62% > 70%"
     ],
     [
      "Listings shrinking vs the day before",
-     false,
-     "20%"
+     true,
+     "-39%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "60s 0c vs 32s 99c"
+     "1g 0s vs 67s 67c"
     ]
    ],
-   "floor": 6299
+   "floor": 10000
   },
   {
    "strategy": "bottom_catcher",
@@ -3842,37 +4166,37 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.702,
+   "strength": 0.526,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "131 bought/24h"
+     "125 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -1.2"
+     "z -0.8"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "31%"
+     "33%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "31% > 43% > 102%"
+     "33% > 46% > 86%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-63%"
+     "-60%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -3889,17 +4213,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.13,
+   "strength": 0.11,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "110 bought/24h"
+     "105 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "1.1 days"
+     "1.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -3909,17 +4233,17 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "32%"
+     "30%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "32% > 37% > 45%"
+     "30% > 40% > 41%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-26%"
+     "-20%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -3936,32 +4260,32 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.015,
+   "strength": -0.003,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "24,455 bought/24h"
+     "23,717 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.2"
+     "z -0.3"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "51%"
+     "49%"
     ],
     [
      "Sell-through rising two days in a row",
      false,
-     "51% > 49% > 53%"
+     "49% > 51% > 48%"
     ],
     [
      "Listings shrinking vs the day before",
@@ -3974,54 +4298,7 @@
      "18s 70c vs 17s 99c"
     ]
    ],
-   "floor": 1900
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Pyrite",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.33,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "9,546 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.1"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "44%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "44% > 76% > 77%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-14%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "1s 90c vs 1s 86c"
-    ]
-   ],
-   "floor": 185
+   "floor": 1850
   },
   {
    "strategy": "bottom_catcher",
@@ -4030,22 +4307,22 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.101,
+   "strength": 0.106,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "4,118 bought/24h"
+     "4,164 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.4 days"
+     "0.5 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -1.2"
+     "z -1.4"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
@@ -4055,114 +4332,20 @@
     [
      "Sell-through rising two days in a row",
      true,
-     "28% > 31% > 38%"
+     "28% > 30% > 38%"
     ],
     [
      "Listings shrinking vs the day before",
      false,
-     "29%"
+     "39%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "34s 98c vs 34s 0c"
+     "34s 96c vs 34s 0c"
     ]
    ],
    "floor": 3100
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Magenta Dye",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.311,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     true,
-     "2,069 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.2 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z +0.6"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "26%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "26% > 39% > 57%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-1%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     false,
-     "28s 38c vs 29s 93c"
-    ]
-   ],
-   "floor": 2900
-  },
-  {
-   "strategy": "bottom_catcher",
-   "label": "Bottom catcher",
-   "item": "Silverleaf",
-   "met": 6,
-   "total": 7,
-   "full": false,
-   "strength": 0.272,
-   "checks": [
-    [
-     "Liquid: 10s+, 50+ bought a day, 5+ listings",
-     false,
-     "43,986 bought/24h"
-    ],
-    [
-     "Not piled up: 3 days of supply or less",
-     true,
-     "0.3 days"
-    ],
-    [
-     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
-     true,
-     "z -1.0"
-    ],
-    [
-     "Was an undercut race: sell-through 60% or less two days ago",
-     true,
-     "42%"
-    ],
-    [
-     "Sell-through rising two days in a row",
-     true,
-     "42% > 57% > 69%"
-    ],
-    [
-     "Listings shrinking vs the day before",
-     true,
-     "-31%"
-    ],
-    [
-     "Price stopped falling: floor at or above the day before",
-     true,
-     "19c vs 19c"
-    ]
-   ],
-   "floor": 17
   },
   {
    "strategy": "bottom_catcher",
@@ -4171,22 +4354,22 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.197,
+   "strength": 0.191,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      false,
-     "12,791 bought/24h"
+     "13,327 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.4 days"
+     "0.5 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.5"
+     "z -0.3"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
@@ -4196,12 +4379,12 @@
     [
      "Sell-through rising two days in a row",
      true,
-     "44% > 48% > 64%"
+     "44% > 48% > 63%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-24%"
+     "-23%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
@@ -4209,7 +4392,7 @@
      "1s 15c vs 1s 14c"
     ]
    ],
-   "floor": 120
+   "floor": 115
   },
   {
    "strategy": "bottom_catcher",
@@ -4218,45 +4401,92 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.222,
+   "strength": 0.097,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "3,842 bought/24h"
+     "3,243 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z +0.8"
+     "z +1.2"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "45%"
+     "49%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "45% > 51% > 68%"
+     "49% > 57% > 59%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-22%"
+     "-23%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "15s 0c vs 14s 85c"
+     "15s 30c vs 14s 85c"
     ]
    ],
-   "floor": 1689
+   "floor": 1680
+  },
+  {
+   "strategy": "bottom_catcher",
+   "label": "Bottom catcher",
+   "item": "Gromsblood",
+   "met": 6,
+   "total": 7,
+   "full": false,
+   "strength": 0.021,
+   "checks": [
+    [
+     "Liquid: 10s+, 50+ bought a day, 5+ listings",
+     true,
+     "8,726 bought/24h"
+    ],
+    [
+     "Not piled up: 3 days of supply or less",
+     true,
+     "0.4 days"
+    ],
+    [
+     "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+     true,
+     "z -0.1"
+    ],
+    [
+     "Was an undercut race: sell-through 60% or less two days ago",
+     true,
+     "57%"
+    ],
+    [
+     "Sell-through rising two days in a row",
+     false,
+     "57% > 54% > 59%"
+    ],
+    [
+     "Listings shrinking vs the day before",
+     true,
+     "-20%"
+    ],
+    [
+     "Price stopped falling: floor at or above the day before",
+     true,
+     "39s 78c vs 39s 36c"
+    ]
+   ],
+   "floor": 3724
   },
   {
    "strategy": "bottom_catcher",
@@ -4265,12 +4495,12 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.12,
+   "strength": 0.158,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "17,805 bought/24h"
+     "18,081 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
@@ -4285,12 +4515,12 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "57%"
+     "56%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "57% > 61% > 69%"
+     "56% > 62% > 72%"
     ],
     [
      "Listings shrinking vs the day before",
@@ -4300,10 +4530,10 @@
     [
      "Price stopped falling: floor at or above the day before",
      false,
-     "36s 96c vs 37s 18c"
+     "36s 98c vs 37s 18c"
     ]
    ],
-   "floor": 3663
+   "floor": 3796
   },
   {
    "strategy": "bottom_catcher",
@@ -4312,17 +4542,17 @@
    "met": 7,
    "total": 7,
    "full": true,
-   "strength": 0.211,
+   "strength": 0.239,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "16,835 bought/24h"
+     "17,135 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.2 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
@@ -4332,25 +4562,25 @@
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "42%"
+     "38%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "42% > 57% > 63%"
+     "38% > 60% > 62%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-15%"
+     "-14%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      true,
-     "13s 88c vs 13s 88c"
+     "13s 87c vs 13s 87c"
     ]
    ],
-   "floor": 1400
+   "floor": 1273
   },
   {
    "strategy": "bottom_catcher",
@@ -4359,57 +4589,55 @@
    "met": 6,
    "total": 7,
    "full": false,
-   "strength": 0.196,
+   "strength": 0.156,
    "checks": [
     [
      "Liquid: 10s+, 50+ bought a day, 5+ listings",
      true,
-     "9,131 bought/24h"
+     "8,954 bought/24h"
     ],
     [
      "Not piled up: 3 days of supply or less",
      true,
-     "0.1 days"
+     "0.3 days"
     ],
     [
      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
      true,
-     "z -0.3"
+     "z -0.7"
     ],
     [
      "Was an undercut race: sell-through 60% or less two days ago",
      true,
-     "42%"
+     "45%"
     ],
     [
      "Sell-through rising two days in a row",
      true,
-     "42% > 53% > 62%"
+     "45% > 52% > 60%"
     ],
     [
      "Listings shrinking vs the day before",
      true,
-     "-19%"
+     "-18%"
     ],
     [
      "Price stopped falling: floor at or above the day before",
      false,
-     "19s 78c vs 20s 43c"
+     "19s 78c vs 20s 30c"
     ]
    ],
-   "floor": 1998
+   "floor": 1843
   }
  ],
  "confluence": {
-  "Mighty Rage Potion": 2,
   "Greater Fire Protection Potion": 1,
   "Elixir of the Mongoose": 1,
   "Elixir of the Sages": 1,
   "Smoked Desert Dumplings": 1,
   "Wizard Oil": 1,
-  "Perfect Deviate Scale": 1,
+  "Bolt of Mageweave": 2,
   "The Big One": 1,
-  "Thorium Bar": 1,
   "Righteous Orb": 1,
   "Black Dragonscale": 1,
   "Elixir of Brute Force": 1,
@@ -4444,15 +4672,6 @@
      "status": "Ready"
     },
     {
-     "item": "Mighty Rage Potion",
-     "since": "2026-12-05T05:05:00Z",
-     "met": 7,
-     "total": 7,
-     "best": 7,
-     "missing": [],
-     "status": "Ready"
-    },
-    {
      "item": "Smoked Desert Dumplings",
      "since": "2026-12-05T13:04:36Z",
      "met": 7,
@@ -4469,17 +4688,6 @@
      "best": 7,
      "missing": [],
      "status": "Ready"
-    },
-    {
-     "item": "Greater Stoneshield Potion",
-     "since": "2026-12-01T07:26:21Z",
-     "met": 6,
-     "total": 7,
-     "best": 7,
-     "missing": [
-      "Sellers not piling up: listings at most 5% over usual"
-     ],
-     "status": "Holding"
     },
     {
      "item": "Elixir of Fortitude",
@@ -4506,6 +4714,30 @@
      "status": "Holding"
     },
     {
+     "item": "Greater Stoneshield Potion",
+     "since": "2026-12-01T07:26:21Z",
+     "met": 4,
+     "total": 7,
+     "best": 7,
+     "missing": [
+      "Not spiking: floor within 15% of its 24h median, z at most +1.5",
+      "Sellers not piling up: listings at most 5% over usual",
+      "Price at or under the 7-day average paid"
+     ],
+     "status": "Holding"
+    },
+    {
+     "item": "Mighty Rage Potion",
+     "since": "2026-12-05T05:05:00Z",
+     "met": 6,
+     "total": 7,
+     "best": 7,
+     "missing": [
+      "Price at or under the 7-day average paid"
+     ],
+     "status": "Watching"
+    },
+    {
      "item": "Superior Mana Potion",
      "since": "2026-12-05T09:04:41Z",
      "met": 6,
@@ -4524,6 +4756,17 @@
      "best": 6,
      "missing": [
       "Price at or under the 7-day average paid"
+     ],
+     "status": "Watching"
+    },
+    {
+     "item": "Major Mana Potion",
+     "since": "2026-12-06T11:04:38Z",
+     "met": 6,
+     "total": 7,
+     "best": 6,
+     "missing": [
+      "Sellers not piling up: listings at most 5% over usual"
      ],
      "status": "Watching"
     },
@@ -4561,18 +4804,6 @@
       "Price at or under the 7-day average paid"
      ],
      "status": "Watching"
-    },
-    {
-     "item": "Major Mana Potion",
-     "since": "2026-12-06T11:04:38Z",
-     "met": 5,
-     "total": 7,
-     "best": 6,
-     "missing": [
-      "Sellers not piling up: listings at most 5% over usual",
-      "Price at or under the 7-day average paid"
-     ],
-     "status": "Watching"
     }
    ]
   },
@@ -4581,26 +4812,8 @@
    "label": "Drain & refill",
    "items": [
     {
-     "item": "Perfect Deviate Scale",
-     "since": "2026-12-06T09:04:42Z",
-     "met": 7,
-     "total": 7,
-     "best": 7,
-     "missing": [],
-     "status": "Ready"
-    },
-    {
      "item": "Wizard Oil",
      "since": "2026-12-06T11:04:38Z",
-     "met": 7,
-     "total": 7,
-     "best": 7,
-     "missing": [],
-     "status": "Ready"
-    },
-    {
-     "item": "Thorium Bar",
-     "since": "2026-12-06T19:04:49Z",
      "met": 7,
      "total": 7,
      "best": 7,
@@ -4668,26 +4881,17 @@
     {
      "item": "Masterwork Target Dummy",
      "since": "2026-12-06T00:04:52Z",
-     "met": 4,
+     "met": 2,
      "total": 7,
      "best": 7,
      "missing": [
+      "Liquid: 10s+, 50+ bought a day, 5+ listings",
       "Not spiking: floor within 15% of its 24h median, z at most +1.5",
       "Buying at least as strong as the day before",
+      "Cheap wall clears in under 6h",
       "Price at or under the 7-day average paid"
      ],
      "status": "Holding"
-    },
-    {
-     "item": "Bolt of Runecloth",
-     "since": "2026-12-05T16:04:40Z",
-     "met": 6,
-     "total": 7,
-     "best": 7,
-     "missing": [
-      "Listings 20%+ under usual"
-     ],
-     "status": "Watching"
     },
     {
      "item": "Superior Mender's Potion",
@@ -4712,6 +4916,17 @@
      "status": "Watching"
     },
     {
+     "item": "Perfect Deviate Scale",
+     "since": "2026-12-06T09:04:42Z",
+     "met": 6,
+     "total": 7,
+     "best": 7,
+     "missing": [
+      "Cheap wall clears in under 6h"
+     ],
+     "status": "Watching"
+    },
+    {
      "item": "Magenta Dye",
      "since": "2026-12-06T12:04:37Z",
      "met": 6,
@@ -4729,6 +4944,29 @@
      "total": 7,
      "best": 7,
      "missing": [
+      "Cheap wall clears in under 6h"
+     ],
+     "status": "Watching"
+    },
+    {
+     "item": "Thorium Bar",
+     "since": "2026-12-06T19:04:49Z",
+     "met": 6,
+     "total": 7,
+     "best": 7,
+     "missing": [
+      "Buying at least as strong as the day before"
+     ],
+     "status": "Watching"
+    },
+    {
+     "item": "Bolt of Runecloth",
+     "since": "2026-12-05T16:04:40Z",
+     "met": 5,
+     "total": 7,
+     "best": 7,
+     "missing": [
+      "Listings 20%+ under usual",
       "Cheap wall clears in under 6h"
      ],
      "status": "Watching"
@@ -4786,10 +5024,11 @@
     {
      "item": "Masterwork Target Dummy",
      "since": "2026-12-05T05:05:00Z",
-     "met": 2,
+     "met": 1,
      "total": 6,
      "best": 6,
      "missing": [
+      "Liquid: 10s+, 50+ bought a day, 5+ listings",
       "Not spiking: floor within 15% of its 24h median, z at most +1.5",
       "Unusually cheap now (z -2 or lower)",
       "Still unusually cheap an hour later",
@@ -4816,8 +5055,8 @@
    "label": "Bottom catcher",
    "items": [
     {
-     "item": "Elixir of Brute Force",
-     "since": "2026-12-06T17:04:42Z",
+     "item": "Greater Nether Essence",
+     "since": "2026-12-06T19:04:49Z",
      "met": 7,
      "total": 7,
      "best": 7,
@@ -4825,8 +5064,8 @@
      "status": "Ready"
     },
     {
-     "item": "Greater Nether Essence",
-     "since": "2026-12-06T19:04:49Z",
+     "item": "Mountain Silversage",
+     "since": "2026-12-06T20:04:50Z",
      "met": 7,
      "total": 7,
      "best": 7,
@@ -4843,12 +5082,22 @@
      "status": "Holding"
     },
     {
+     "item": "Elixir of Brute Force",
+     "since": "2026-12-06T17:04:42Z",
+     "met": 7,
+     "total": 7,
+     "best": 7,
+     "missing": [],
+     "status": "Holding"
+    },
+    {
      "item": "Magenta Dye",
      "since": "2026-12-05T14:04:37Z",
-     "met": 6,
+     "met": 5,
      "total": 7,
      "best": 7,
      "missing": [
+      "Listings shrinking vs the day before",
       "Price stopped falling: floor at or above the day before"
      ],
      "status": "Holding"
@@ -4862,18 +5111,6 @@
      "missing": [
       "Sell-through rising two days in a row",
       "Price stopped falling: floor at or above the day before"
-     ],
-     "status": "Holding"
-    },
-    {
-     "item": "Mighty Rage Potion",
-     "since": "2026-12-06T01:04:55Z",
-     "met": 5,
-     "total": 7,
-     "best": 7,
-     "missing": [
-      "Sell-through rising two days in a row",
-      "Listings shrinking vs the day before"
      ],
      "status": "Holding"
     },
@@ -4982,6 +5219,25 @@
   }
  },
  "open": [
+  {
+   "strategy": "drain_refill",
+   "item": "Bolt of Mageweave",
+   "strength": 0.323,
+   "taken": false,
+   "p0": 3100,
+   "floor": 2975,
+   "z": 0.61,
+   "z_prev": 0.6,
+   "listed_vs_usual": 0.677,
+   "thru0": 0.542,
+   "thru1": 0.526,
+   "thru2": 0.441,
+   "wall_clear_h": 0.4,
+   "days_supply": 0.29,
+   "price_vs_vwap7": 0.987,
+   "bought24": 7650,
+   "ts": "2026-12-06T20:04:50Z"
+  },
   {
    "strategy": "bottom_catcher",
    "item": "Dark Iron Bar",
@@ -6102,25 +6358,6 @@
    "price_vs_vwap7": 0.895,
    "bought24": 610,
    "ts": "2026-12-05T23:04:52Z"
-  },
-  {
-   "strategy": "bottom_catcher",
-   "item": "Rosecap",
-   "strength": 0.15,
-   "taken": false,
-   "p0": 1269,
-   "floor": 1293,
-   "z": 0.53,
-   "z_prev": 0.55,
-   "listed_vs_usual": 1.056,
-   "thru0": 0.559,
-   "thru1": 0.434,
-   "thru2": 0.409,
-   "wall_clear_h": 1.8,
-   "days_supply": 0.4,
-   "price_vs_vwap7": 0.947,
-   "bought24": 3175,
-   "ts": "2026-12-05T22:04:52Z"
   }
  ]
 }
