@@ -20,7 +20,7 @@ prices, supply and full order books, and publishes a dashboard.
 - Hunter, Alliance, US Normal. Level ~47 (6 Dec). Herbalism 225 + Alchemy (dropped Skinning for
   Alchemy on 6 Dec; may add Enchanting later). Transmute: Arcanite at 275 (recipe 5g, Alchemist
   Pestlezugg, Gadgetzan). Alchemy margin scan 6 Dec 08:04Z: Arcanite transmute ~+17g/craft,
-  Undeath to Water ~+5.5g, Fire to Earth ~+2.5g (transmutes share one daily cooldown);
+  Undeath to Water ~+5.5g, Fire to Earth ~+2.5g (all transmutes share ONE cooldown, ~2 days on Forever; Undeath to Water recipe costs 159g, so it's never worth it over Arcanite);
   Titans flask ~+4.8g; volume elixirs only ~0.2-0.5g each (Greater Fortitude, Frost Prot). Limited play time. Interested in raid
   consumables, scarce materials, and supply/volume-based trading.
 - **Trading style (1 Dec):** quick flips and repeat, not holding thin items for multi-gold prices;
@@ -526,3 +526,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-04: Buy-target alerts (`data/journal/targets.json`) in `alerts.py` and the hourly alert task.
 - 2026-12-04: Owner rule: market scans are tables of items to look at, no buy/sell calls unless asked; alerts are facts only.
 - 2026-12-06: Owner profile: level ~47, dropped Skinning for Alchemy; logged alchemy margin scan.
+- 2026-12-06: Owner confirmed transmutes share one ~2-day cooldown; Undeath to Water recipe is 159g.
