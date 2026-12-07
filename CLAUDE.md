@@ -27,7 +27,7 @@ prices, supply and full order books, and publishes a dashboard.
   plays squeezes on thin items (Black Pearl, +10g 81s) and holds raid consumables into raid week.
   Real trades and open positions are in the **Trade log** (`data/journal/trades.json`,
   `notes/trade_journal.md`): holding 19 Elixir of the Sages @ 42s 77c (sold 4 for 3g 56s on 2 Dec), 15 Elixir of the Mongoose
-  @ 78s 67c (5 @ 74s + 10 @ 81s), 5 Major Mana Potion @ 1g 15s, 21 Globe of Water @ 4s 49c and 10 Powerful Mojo @ 36s 99c (6 Dec). Update them when the owner buys or
+  @ 78s 67c (5 @ 74s + 10 @ 81s), 5 Major Mana Potion @ 1g 15s, 21 Globe of Water @ 4s 49c (6 Dec). Powerful Mojo flip closed 7 Dec: 20 @ ≈37s sold @ ≈65s, ≈ +4g 95s. Update them when the owner buys or
   sells. Asked about TradeSkillMaster: advised skipping it for now (steep setup, edge is speed at
   the AH, limited playtime); Auctionator if anything, plus Squeeze watch to know when to log in.
   A friend also trades (Burning Charm squeeze, below).
@@ -370,6 +370,7 @@ What the real trades taught us, so the same reasoning gets applied next time:
 6. **After a squeeze, sellers flood and price can overshoot below the pre-squeeze level.** Powerful
    Mojo: ~1g 9s (4 Dec morning) → 1g 69s → 37–45s on 6 Dec with 1,032 listed (1.7× usual) and 410
    posted in one hour. Buy the flood in stages, and only add when posted/h falls back to bought/h.
+   **Worked:** owner bought 20 @ ≈37s and sold @ ≈65s the next morning (+≈4g 95s).
 7. **Don't overbuy thin items.** "I bought way too much" (Deviate Scale): size to what the market
    buys per day, not to what's listed.
 8. **Be decisive when the mechanics line up** (missed Mojo at 1g 9s on 4 Dec). Hesitating cost more than
@@ -583,3 +584,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 
 - 2026-12-06: Added 'Market notes 4–6 Dec' (pending listings, laddering logic, Mojo/Globe plans, profession cost scans, Sungrass, food lesson).
 - 2026-12-06: Added 'Lessons learned' section (owner: keep the logic and what we learn, not just trades).
+- 2026-12-07: Mojo flip closed (20 @ ≈37s → ≈65s, ≈ +4g 95s); lesson 6 confirmed.
