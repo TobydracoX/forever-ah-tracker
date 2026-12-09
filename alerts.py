@@ -10,6 +10,9 @@ where something NEW happens, so an hourly check never repeats itself:
   - "2x"      selling at the floor after the 5% cut is >= 2x the owner's average cost, and wasn't before
   - "target"  a buy target in data/journal/targets.json was hit: the depth floor dropped to or below the
               owner's price and wasn't at the snapshot before (works for items the owner doesn't hold)
+  - "supply_turn"  (targets.json -> supply_watch, owner 9 Dec, Black Lotus): stockpiles stopped dumping. Over the
+              last `hours` snapshots, units posted <= `ratio` x units bought, units listed <= `max_listed`, and the
+              depth floor >= `min_floor`; fires the first snapshot all three hold
 Each alert has the floor, listed units, bought/posted that hour, and the gold if sold at the floor.
 Squeezes usually unwind within hours (Black Pearl 80s -> 22s in 20 min; Sages 1g 50s -> 97s in 5 h).
 """
@@ -43,7 +46,11 @@ def main():
         targets = {x["item"]: x for x in json.load(open(os.path.join(DATA, "journal", "targets.json")))["targets"]}
     except Exception:
         targets = {}
-    rows = {n: [] for n in list(held) + list(targets)}
+    try:
+        supply = {x["item"]: x for x in json.load(open(os.path.join(DATA, "journal", "targets.json"))).get("supply_watch", [])}
+    except Exception:
+        supply = {}
+    rows = {n: [] for n in list(held) + list(targets) + list(supply)}
     for f in sorted(glob.glob(os.path.join(DATA, "prices", "*.csv")) + glob.glob(os.path.join(DATA, "prices-bg", "*.csv"))):
         with open(f, newline="") as fh:
             for r in csv.DictReader(fh):
@@ -65,6 +72,22 @@ def main():
             w = [fl(r) for r in R[:i] if ti - 86400 <= ts(r["ts"]) < ti]
             return statistics.median(w) if len(w) >= 6 else None
 
+        sw = supply.get(name)
+        if sw:
+            def turned(i):
+                h = sw.get("hours", 6)
+                w = R[max(0, i - h + 1): i + 1]
+                if len(w) < h or any(r.get("posted") in ("", None) or r.get("est_sold") in ("", None) for r in w):
+                    return False
+                posted, bought = sum(int(r["posted"]) for r in w), sum(int(r["est_sold"]) for r in w)
+                return (bought > 0 and posted <= sw.get("ratio", 1.1) * bought
+                        and int(R[i]["qty"]) <= sw["max_listed"] and fl(R[i]) >= sw["min_floor"])
+            if turned(len(R) - 1) and not turned(len(R) - 2):
+                w = R[-sw.get("hours", 6):]
+                alerts.append({"item": name, "kinds": ["supply_turn"], "snapshot": last["ts"], "floor": fl(last), "floor_text": money(fl(last)),
+                               "listed": int(last["qty"]), "auctions": int(last["listings"]),
+                               "posted_window": sum(int(r["posted"]) for r in w), "bought_window": sum(int(r["est_sold"]) for r in w),
+                               "hours": sw.get("hours", 6), "why": sw.get("why")})
         tg = targets.get(name)
         if tg and fl(last) <= tg["at_or_below"] < fl(prev):
             alerts.append({"item": name, "kinds": ["target"], "snapshot": last["ts"], "floor": fl(last), "floor_text": money(fl(last)),
