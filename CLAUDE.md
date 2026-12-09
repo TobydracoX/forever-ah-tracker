@@ -608,3 +608,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-09: Supply-turn alert in `alerts.py` (`supply_watch` in targets.json), Black Lotus watched; hourly alert task prompt updated. Black Lotus notes.
 - 2026-12-09: Bots → 'Bots to follow' view (holdings, last buys, watchlists and overlap for chosen bots or the top 3 by return); simpleTable accepts DOM cells.
 - 2026-12-09: Notes: 9 Dec crafting-cost hotfix (reagents cut) and lesson 12 (patch risk).
+- 2026-12-09: Re-ran the recipe crawler after the crafting-cost hotfix: Blizzard's API still shows the old reagent amounts (only 4 unrelated recipes changed), so hotfixed amounts come from Wowhead, not data/recipes.json. Hotfix mind map and table for the owner on a Whiteboard (https://claude.ai/artifact/3LoRs9vfBq6NaGkEhVHNJd).
