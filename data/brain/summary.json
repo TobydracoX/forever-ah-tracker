@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T20:23:11Z",
+ "updated": "2026-12-09T21:53:27Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 1223709,
-   "cash": 703482,
-   "ret": 0.2237,
+   "equity": 1208704,
+   "cash": 507642,
+   "ret": 0.2087,
    "realized": 257771,
    "closed": 142,
    "win_rate": 0.366,
@@ -38,9 +38,9 @@
      "item": "Large Brilliant Shard",
      "qty": 6,
      "entry": 29578,
-     "now": 28088,
+     "now": 28400,
      "since": "2026-12-08T11:04:37Z",
-     "ret": -0.0979,
+     "ret": -0.0878,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -48,9 +48,19 @@
      "item": "Bolt of Runecloth",
      "qty": 69,
      "entry": 2866,
-     "now": 2899,
+     "now": 2848,
      "since": "2026-12-09T06:23:24Z",
-     "ret": -0.0391,
+     "ret": -0.056,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Elixir of Fortitude",
+     "qty": 32,
+     "entry": 6120,
+     "now": 6000,
+     "since": "2026-12-09T21:53:27Z",
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -59,10 +69,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2299154,
-   "cash": 1890736,
-   "ret": 1.2992,
-   "realized": 1315310,
+   "equity": 2296925,
+   "cash": 1870272,
+   "ret": 1.2969,
+   "realized": 1315388,
    "closed": 99,
    "win_rate": 0.677,
    "positions": [
@@ -88,11 +98,11 @@
     },
     {
      "item": "Huge Emerald",
-     "qty": 11,
+     "qty": 10,
      "entry": 11322,
-     "now": 12499,
+     "now": 12466,
      "since": "2026-12-09T06:23:24Z",
-     "ret": 0.0488,
+     "ret": 0.046,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": true
     },
@@ -100,9 +110,9 @@
      "item": "Mithril Ore",
      "qty": 196,
      "entry": 1020,
-     "now": 990,
+     "now": 994,
      "since": "2026-12-09T13:23:03Z",
-     "ret": -0.0779,
+     "ret": -0.0742,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -115,18 +125,28 @@
      "ret": -0.0687,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
+    },
+    {
+     "item": "Red Dragonscale",
+     "qty": 20,
+     "entry": 1593,
+     "now": 1562,
+     "since": "2026-12-09T21:53:27Z",
+     "ret": -0.0685,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
     }
    ]
   },
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4765818,
-   "cash": 4049766,
-   "ret": 3.7658,
-   "realized": 3816398,
-   "closed": 99,
-   "win_rate": 0.657,
+   "equity": 4743233,
+   "cash": 3875624,
+   "ret": 3.7432,
+   "realized": 3818818,
+   "closed": 100,
+   "win_rate": 0.66,
    "positions": [
     {
      "item": "Fire Protection Potion",
@@ -139,22 +159,12 @@
      "selling": false
     },
     {
-     "item": "Molten Foundry",
-     "qty": 1,
-     "entry": 11730,
-     "now": 16900,
-     "since": "2026-12-07T05:05:05Z",
-     "ret": 0.3687,
-     "reason": "15%+ under 7-day typical price",
-     "selling": true
-    },
-    {
      "item": "Maker's Spark",
-     "qty": 18,
+     "qty": 17,
      "entry": 7548,
-     "now": 6500,
+     "now": 6000,
      "since": "2026-12-09T02:23:41Z",
-     "ret": -0.1819,
+     "ret": -0.2448,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -162,9 +172,9 @@
      "item": "Viridian Dye",
      "qty": 89,
      "entry": 2232,
-     "now": 2075,
+     "now": 2097,
      "since": "2026-12-09T08:23:10Z",
-     "ret": -0.1168,
+     "ret": -0.1075,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -172,7 +182,7 @@
      "item": "Essence of Earth",
      "qty": 7,
      "entry": 26518,
-     "now": 29199,
+     "now": 29198,
      "since": "2026-12-09T14:23:04Z",
      "ret": 0.046,
      "reason": "15%+ under 7-day typical price",
@@ -182,9 +192,19 @@
      "item": "Black Dragonscale",
      "qty": 106,
      "entry": 1884,
-     "now": 1848,
+     "now": 1849,
      "since": "2026-12-09T20:23:11Z",
-     "ret": -0.0682,
+     "ret": -0.0676,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
+    },
+    {
+     "item": "Felcloth",
+     "qty": 32,
+     "entry": 6120,
+     "now": 5918,
+     "since": "2026-12-09T21:53:27Z",
+     "ret": -0.0814,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -204,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1433033,
+   "equity": 1436764,
    "cash": 1237021,
-   "ret": 0.433,
+   "ret": 0.4368,
    "realized": 519481,
    "closed": 20,
    "win_rate": 0.6,
@@ -225,9 +245,9 @@
      "item": "Stranglevine",
      "qty": 187,
      "entry": 1026,
-     "now": 619,
+     "now": 640,
      "since": "2026-12-08T17:23:04Z",
-     "ret": -0.4269,
+     "ret": -0.4074,
      "reason": "Random pick",
      "selling": false
     }
@@ -238,24 +258,24 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 441,
-   "scored24": 389,
-   "hit24": 0.38,
-   "miss24": 0.465,
-   "avg24": -0.003,
-   "scored72": 315,
-   "hit72": 0.514,
-   "miss72": 0.4,
-   "avg72": 0.0876
+   "signals": 442,
+   "scored24": 390,
+   "hit24": 0.382,
+   "miss24": 0.464,
+   "avg24": -0.0025,
+   "scored72": 319,
+   "hit72": 0.511,
+   "miss72": 0.404,
+   "avg72": 0.0855
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 260,
-   "scored24": 238,
+   "scored24": 240,
    "hit24": 0.521,
-   "miss24": 0.357,
-   "avg24": 0.1202,
+   "miss24": 0.354,
+   "avg24": 0.1222,
    "scored72": 202,
    "hit72": 0.614,
    "miss72": 0.277,
@@ -264,28 +284,28 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 320,
+   "signals": 323,
    "scored24": 291,
    "hit24": 0.337,
    "miss24": 0.498,
    "avg24": 0.1616,
-   "scored72": 237,
-   "hit72": 0.283,
-   "miss72": 0.616,
-   "avg72": 0.1241
+   "scored72": 238,
+   "hit72": 0.286,
+   "miss72": 0.613,
+   "avg72": 0.1222
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 552,
-   "scored24": 488,
-   "hit24": 0.514,
-   "miss24": 0.35,
-   "avg24": -0.0028,
-   "scored72": 388,
-   "hit72": 0.402,
-   "miss72": 0.479,
-   "avg72": 0.0517
+   "scored24": 489,
+   "hit24": 0.513,
+   "miss24": 0.352,
+   "avg24": -0.0024,
+   "scored72": 390,
+   "hit72": 0.403,
+   "miss72": 0.477,
+   "avg72": 0.0512
   }
  ],
  "baseline": {
@@ -295,6 +315,50 @@
   "avg": 0.0552
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-09T21:53:27Z",
+   "item": "Elixir of Fortitude",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 6000,
+   "qty": 719,
+   "usual_q": 485,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-09T21:53:27Z",
+   "item": "Heavy Runecloth Bandage",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1163,
+   "qty": 1141,
+   "usual_q": 575,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-09T21:53:27Z",
+   "item": "Nexus Crystal",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 619999,
+   "qty": 124,
+   "usual_q": 68,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-09T21:53:27Z",
+   "item": "Imbued Vial",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 5856,
+   "qty": 113,
+   "usual_q": 86,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-09T20:23:11Z",
    "item": "Elemental Earth",
@@ -688,50 +752,6 @@
    "p0": 1496,
    "qty": 185,
    "usual_q": 252,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-09T12:23:03Z",
-   "item": "Heavy Thorium Bar",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 3000,
-   "qty": 1264,
-   "usual_q": 1119,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-09T11:23:03Z",
-   "item": "Shadow Oil",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 4065,
-   "qty": 1081,
-   "usual_q": 970,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-09T11:23:03Z",
-   "item": "Heavy Runecloth Bandage",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1098,
-   "qty": 772,
-   "usual_q": 679,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-09T11:23:03Z",
-   "item": "Mithril Bar",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1072,
-   "qty": 5447,
-   "usual_q": 5604,
    "r24": null,
    "res24": ""
   }
