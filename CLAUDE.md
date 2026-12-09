@@ -17,7 +17,7 @@ prices, supply and full order books, and publishes a dashboard.
 - Market tracked: **US · Normal (PvE) ruleset · Alliance** auction house **#111**
 
 ## Owner context
-- Hunter, Alliance, US Normal. Level ~47 (6 Dec). Herbalism 225 + Alchemy (dropped Skinning for
+- Hunter (Beast Mastery while levelling), Alliance, US Normal. Level 52 (9 Dec). Herbalism 225 + Alchemy (dropped Skinning for
   Alchemy on 6 Dec; may add Enchanting later). Transmute: Arcanite at 275 (recipe 5g, Alchemist
   Pestlezugg, Gadgetzan). Alchemy margin scan 6 Dec 08:04Z: Arcanite transmute ~+17g/craft,
   Undeath to Water ~+5.5g, Fire to Earth ~+2.5g (all transmutes share ONE cooldown, ~2 days on Forever; Undeath to Water recipe costs 159g, so it's never worth it over Arcanite);
