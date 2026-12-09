@@ -387,6 +387,11 @@ What the real trades taught us, so the same reasoning gets applied next time:
     history, AH "bugged"), check the tracker and the pipeline (e.g. the 5–6 Dec brain crash) before trusting a signal.
 
 ## Market notes from conversations (4–9 Dec 2026)
+- **Other economy hotfixes to remember:** 10 Nov AH deposit 1c (was 1s), so relisting/undercut churn is nearly free;
+  quests 48+ give gold (more gold entering). 1 Dec: Stamina = 15 HP/pt and food, bandages and healing potions heal ~25%
+  more; level 50+ dungeon mobs hit 10% harder (more consumable use). 8–9 Dec: Craftsman's Writs pay more (Journeyman
+  175 rep / up to 1g, Expert 225 rep / up to 2g 50s, Expert needs level 20) and are more common than Waylaid Crates;
+  stocking cloth (Wool/Silk/Mageweave/Runecloth) and Golden Power Cores now gives the intended higher-tier crate.
 - **9 Dec hotfix: 150+ recipes got cheaper to craft** (Wowhead, "Massive Crafting Cost Nerfs"; mostly merchant-favor BoP
   recipes per commenters). Reagent amounts cut: Mooncloth 12→4 (Bottomless Reagent Bag), Thorium/Heavy Thorium/Mithril
   bars, **Globe of Water** (many recipes, e.g. 12→6), **Black Pearl**, Golden Pearl (to 1–2), Gold Bar, **Heart of Fire**,
