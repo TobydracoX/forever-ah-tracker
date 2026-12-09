@@ -473,6 +473,11 @@ input:focus,select:focus,button:focus-visible{outline-color:color-mix(in srgb,va
     <div id="tlBody"><p class="empty">Loading…</p></div>
   </div>
 
+  <div class="card" id="followCard" data-fold="follow" data-page="bots">
+    <h2>Bots to follow</h2>
+    <div id="followBody"><p class="empty">Loading…</p></div>
+  </div>
+
   <div class="card" id="liveCard" data-fold="live" data-page="bots">
     <h2>Live trading</h2>
     <div id="liveBody"><p class="empty">Loading…</p></div>
@@ -1551,7 +1556,7 @@ function mk(tag, attrs, ...kids) { const e = document.createElement(tag); for (c
 function simpleTable(head, rows, opts = {}) {
   const left = new Set(opts.left || [0]);
   const t = mk('table'); const tr = mk('tr'); head.forEach((h, i) => tr.append(mk('th', {style: 'cursor:default' + (left.has(i) ? ';text-align:left' : '')}, h))); t.append(mk('thead', {}, tr));
-  const tb = mk('tbody'); rows.forEach(r => { const row = mk('tr', {style: 'cursor:default'}); r.forEach((c, i) => { const td = mk('td', left.has(i) ? {style: 'text-align:left'} : {}); if (c && typeof c === 'object' && c.v !== undefined) { td.textContent = c.v; if (c.cls) td.className = c.cls; if (c.title) td.title = c.title; } else td.textContent = c ?? '–'; row.append(td); }); tb.append(row); });
+  const tb = mk('tbody'); rows.forEach(r => { const row = mk('tr', {style: 'cursor:default'}); r.forEach((c, i) => { const td = mk('td', left.has(i) ? {style: 'text-align:left'} : {}); if (c instanceof Node) td.append(c); else if (c && typeof c === 'object' && c.v !== undefined) { td.textContent = c.v; if (c.cls) td.className = c.cls; if (c.title) td.title = c.title; } else td.textContent = c ?? '–'; row.append(td); }); tb.append(row); });
   if (!rows.length) { const row = mk('tr'); row.append(mk('td', {colspan: head.length, class: 'sub', style: 'text-align:left;cursor:default'}, opts.empty || 'Nothing yet.')); tb.append(row); }
   t.append(tb); return mk('div', {class: 'tablewrap', style: opts.maxh ? 'max-height:' + opts.maxh : ''}, t);
 }
@@ -1658,7 +1663,7 @@ const VIEWS = {
   news: [{id: 'events', name: 'Events', cards: ['events']}],
   watchlist: [{id: 'setups', name: 'Watchlist', cards: ['setups']}, {id: 'squeeze', name: 'Squeeze watch', cards: ['squeeze']}],
   tradelog: [{id: 'tradelog', name: 'Trade log', cards: ['tradelog']}],
-  bots: [{id: 'live', name: 'Live trading', cards: ['live']}, {id: 'tests', name: 'Test bots (lab strategies)', cards: ['tests']}, {id: 'lab', name: 'Strategy lab (simulations)', cards: ['lab']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
+  bots: [{id: 'follow', name: 'Bots to follow', cards: ['follow']}, {id: 'live', name: 'Live trading', cards: ['live']}, {id: 'tests', name: 'Test bots (lab strategies)', cards: ['tests']}, {id: 'lab', name: 'Strategy lab (simulations)', cards: ['lab']}, {id: 'bots', name: 'Backtest on past data', cards: ['bots']}],
 };
 let PAGE = 'market', VIEW = {};
 try { VIEW = JSON.parse(localStorage.getItem('ah-views') || '{}'); } catch {}
@@ -1670,6 +1675,7 @@ function afterShow(card) {
   if (f === 'vp') drawMainVP();
   if (f === 'tradelog') { TL = null; drawTradeLog(); }  // refetch so new trades show without a page reload
   if (f === 'live' || f === 'tests') Object.values(LIVE_CHARTS).forEach(c => c.resize());
+  if (f === 'follow') drawFollow();
   if (f === 'chart') { pc && pc.resize(); sc && sc.resize(); fc && fc.resize(); }
 }
 function showView(pg, view, push = true) {
@@ -1719,6 +1725,7 @@ function redrawAll() {
   try { drawBots(); } catch {}
   try { drawLive(); } catch {}
   try { drawTests(); } catch {}
+  try { drawFollow(); } catch {}
   try { drawTradeLog(); } catch {}
 }
 
@@ -2091,6 +2098,59 @@ async function drawTests() {
     () => openBot(b.name, 'test', TEST_COLORS[i % TEST_COLORS.length], 'T' + b.name.slice(-1)))));
   body.append(grid);
   groupTables(body, tb, trades);
+}
+
+// Bots to follow (owner, 9 Dec): what the best bots hold, just bought and are watching, side by side.
+const FOLLOW_DEFAULT = ['Bot B', 'Bot C', 'Test 2', 'Test 3'];
+const itemLink = n => { const a = mk('span', {style: 'cursor:pointer;text-decoration:underline dotted', title: 'Click for a quick chart'}, n); a.onclick = () => openQuick(n); return a; };
+async function drawFollow() {
+  const body = $('#followBody'); if (!body) return;
+  const D = await loadLive(); if (!D) { body.innerHTML = '<p class="empty">No bot data yet.</p>'; return; }
+  const all = [...D.sum.bots.map((b, i) => ({...b, kind: 'main', col: css(LIVE_COLORS[i % 4]), av: b.name.slice(-1), lbl: b.strategy_label || b.strategy || 'No strategy'})),
+    ...(D.sum.test_bots || []).map((b, i) => ({...b, kind: 'test', col: TEST_COLORS[i % TEST_COLORS.length], av: 'T' + b.name.slice(-1), lbl: b.label}))];
+  const ranked = [...all].sort((a, b) => b.ret - a.ret);
+  let mode = 'picks', picks = FOLLOW_DEFAULT;
+  try { mode = localStorage.getItem('ah-follow-mode') || 'picks'; const p = JSON.parse(localStorage.getItem('ah-follow-picks') || 'null'); if (Array.isArray(p)) picks = p; } catch {}
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} drawFollow(); };
+  const shown = mode === 'top3' ? ranked.slice(0, 3) : ranked.filter(b => picks.includes(b.name));
+  body.innerHTML = '';
+  body.append(mk('p', {class: 'sub', style: 'margin:0 0 8px'}, 'What the bots you follow hold, just bought and are watching. Bots buy only full setups, so their watchlists show what is close to a setup. Click an item for its quick chart, a bot for its full detail.'));
+  const ctl = mk('div', {class: 'chips', role: 'group', 'aria-label': 'Choose bots'});
+  const chip = (label, on, fn) => { const e = mk('button', {type: 'button', class: on ? 'on' : ''}, label); e.onclick = fn; return e; };
+  ctl.append(chip('Top 3 by return', mode === 'top3', () => save('ah-follow-mode', 'top3')), chip('My picks', mode === 'picks', () => save('ah-follow-mode', 'picks')));
+  if (mode === 'picks') ranked.forEach(b => ctl.append(chip(b.name, picks.includes(b.name), () => save('ah-follow-picks', JSON.stringify(picks.includes(b.name) ? picks.filter(x => x !== b.name) : [...picks, b.name])))));
+  body.append(ctl);
+  if (!shown.length) { body.append(mk('p', {class: 'empty'}, 'Pick at least one bot.')); return; }
+  const watchOf = b => b.kind === 'main' ? ((D.watch && D.watch.bot_watch && D.watch.bot_watch[b.name] && D.watch.bot_watch[b.name].items) || []).map(w => ({item: w.item, txt: w.status === 'Ready' ? 'Ready' : `${w.met}/${w.total} checks`, missing: (w.missing || []).join('; '), since: w.since}))
+    : (b.watch_items || []).map(n => ({item: n, txt: 'Watching', missing: '', since: null}));
+  const buysOf = b => D.trades.filter(t => t.bot === b.name && t.side === 'buy').slice(-6).reverse();
+  // summary
+  body.append(simpleTable(['Bot', 'Strategy', 'Balance', 'Return', 'Won', 'Closed', 'Holding', 'Watching'], shown.map(b => {
+    const n = mk('span', {style: 'cursor:pointer;font-weight:600;border-left:4px solid ' + b.col + ';padding-left:6px', title: 'Open bot detail'}, b.name); n.onclick = () => openBot(b.name, b.kind, b.col, b.av);
+    return [n, b.lbl, gold1(b.equity), {v: pctS(b.ret, 1), cls: bsc(b.ret)}, b.win_rate == null ? '–' : Math.round(b.win_rate * 100) + '%', String(b.closed), String((b.positions || []).length), String(watchOf(b).length)]; }), {left: [0, 1]}));
+  // where they agree
+  const agg = {};
+  shown.forEach(b => { (b.positions || []).forEach(p => (agg[p.item] = agg[p.item] || {h: [], w: [], b: []}).h.push(b.name));
+    watchOf(b).forEach(w => (agg[w.item] = agg[w.item] || {h: [], w: [], b: []}).w.push(b.name));
+    D.trades.filter(t => t.bot === b.name && t.side === 'buy' && Date.now() - Date.parse(t.ts) < 48 * 3600e3).forEach(t => { const a = (agg[t.item] = agg[t.item] || {h: [], w: [], b: []}); if (!a.b.includes(b.name)) a.b.push(b.name); }); });
+  const agree = Object.entries(agg).map(([item, a]) => ({item, a, n: new Set([...a.h, ...a.w, ...a.b]).size})).filter(x => x.n >= 2).sort((x, y) => y.n - x.n || y.a.h.length - x.a.h.length);
+  body.append(mk('h3', {class: 'subhead'}, 'Where they agree'));
+  body.append(simpleTable(['Item', 'Bots', 'Holding', 'Bought (48h)', 'Watching'], agree.map(x => [itemLink(x.item), String(x.n), x.a.h.join(', ') || '–', x.a.b.join(', ') || '–', x.a.w.join(', ') || '–']),
+    {left: [0, 2, 3, 4], empty: 'No item is held, bought or watched by two of these bots right now.'}));
+  // per bot
+  const grid = mk('div', {style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:12px'});
+  shown.forEach(b => {
+    const box = mk('div', {style: 'border:1px solid var(--border);border-top:4px solid ' + b.col + ';border-radius:10px;padding:10px'});
+    const h = mk('div', {style: 'display:flex;justify-content:space-between;align-items:baseline;gap:8px;cursor:pointer', title: 'Open bot detail'}, mk('strong', {}, b.name + ' · ' + b.lbl), mk('span', {class: 'pill ' + bsc(b.ret)}, pctS(b.ret, 1)));
+    h.onclick = () => openBot(b.name, b.kind, b.col, b.av); box.append(h);
+    box.append(mk('h4', {style: 'margin:10px 0 4px'}, 'Holding'));
+    box.append(simpleTable(['Item', 'Units', 'Bought', 'Now', 'Change'], (b.positions || []).map(p => { const now = p.now ?? p.entry; return [itemLink(p.item), p.qty.toLocaleString(), money(p.entry), money(now), {v: pctS(now / p.entry - 1, 1), cls: bsc(now / p.entry - 1), title: 'Since ' + fmtTime(Date.parse(p.since)) + (p.selling ? ' · selling' + (p.ask ? ' at ' + money(p.ask) : '') : '')}]; }), {left: [0], empty: 'Nothing held.'}));
+    box.append(mk('h4', {style: 'margin:10px 0 4px'}, 'Last buys'));
+    box.append(simpleTable(['When', 'Item', 'Units', 'Price'], buysOf(b).map(t => [fmtTime(Date.parse(t.ts)), itemLink(t.item), (+t.qty).toLocaleString(), money(+t.price)]), {left: [0, 1], empty: 'No buys yet.'}));
+    box.append(mk('h4', {style: 'margin:10px 0 4px'}, 'Watching'));
+    box.append(simpleTable(['Item', 'Status', 'Missing'], watchOf(b).slice(0, 12).map(w => [itemLink(w.item), w.txt, w.missing || '–']), {left: [0, 1, 2], empty: 'Not watching anything.', maxh: '260px'}));
+    grid.append(box); });
+  body.append(grid);
 }
 let BD_CHART = null;
 async function openBot(name, kind, col, avatar) {
