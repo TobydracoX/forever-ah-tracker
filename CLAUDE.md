@@ -381,10 +381,20 @@ What the real trades taught us, so the same reasoning gets applied next time:
     same mats. Weigh real endgame use.
 11. **Owner prefers not to buy on weekends** (prices feel a touch higher, more competition); bargains
     showed up Sunday afternoon anyway (Mojo flood), so scan, but expect fewer.
-12. **Data sanity first:** when an item's numbers look wrong (Elixir of Nature Power, Fire Charm
+12. **Patch risk (9 Dec):** Blizzard cut reagent amounts on 150+ recipes in one hotfix (Globe of Water, pearls, Heart of Fire,
+    elementals, dyes…). Thin-book squeeze plays and long holds in gear-crafting mats can lose their demand overnight.
+13. **Data sanity first:** when an item's numbers look wrong (Elixir of Nature Power, Fire Charm
     history, AH "bugged"), check the tracker and the pipeline (e.g. the 5–6 Dec brain crash) before trusting a signal.
 
 ## Market notes from conversations (4–9 Dec 2026)
+- **9 Dec hotfix: 150+ recipes got cheaper to craft** (Wowhead, "Massive Crafting Cost Nerfs"; mostly merchant-favor BoP
+  recipes per commenters). Reagent amounts cut: Mooncloth 12→4 (Bottomless Reagent Bag), Thorium/Heavy Thorium/Mithril
+  bars, **Globe of Water** (many recipes, e.g. 12→6), **Black Pearl**, Golden Pearl (to 1–2), Gold Bar, **Heart of Fire**,
+  Elemental Water/Air/Earth, Sulfuric Acid, dyes (Cerulean, Magenta, **Viridian**), Large Radiant Shard (to 1–2), Essence
+  of Earth 4→2, Nexus/Fel Crystal 4→2, Illusion Dust. Removed from some recipes: Essence of Air, Legionite Bar, Enchanted
+  Thorium Bar. Not touched: Black Lotus, Arcanite Bar, Arcane Crystal, Black Dragonscale, Powerful Mojo, Dark Iron Bar.
+  Lesson: **patch risk on reagents is real** — a hotfix can halve a reagent's demand overnight; check Wowhead/hotfix notes
+  before long holds in crafting mats, and prefer reagents consumed by raid consumables (flasks/potions) over gear mats.
 - **Black Lotus (9 Dec, raids open today):** ~7g 60s (28 Nov) → 15g 50s (4 Dec) → flat ~14g since 6 Dec. Buying rose from
   ~550/day (late Nov) to ~1,250/day; posting runs ~2× buying. 8 Dec ~9am Halifax someone bought it down to 242 listed, floor
   hit 19g for one snapshot, sellers posted ~300/h and listings reached 1,072 by mid-afternoon; floor back to 14g within ~6h.
@@ -592,3 +602,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-07: Mojo flip closed (20 @ ≈37s → ≈65s, ≈ +4g 95s); lesson 6 confirmed.
 - 2026-12-09: Supply-turn alert in `alerts.py` (`supply_watch` in targets.json), Black Lotus watched; hourly alert task prompt updated. Black Lotus notes.
 - 2026-12-09: Bots → 'Bots to follow' view (holdings, last buys, watchlists and overlap for chosen bots or the top 3 by return); simpleTable accepts DOM cells.
+- 2026-12-09: Notes: 9 Dec crafting-cost hotfix (reagents cut) and lesson 12 (patch risk).
