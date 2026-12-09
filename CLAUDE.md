@@ -17,7 +17,7 @@ prices, supply and full order books, and publishes a dashboard.
 - Market tracked: **US · Normal (PvE) ruleset · Alliance** auction house **#111**
 
 ## Owner context
-- Hunter (Beast Mastery while levelling), Alliance, US Normal. Level 52 (9 Dec). Herbalism 225 + Alchemy (dropped Skinning for
+- Hunter (Beast Mastery while levelling), Alliance, US Normal. Level 52 (9 Dec). Herbalism 225 + **Alchemy 300 (9 Dec)** (dropped Skinning for
   Alchemy on 6 Dec; may add Enchanting later). Transmute: Arcanite at 275 (recipe 5g, Alchemist
   Pestlezugg, Gadgetzan). Alchemy margin scan 6 Dec 08:04Z: Arcanite transmute ~+17g/craft,
   Undeath to Water ~+5.5g, Fire to Earth ~+2.5g (all transmutes share ONE cooldown, ~2 days on Forever; Undeath to Water recipe costs 159g, so it's never worth it over Arcanite);
@@ -609,3 +609,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-09: Bots → 'Bots to follow' view (holdings, last buys, watchlists and overlap for chosen bots or the top 3 by return); simpleTable accepts DOM cells.
 - 2026-12-09: Notes: 9 Dec crafting-cost hotfix (reagents cut) and lesson 12 (patch risk).
 - 2026-12-09: Re-ran the recipe crawler after the crafting-cost hotfix: Blizzard's API still shows the old reagent amounts (only 4 unrelated recipes changed), so hotfixed amounts come from Wowhead, not data/recipes.json. Hotfix mind map and table for the owner on a Whiteboard (https://claude.ai/artifact/3LoRs9vfBq6NaGkEhVHNJd).
+- 2026-12-09: Owner hit Alchemy 300. Margin check 15:23 Halifax: Arcanite transmute ≈ +15g, Legionite ≈ +16g (thin, 33 listed), Major Mender's ≈ +3.8g (17 listed), flasks only +1–2g with Lotus at 14g, most potions < 20s; raw herbs (Ghost Mushroom 73s, Arthas' Tears 59s, Gromsblood 59s, Dreamfoil 53s) usually beat crafting. Advice: transmute every cooldown, push Herbalism to 300 in Felwood.
