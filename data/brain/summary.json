@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:30:00Z",
+ "updated": "2026-12-10T23:30:01Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 956544,
-   "cash": 179514,
-   "ret": -0.0435,
-   "realized": 4589,
-   "closed": 151,
-   "win_rate": 0.358,
+   "equity": 944920,
+   "cash": 187275,
+   "ret": -0.0551,
+   "realized": -2690,
+   "closed": 152,
+   "win_rate": 0.355,
    "positions": [
     {
      "item": "Anvil",
@@ -38,9 +38,9 @@
      "item": "Bolt of Mageweave",
      "qty": 63,
      "entry": 3151,
-     "now": 3111,
+     "now": 3046,
      "since": "2026-12-10T00:53:44Z",
-     "ret": -0.0621,
+     "ret": -0.0817,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -48,41 +48,31 @@
      "item": "Mithril Ore",
      "qty": 179,
      "entry": 1116,
-     "now": 1120,
+     "now": 1111,
      "since": "2026-12-10T02:53:53Z",
-     "ret": -0.0466,
+     "ret": -0.0543,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
-     "item": "Elixir of Lesser Intellect",
-     "qty": 1,
-     "entry": 2544,
-     "now": 2449,
-     "since": "2026-12-10T08:29:51Z",
-     "ret": -0.0855,
-     "reason": "Entered Squeeze",
-     "selling": true
-    },
-    {
      "item": "Pitchblende",
-     "qty": 80,
+     "qty": 75,
      "entry": 2499,
      "now": 2450,
      "since": "2026-12-10T22:30:00Z",
      "ret": -0.0686,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2392521,
-   "cash": 2151738,
-   "ret": 1.3925,
-   "realized": 1337574,
+   "equity": 2386934,
+   "cash": 2157789,
+   "ret": 1.3869,
+   "realized": 1337556,
    "closed": 102,
    "win_rate": 0.676,
    "positions": [
@@ -128,7 +118,7 @@
     },
     {
      "item": "Pitchblende",
-     "qty": 55,
+     "qty": 50,
      "entry": 1213,
      "now": 2450,
      "since": "2026-12-10T20:29:55Z",
@@ -141,9 +131,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4833149,
+   "equity": 4835599,
    "cash": 3851546,
-   "ret": 3.8331,
+   "ret": 3.8356,
    "realized": 3774882,
    "closed": 108,
    "win_rate": 0.62,
@@ -162,9 +152,9 @@
      "item": "Devilsaur Leather",
      "qty": 35,
      "entry": 5610,
-     "now": 6000,
+     "now": 6058,
      "since": "2026-12-10T00:53:44Z",
-     "ret": 0.016,
+     "ret": 0.0259,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -172,9 +162,9 @@
      "item": "Heart of Fire",
      "qty": 33,
      "entry": 6015,
-     "now": 8198,
+     "now": 8498,
      "since": "2026-12-10T05:53:44Z",
-     "ret": 0.2948,
+     "ret": 0.3422,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +172,9 @@
      "item": "Cured Rugged Hide",
      "qty": 1,
      "entry": 141370,
-     "now": 133999,
+     "now": 131998,
      "since": "2026-12-10T10:29:50Z",
-     "ret": -0.0995,
+     "ret": -0.113,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +182,9 @@
      "item": "Essence of Air",
      "qty": 15,
      "entry": 12648,
-     "now": 12990,
+     "now": 12500,
      "since": "2026-12-10T19:29:56Z",
-     "ret": -0.0243,
+     "ret": -0.0611,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -238,14 +228,14 @@
    "state": "Squeeze",
    "expect": "up",
    "signals": 464,
-   "scored24": 417,
-   "hit24": 0.393,
+   "scored24": 419,
+   "hit24": 0.394,
    "miss24": 0.456,
-   "avg24": 0.001,
-   "scored72": 358,
+   "avg24": 0.0008,
+   "scored72": 360,
    "hit72": 0.517,
-   "miss72": 0.402,
-   "avg72": 0.0992
+   "miss72": 0.403,
+   "avg72": 0.0996
   },
   {
    "state": "Sellers backing off",
@@ -255,36 +245,36 @@
    "hit24": 0.531,
    "miss24": 0.346,
    "avg24": 0.1235,
-   "scored72": 219,
-   "hit72": 0.616,
-   "miss72": 0.274,
-   "avg72": 0.2093
+   "scored72": 221,
+   "hit72": 0.615,
+   "miss72": 0.276,
+   "avg72": 0.2139
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 347,
-   "scored24": 322,
-   "hit24": 0.354,
-   "miss24": 0.475,
-   "avg24": 0.146,
-   "scored72": 266,
-   "hit72": 0.274,
-   "miss72": 0.635,
-   "avg72": 0.1595
+   "signals": 348,
+   "scored24": 323,
+   "hit24": 0.356,
+   "miss24": 0.474,
+   "avg24": 0.1455,
+   "scored72": 268,
+   "hit72": 0.276,
+   "miss72": 0.634,
+   "avg72": 0.1606
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 603,
-   "scored24": 537,
+   "scored24": 539,
    "hit24": 0.499,
-   "miss24": 0.365,
-   "avg24": 0.0031,
-   "scored72": 434,
-   "hit72": 0.399,
-   "miss72": 0.482,
-   "avg72": 0.0572
+   "miss24": 0.364,
+   "avg24": 0.0029,
+   "scored72": 440,
+   "hit72": 0.405,
+   "miss72": 0.477,
+   "avg72": 0.054
   }
  ],
  "baseline": {
@@ -294,6 +284,17 @@
   "avg": 0.0656
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-10T23:30:01Z",
+   "item": "Cerulean Dye",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 8795,
+   "qty": 870,
+   "usual_q": 616,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-10T22:30:00Z",
    "item": "Greater Stoneshield Potion",
@@ -720,17 +721,6 @@
    "p0": 1263,
    "qty": 741,
    "usual_q": 486,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-10T09:29:52Z",
-   "item": "Recipe: Flask of Supreme Power",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1750000,
-   "qty": 19,
-   "usual_q": 14,
    "r24": null,
    "res24": ""
   }
