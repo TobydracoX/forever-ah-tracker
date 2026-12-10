@@ -28,7 +28,7 @@ prices, supply and full order books, and publishes a dashboard.
   Real trades and open positions are in the **Trade log** (`data/journal/trades.json`,
   `notes/trade_journal.md`): holding 19 Elixir of the Sages @ 42s 77c (sold 4 for 3g 56s on 2 Dec), 15 Elixir of the Mongoose
   @ 78s 67c (5 @ 74s + 10 @ 81s), 5 Major Mana Potion @ 1g 15s, 21 Globe of Water @ 4s 49c (6 Dec). Powerful Mojo flip closed 7 Dec: 20 @ ≈37s sold @ ≈65s, ≈ +4g 95s. Update them when the owner buys or
-  sells. Asked about TradeSkillMaster: advised skipping it for now (steep setup, edge is speed at
+  sells. **Since 10 Dec the owner holds nothing and asked to stop tracking holdings** ("my execution is good"): don't list holdings in scans or ask about fills; only log a trade if they report one. Asked about TradeSkillMaster: advised skipping it for now (steep setup, edge is speed at
   the AH, limited playtime); Auctionator if anything, plus Squeeze watch to know when to log in.
   A friend also trades (Burning Charm squeeze, below).
 - Prefers small, checkable steps; wants data kept forever; dashboard kept uncluttered
@@ -610,3 +610,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-09: Notes: 9 Dec crafting-cost hotfix (reagents cut) and lesson 12 (patch risk).
 - 2026-12-09: Re-ran the recipe crawler after the crafting-cost hotfix: Blizzard's API still shows the old reagent amounts (only 4 unrelated recipes changed), so hotfixed amounts come from Wowhead, not data/recipes.json. Hotfix mind map and table for the owner on a Whiteboard (https://claude.ai/artifact/3LoRs9vfBq6NaGkEhVHNJd).
 - 2026-12-09: Owner hit Alchemy 300. Margin check 15:23 Halifax: Arcanite transmute ≈ +15g, Legionite ≈ +16g (thin, 33 listed), Major Mender's ≈ +3.8g (17 listed), flasks only +1–2g with Lotus at 14g, most potions < 20s; raw herbs (Ghost Mushroom 73s, Arthas' Tears 59s, Gromsblood 59s, Dreamfoil 53s) usually beat crafting. Advice: transmute every cooldown, push Herbalism to 300 in Felwood.
+- 2026-12-10: Owner sold everything (Sages, Mongoose, Major Mana 'in good profit'; also Red Dragonscale/Globe leftovers) and asked to stop tracking holdings; open trades marked 'Closed (not tracked)', excluded from totals. Holding alerts now have nothing to watch; buy targets and the Black Lotus supply watch stay.
