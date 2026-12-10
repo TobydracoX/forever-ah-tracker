@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T00:53:44Z",
+ "updated": "2026-12-10T01:53:52Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,23 +7,13 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 1227200,
-   "cash": 474936,
-   "ret": 0.2272,
-   "realized": 278677,
-   "closed": 145,
-   "win_rate": 0.372,
+   "equity": 1166206,
+   "cash": 476067,
+   "ret": 0.1662,
+   "realized": 222182,
+   "closed": 146,
+   "win_rate": 0.37,
    "positions": [
-    {
-     "item": "Master Forge",
-     "qty": 3,
-     "entry": 50898,
-     "now": 50898,
-     "since": "2026-12-05T11:04:37Z",
-     "ret": -0.05,
-     "reason": "Entered Squeeze",
-     "selling": false
-    },
     {
      "item": "Anvil",
      "qty": 11,
@@ -46,13 +36,13 @@
     },
     {
      "item": "Khadgar's Whisker",
-     "qty": 141,
+     "qty": 68,
      "entry": 1416,
      "now": 1364,
      "since": "2026-12-09T23:53:38Z",
      "ret": -0.0849,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Swiftness Potion",
@@ -68,9 +58,19 @@
      "item": "Bolt of Mageweave",
      "qty": 63,
      "entry": 3151,
-     "now": 3090,
+     "now": 3034,
      "since": "2026-12-10T00:53:44Z",
-     "ret": -0.0684,
+     "ret": -0.0853,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Blindweed",
+     "qty": 28,
+     "entry": 7089,
+     "now": 6800,
+     "since": "2026-12-10T01:53:52Z",
+     "ret": -0.0887,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,12 +79,12 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2304636,
-   "cash": 2160388,
-   "ret": 1.3046,
-   "realized": 1315008,
-   "closed": 100,
-   "win_rate": 0.68,
+   "equity": 2387922,
+   "cash": 2180716,
+   "ret": 1.3879,
+   "realized": 1312692,
+   "closed": 101,
+   "win_rate": 0.673,
    "positions": [
     {
      "item": "EZ-Thro Shell",
@@ -107,22 +107,12 @@
      "selling": false
     },
     {
-     "item": "Huge Emerald",
-     "qty": 2,
-     "entry": 11322,
-     "now": 10898,
-     "since": "2026-12-09T06:23:24Z",
-     "ret": -0.0856,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": true
-    },
-    {
      "item": "Journeyman Campfire Kit",
      "qty": 19,
      "entry": 4584,
-     "now": 4494,
+     "now": 4584,
      "since": "2026-12-09T18:23:10Z",
-     "ret": -0.0687,
+     "ret": -0.05,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -130,9 +120,9 @@
      "item": "Red Dragonscale",
      "qty": 20,
      "entry": 1593,
-     "now": 1583,
+     "now": 5900,
      "since": "2026-12-09T21:53:27Z",
-     "ret": -0.056,
+     "ret": 2.5185,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -141,10 +131,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4722962,
-   "cash": 3856500,
-   "ret": 3.723,
-   "realized": 3777560,
+   "equity": 4715970,
+   "cash": 3861925,
+   "ret": 3.716,
+   "realized": 3775437,
    "closed": 101,
    "win_rate": 0.653,
    "positions": [
@@ -160,11 +150,11 @@
     },
     {
      "item": "Maker's Spark",
-     "qty": 14,
+     "qty": 13,
      "entry": 7548,
-     "now": 5936,
+     "now": 5720,
      "since": "2026-12-09T02:23:41Z",
-     "ret": -0.2529,
+     "ret": -0.2801,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -182,9 +172,9 @@
      "item": "Essence of Earth",
      "qty": 7,
      "entry": 26518,
-     "now": 28997,
+     "now": 28500,
      "since": "2026-12-09T14:23:04Z",
-     "ret": 0.0388,
+     "ret": 0.021,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +182,9 @@
      "item": "Black Dragonscale",
      "qty": 106,
      "entry": 1884,
-     "now": 1998,
+     "now": 1990,
      "since": "2026-12-09T20:23:11Z",
-     "ret": 0.0075,
+     "ret": 0.0035,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -224,30 +214,30 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1429480,
-   "cash": 1237021,
-   "ret": 0.4295,
-   "realized": 519481,
+   "equity": 1361223,
+   "cash": 1237686,
+   "ret": 0.3612,
+   "realized": 516372,
    "closed": 20,
    "win_rate": 0.6,
    "positions": [
     {
      "item": "Giant Clam Scorcho",
-     "qty": 24,
+     "qty": 23,
      "entry": 3774,
-     "now": 3774,
+     "now": 800,
      "since": "2026-12-04T21:04:43Z",
-     "ret": -0.05,
+     "ret": -0.7986,
      "reason": "Random pick",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Stranglevine",
      "qty": 187,
      "entry": 1026,
-     "now": 599,
+     "now": 597,
      "since": "2026-12-08T17:23:04Z",
-     "ret": -0.4454,
+     "ret": -0.4472,
      "reason": "Random pick",
      "selling": false
     }
@@ -258,54 +248,54 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 448,
-   "scored24": 395,
-   "hit24": 0.387,
-   "miss24": 0.461,
-   "avg24": 0.0017,
-   "scored72": 323,
-   "hit72": 0.511,
-   "miss72": 0.406,
-   "avg72": 0.092
+   "signals": 449,
+   "scored24": 397,
+   "hit24": 0.385,
+   "miss24": 0.463,
+   "avg24": 0.0,
+   "scored72": 326,
+   "hit72": 0.512,
+   "miss72": 0.405,
+   "avg72": 0.0932
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 260,
-   "scored24": 241,
+   "scored24": 243,
    "hit24": 0.519,
-   "miss24": 0.357,
-   "avg24": 0.1208,
-   "scored72": 203,
-   "hit72": 0.616,
-   "miss72": 0.276,
-   "avg72": 0.2076
+   "miss24": 0.358,
+   "avg24": 0.1212,
+   "scored72": 205,
+   "hit72": 0.615,
+   "miss72": 0.273,
+   "avg72": 0.21
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 325,
-   "scored24": 297,
-   "hit24": 0.34,
-   "miss24": 0.495,
-   "avg24": 0.1586,
-   "scored72": 243,
-   "hit72": 0.28,
+   "scored24": 298,
+   "hit24": 0.339,
+   "miss24": 0.493,
+   "avg24": 0.158,
+   "scored72": 248,
+   "hit72": 0.282,
    "miss72": 0.621,
-   "avg72": 0.1251
+   "avg72": 0.1324
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 559,
-   "scored24": 496,
-   "hit24": 0.51,
-   "miss24": 0.353,
-   "avg24": -0.0021,
-   "scored72": 400,
-   "hit72": 0.4,
-   "miss72": 0.477,
-   "avg72": 0.0531
+   "scored24": 498,
+   "hit24": 0.508,
+   "miss24": 0.355,
+   "avg24": -0.0013,
+   "scored72": 401,
+   "hit72": 0.399,
+   "miss72": 0.479,
+   "avg72": 0.0537
   }
  ],
  "baseline": {
@@ -315,6 +305,17 @@
   "avg": 0.0656
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-10T01:53:52Z",
+   "item": "Blindweed",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 6800,
+   "qty": 3690,
+   "usual_q": 1921,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-10T00:53:44Z",
    "item": "Swiftness Potion",
@@ -741,17 +742,6 @@
    "p0": 1575,
    "qty": 212,
    "usual_q": 446,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-09T16:23:09Z",
-   "item": "Legionite Bar",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 374398,
-   "qty": 29,
-   "usual_q": 41,
    "r24": null,
    "res24": ""
   }
