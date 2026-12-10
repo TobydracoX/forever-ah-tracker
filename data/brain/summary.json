@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T20:29:55Z",
+ "updated": "2026-12-10T21:29:56Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 991152,
+   "equity": 989852,
    "cash": 184898,
-   "ret": -0.0088,
+   "ret": -0.0101,
    "realized": 40316,
    "closed": 150,
    "win_rate": 0.36,
@@ -38,9 +38,9 @@
      "item": "Bolt of Mageweave",
      "qty": 63,
      "entry": 3151,
-     "now": 3111,
+     "now": 3129,
      "since": "2026-12-10T00:53:44Z",
-     "ret": -0.0621,
+     "ret": -0.0566,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -48,9 +48,9 @@
      "item": "Mithril Ore",
      "qty": 179,
      "entry": 1116,
-     "now": 1138,
+     "now": 1129,
      "since": "2026-12-10T02:53:53Z",
-     "ret": -0.0313,
+     "ret": -0.0389,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Arcane Elixir",
      "qty": 29,
      "entry": 6799,
-     "now": 6491,
+     "now": 6456,
      "since": "2026-12-10T14:29:50Z",
-     "ret": -0.093,
+     "ret": -0.0979,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2325489,
+   "equity": 2325649,
    "cash": 2149411,
-   "ret": 1.3255,
+   "ret": 1.3256,
    "realized": 1336460,
    "closed": 102,
    "win_rate": 0.676,
@@ -130,9 +130,9 @@
      "item": "Pitchblende",
      "qty": 56,
      "entry": 1213,
-     "now": 1190,
+     "now": 1193,
      "since": "2026-12-10T20:29:55Z",
-     "ret": -0.068,
+     "ret": -0.0657,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -141,9 +141,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4799580,
+   "equity": 4803918,
    "cash": 3851546,
-   "ret": 3.7996,
+   "ret": 3.8039,
    "realized": 3774882,
    "closed": 108,
    "win_rate": 0.62,
@@ -172,9 +172,9 @@
      "item": "Heart of Fire",
      "qty": 33,
      "entry": 6015,
-     "now": 7899,
+     "now": 8048,
      "since": "2026-12-10T05:53:44Z",
-     "ret": 0.2476,
+     "ret": 0.2711,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +182,9 @@
      "item": "Cured Rugged Hide",
      "qty": 1,
      "entry": 141370,
-     "now": 136880,
+     "now": 135838,
      "since": "2026-12-10T10:29:50Z",
-     "ret": -0.0802,
+     "ret": -0.0872,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +192,9 @@
      "item": "Essence of Air",
      "qty": 15,
      "entry": 12648,
-     "now": 12900,
+     "now": 12945,
      "since": "2026-12-10T19:29:56Z",
-     "ret": -0.0311,
+     "ret": -0.0277,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -224,24 +224,13 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1351621,
-   "cash": 1344187,
-   "ret": 0.3516,
-   "realized": 358553,
-   "closed": 21,
-   "win_rate": 0.571,
-   "positions": [
-    {
-     "item": "Stranglevine",
-     "qty": 14,
-     "entry": 1026,
-     "now": 559,
-     "since": "2026-12-08T17:23:04Z",
-     "ret": -0.4824,
-     "reason": "Random pick",
-     "selling": true
-    }
-   ]
+   "equity": 1350531,
+   "cash": 1350531,
+   "ret": 0.3505,
+   "realized": 350531,
+   "closed": 22,
+   "win_rate": 0.545,
+   "positions": []
   }
  ],
  "signals": [
@@ -266,15 +255,15 @@
    "hit24": 0.531,
    "miss24": 0.346,
    "avg24": 0.1235,
-   "scored72": 216,
-   "hit72": 0.616,
-   "miss72": 0.273,
-   "avg72": 0.2088
+   "scored72": 217,
+   "hit72": 0.618,
+   "miss72": 0.272,
+   "avg72": 0.2108
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 346,
+   "signals": 347,
    "scored24": 319,
    "hit24": 0.348,
    "miss24": 0.48,
@@ -287,15 +276,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 600,
+   "signals": 601,
    "scored24": 537,
    "hit24": 0.499,
    "miss24": 0.365,
    "avg24": 0.0031,
-   "scored72": 429,
-   "hit72": 0.399,
-   "miss72": 0.483,
-   "avg72": 0.0586
+   "scored72": 432,
+   "hit72": 0.4,
+   "miss72": 0.481,
+   "avg72": 0.0569
   }
  ],
  "baseline": {
@@ -305,6 +294,28 @@
   "avg": 0.0656
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-10T21:29:56Z",
+   "item": "Thorium Grenade",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 5899,
+   "qty": 501,
+   "usual_q": 211,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-10T21:29:56Z",
+   "item": "Perfect Deviate Scale",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1387,
+   "qty": 276,
+   "usual_q": 238,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-10T20:29:55Z",
    "item": "Gift of Arthas",
@@ -720,28 +731,6 @@
    "p0": 160046,
    "qty": 348,
    "usual_q": 151,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-10T09:29:52Z",
-   "item": "Pitchblende",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1249,
-   "qty": 320,
-   "usual_q": 1056,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-10T09:29:52Z",
-   "item": "Grave Moss",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1380,
-   "qty": 1663,
-   "usual_q": 2243,
    "r24": null,
    "res24": ""
   }
