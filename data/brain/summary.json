@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:30:08Z",
+ "updated": "2026-12-11T04:30:09Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 834659,
-   "cash": 95416,
-   "ret": -0.1653,
-   "realized": -80276,
-   "closed": 152,
-   "win_rate": 0.355,
+   "equity": 822987,
+   "cash": 201849,
+   "ret": -0.177,
+   "realized": -121579,
+   "closed": 153,
+   "win_rate": 0.353,
    "positions": [
     {
      "item": "Anvil",
@@ -38,29 +38,19 @@
      "item": "Bolt of Mageweave",
      "qty": 63,
      "entry": 3151,
-     "now": 3048,
+     "now": 3000,
      "since": "2026-12-10T00:53:44Z",
-     "ret": -0.0811,
+     "ret": -0.0955,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
      "item": "Mithril Ore",
-     "qty": 179,
+     "qty": 87,
      "entry": 1116,
-     "now": 1050,
+     "now": 1025,
      "since": "2026-12-10T02:53:53Z",
-     "ret": -0.1062,
-     "reason": "Entered Squeeze",
-     "selling": false
-    },
-    {
-     "item": "Pitchblende",
-     "qty": 18,
-     "entry": 2499,
-     "now": 1196,
-     "since": "2026-12-10T22:30:00Z",
-     "ret": -0.5453,
+     "ret": -0.1275,
      "reason": "Entered Squeeze",
      "selling": true
     },
@@ -68,9 +58,9 @@
      "item": "Heavy Runecloth Bandage",
      "qty": 142,
      "entry": 1103,
-     "now": 1082,
+     "now": 1075,
      "since": "2026-12-11T02:30:07Z",
-     "ret": -0.0681,
+     "ret": -0.0741,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,12 +69,12 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2454449,
-   "cash": 2220665,
-   "ret": 1.4544,
-   "realized": 1332604,
-   "closed": 103,
-   "win_rate": 0.67,
+   "equity": 2323211,
+   "cash": 2229233,
+   "ret": 1.3232,
+   "realized": 1329700,
+   "closed": 104,
+   "win_rate": 0.663,
    "positions": [
     {
      "item": "EZ-Thro Shell",
@@ -95,16 +85,6 @@
      "ret": -0.05,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
-    },
-    {
-     "item": "Strong Flux",
-     "qty": 1,
-     "entry": 1989,
-     "now": 1949,
-     "since": "2026-12-07T21:04:41Z",
-     "ret": -0.0691,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": true
     },
     {
      "item": "Journeyman Campfire Kit",
@@ -118,11 +98,11 @@
     },
     {
      "item": "Sunny Tea",
-     "qty": 5,
+     "qty": 2,
      "entry": 3160,
-     "now": 29999,
+     "now": 2390,
      "since": "2026-12-10T19:29:56Z",
-     "ret": 8.0187,
+     "ret": -0.2815,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": true
     }
@@ -131,9 +111,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4791862,
+   "equity": 4794399,
    "cash": 3808565,
-   "ret": 3.7919,
+   "ret": 3.7944,
    "realized": 3741897,
    "closed": 109,
    "win_rate": 0.615,
@@ -152,9 +132,9 @@
      "item": "Devilsaur Leather",
      "qty": 35,
      "entry": 5610,
-     "now": 6794,
+     "now": 6796,
      "since": "2026-12-10T00:53:44Z",
-     "ret": 0.1505,
+     "ret": 0.1508,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -162,9 +142,9 @@
      "item": "Heart of Fire",
      "qty": 33,
      "entry": 6015,
-     "now": 7000,
+     "now": 7200,
      "since": "2026-12-10T05:53:44Z",
-     "ret": 0.1056,
+     "ret": 0.1372,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -172,9 +152,9 @@
      "item": "Cured Rugged Hide",
      "qty": 1,
      "entry": 141370,
-     "now": 129000,
+     "now": 125000,
      "since": "2026-12-10T10:29:50Z",
-     "ret": -0.1331,
+     "ret": -0.16,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -214,13 +194,24 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1350531,
-   "cash": 1350531,
-   "ret": 0.3505,
+   "equity": 1337717,
+   "cash": 1187062,
+   "ret": 0.3377,
    "realized": 350531,
    "closed": 22,
    "win_rate": 0.545,
-   "positions": []
+   "positions": [
+    {
+     "item": "Elemental Air",
+     "qty": 23,
+     "entry": 7107,
+     "now": 6895,
+     "since": "2026-12-11T04:30:09Z",
+     "ret": -0.0783,
+     "reason": "Random pick",
+     "selling": false
+    }
+   ]
   }
  ],
  "signals": [
@@ -232,23 +223,23 @@
    "hit24": 0.387,
    "miss24": 0.462,
    "avg24": -0.0025,
-   "scored72": 366,
+   "scored72": 368,
    "hit72": 0.516,
-   "miss72": 0.404,
-   "avg72": 0.0985
+   "miss72": 0.405,
+   "avg72": 0.0977
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 271,
-   "scored24": 256,
+   "scored24": 258,
    "hit24": 0.527,
-   "miss24": 0.352,
-   "avg24": 0.1214,
-   "scored72": 222,
-   "hit72": 0.613,
-   "miss72": 0.279,
-   "avg72": 0.2126
+   "miss24": 0.349,
+   "avg24": 0.1213,
+   "scored72": 223,
+   "hit72": 0.61,
+   "miss72": 0.283,
+   "avg72": 0.2108
   },
   {
    "state": "Undercut race",
@@ -258,23 +249,23 @@
    "hit24": 0.358,
    "miss24": 0.472,
    "avg24": 0.1442,
-   "scored72": 271,
-   "hit72": 0.284,
-   "miss72": 0.627,
-   "avg72": 0.1556
+   "scored72": 273,
+   "hit72": 0.286,
+   "miss72": 0.626,
+   "avg72": 0.1552
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 608,
-   "scored24": 547,
+   "scored24": 550,
    "hit24": 0.505,
-   "miss24": 0.358,
-   "avg24": -0.0012,
-   "scored72": 446,
-   "hit72": 0.404,
-   "miss72": 0.475,
-   "avg72": 0.0586
+   "miss24": 0.356,
+   "avg24": -0.0025,
+   "scored72": 450,
+   "hit72": 0.4,
+   "miss72": 0.478,
+   "avg72": 0.0591
   }
  ],
  "baseline": {
