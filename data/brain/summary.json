@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:29:52Z",
+ "updated": "2026-12-12T17:29:53Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 973118,
+   "equity": 971781,
    "cash": 380151,
-   "ret": -0.0269,
+   "ret": -0.0282,
    "realized": 9194,
    "closed": 165,
    "win_rate": 0.345,
@@ -48,9 +48,9 @@
      "item": "Elixir of Greater Intellect",
      "qty": 14,
      "entry": 3568,
-     "now": 3499,
+     "now": 3400,
      "since": "2026-12-12T14:29:49Z",
-     "ret": -0.0684,
+     "ret": -0.0947,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -58,9 +58,9 @@
      "item": "Dark Iron Bar",
      "qty": 7,
      "entry": 28048,
-     "now": 27502,
+     "now": 27499,
      "since": "2026-12-12T16:29:52Z",
-     "ret": -0.0685,
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -69,10 +69,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2592759,
-   "cash": 2037632,
-   "ret": 1.5928,
-   "realized": 1425309,
+   "equity": 2588768,
+   "cash": 2040186,
+   "ret": 1.5888,
+   "realized": 1425619,
    "closed": 112,
    "win_rate": 0.643,
    "positions": [
@@ -98,11 +98,11 @@
     },
     {
      "item": "Dense Dynamite",
-     "qty": 42,
+     "qty": 41,
      "entry": 2244,
-     "now": 2790,
+     "now": 2690,
      "since": "2026-12-11T21:29:51Z",
-     "ret": 0.1811,
+     "ret": 0.1388,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": true
     },
@@ -141,9 +141,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4860517,
+   "equity": 4867499,
    "cash": 3934289,
-   "ret": 3.8605,
+   "ret": 3.8675,
    "realized": 3865961,
    "closed": 119,
    "win_rate": 0.58,
@@ -182,9 +182,9 @@
      "item": "Magenta Dye",
      "qty": 65,
      "entry": 2094,
-     "now": 1960,
+     "now": 1948,
      "since": "2026-12-12T01:30:00Z",
-     "ret": -0.1108,
+     "ret": -0.1162,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Elixir of Shadow Power",
      "qty": 15,
      "entry": 13303,
-     "now": 12500,
+     "now": 13042,
      "since": "2026-12-12T08:29:56Z",
-     "ret": -0.1073,
+     "ret": -0.0686,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -263,19 +263,19 @@
    "hit24": 0.372,
    "miss24": 0.479,
    "avg24": -0.0149,
-   "scored72": 406,
-   "hit72": 0.493,
-   "miss72": 0.426,
-   "avg72": 0.0772
+   "scored72": 407,
+   "hit72": 0.491,
+   "miss72": 0.428,
+   "avg72": 0.0762
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 308,
-   "scored24": 275,
-   "hit24": 0.502,
-   "miss24": 0.371,
-   "avg24": 0.1097,
+   "signals": 309,
+   "scored24": 276,
+   "hit24": 0.504,
+   "miss24": 0.37,
+   "avg24": 0.11,
    "scored72": 246,
    "hit72": 0.602,
    "miss72": 0.293,
@@ -284,7 +284,7 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 423,
+   "signals": 428,
    "scored24": 365,
    "hit24": 0.386,
    "miss24": 0.452,
@@ -297,15 +297,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 648,
+   "signals": 649,
    "scored24": 600,
    "hit24": 0.53,
    "miss24": 0.338,
    "avg24": -0.0135,
-   "scored72": 524,
-   "hit72": 0.414,
-   "miss72": 0.456,
-   "avg72": 0.0376
+   "scored72": 525,
+   "hit72": 0.415,
+   "miss72": 0.455,
+   "avg72": 0.0372
   }
  ],
  "baseline": {
@@ -315,6 +315,83 @@
   "avg": 0.0377
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Gift of Arthas",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 8800,
+   "qty": 997,
+   "usual_q": 470,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Goblin Sapper Charge",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 4950,
+   "qty": 690,
+   "usual_q": 888,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Mithril Casing",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3375,
+   "qty": 290,
+   "usual_q": 396,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Viridian Dye",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 2395,
+   "qty": 2049,
+   "usual_q": 967,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Ghost Mushroom",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 5495,
+   "qty": 2484,
+   "usual_q": 1166,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Gromsblood",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 5266,
+   "qty": 2428,
+   "usual_q": 4480,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T17:29:53Z",
+   "item": "Demonsage",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 7198,
+   "qty": 2101,
+   "usual_q": 2707,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-12T16:29:52Z",
    "item": "Dark Iron Bar",
@@ -675,83 +752,6 @@
    "p0": 4900,
    "qty": 1934,
    "usual_q": 1039,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Flask of Supreme Power",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 274047,
-   "qty": 209,
-   "usual_q": 215,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Major Mana Potion",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 14440,
-   "qty": 1951,
-   "usual_q": 1465,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Superior Mana Potion",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 6998,
-   "qty": 1802,
-   "usual_q": 445,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Major Rejuvenation Potion",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 19000,
-   "qty": 89,
-   "usual_q": 68,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Bolt of Mageweave",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 2998,
-   "qty": 2026,
-   "usual_q": 1301,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Dark Iron Bomb",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 14400,
-   "qty": 56,
-   "usual_q": 137,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-12T09:29:51Z",
-   "item": "Sungrass",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1706,
-   "qty": 5812,
-   "usual_q": 4691,
    "r24": null,
    "res24": ""
   }
