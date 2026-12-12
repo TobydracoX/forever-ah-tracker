@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:30:02Z",
+ "updated": "2026-12-12T03:30:03Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 742637,
-   "cash": 344,
-   "ret": -0.2574,
-   "realized": -219868,
-   "closed": 157,
-   "win_rate": 0.344,
+   "equity": 755875,
+   "cash": 28073,
+   "ret": -0.2441,
+   "realized": -237117,
+   "closed": 158,
+   "win_rate": 0.342,
    "positions": [
     {
      "item": "Anvil",
@@ -48,19 +48,9 @@
      "item": "Heavy Runecloth Bandage",
      "qty": 142,
      "entry": 1103,
-     "now": 1174,
+     "now": 1173,
      "since": "2026-12-11T02:30:07Z",
-     "ret": 0.0112,
-     "reason": "Entered Squeeze",
-     "selling": false
-    },
-    {
-     "item": "Greater Eternal Essence",
-     "qty": 3,
-     "entry": 39472,
-     "now": 36999,
-     "since": "2026-12-11T20:29:51Z",
-     "ret": -0.1095,
+     "ret": 0.0103,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +58,19 @@
      "item": "Mithril Casing",
      "qty": 23,
      "entry": 3563,
-     "now": 3490,
+     "now": 3485,
      "since": "2026-12-11T22:29:54Z",
-     "ret": -0.0695,
+     "ret": -0.0708,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "SAF-T Casing",
+     "qty": 12,
+     "entry": 6120,
+     "now": 8000,
+     "since": "2026-12-12T03:30:03Z",
+     "ret": 0.2418,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,12 +79,12 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2308027,
-   "cash": 1926483,
-   "ret": 1.308,
-   "realized": 1322022,
-   "closed": 109,
-   "win_rate": 0.642,
+   "equity": 2340677,
+   "cash": 2123773,
+   "ret": 1.3407,
+   "realized": 1350303,
+   "closed": 111,
+   "win_rate": 0.64,
    "positions": [
     {
      "item": "Journeyman Campfire Kit",
@@ -107,32 +107,22 @@
      "selling": false
     },
     {
-     "item": "Large Radiant Shard",
-     "qty": 16,
-     "entry": 12314,
-     "now": 12850,
-     "since": "2026-12-11T19:29:51Z",
-     "ret": -0.0086,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
-    },
-    {
      "item": "Dense Dynamite",
      "qty": 44,
      "entry": 2244,
-     "now": 2200,
+     "now": 2299,
      "since": "2026-12-11T21:29:51Z",
-     "ret": -0.0686,
+     "ret": -0.0267,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
     {
-     "item": "The Big One",
-     "qty": 1,
-     "entry": 4100,
-     "now": 3553,
-     "since": "2026-12-12T02:30:02Z",
-     "ret": -0.1767,
+     "item": "Star Wood",
+     "qty": 7,
+     "entry": 4588,
+     "now": 4499,
+     "since": "2026-12-12T03:30:03Z",
+     "ret": -0.0684,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -141,9 +131,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4892303,
+   "equity": 4887980,
    "cash": 4056826,
-   "ret": 3.8923,
+   "ret": 3.888,
    "realized": 3975993,
    "closed": 116,
    "win_rate": 0.595,
@@ -192,9 +182,9 @@
      "item": "Righteous Orb",
      "qty": 5,
      "entry": 38760,
-     "now": 38000,
+     "now": 37090,
      "since": "2026-12-12T01:30:00Z",
-     "ret": -0.0686,
+     "ret": -0.0909,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -224,9 +214,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1412844,
+   "equity": 1404108,
    "cash": 988244,
-   "ret": 0.4128,
+   "ret": 0.4041,
    "realized": 350531,
    "closed": 22,
    "win_rate": 0.545,
@@ -235,9 +225,9 @@
      "item": "Elemental Air",
      "qty": 23,
      "entry": 7107,
-     "now": 10996,
+     "now": 10600,
      "since": "2026-12-11T04:30:09Z",
-     "ret": 0.4698,
+     "ret": 0.4169,
      "reason": "Random pick",
      "selling": false
     },
@@ -245,9 +235,9 @@
      "item": "Smoked Desert Dumplings",
      "qty": 88,
      "entry": 2259,
-     "now": 2205,
+     "now": 2204,
      "since": "2026-12-11T22:29:54Z",
-     "ret": -0.0727,
+     "ret": -0.0731,
      "reason": "Random pick",
      "selling": false
     }
@@ -258,54 +248,54 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 496,
-   "scored24": 435,
-   "hit24": 0.382,
+   "signals": 497,
+   "scored24": 439,
+   "hit24": 0.383,
    "miss24": 0.469,
-   "avg24": -0.0067,
-   "scored72": 390,
-   "hit72": 0.508,
-   "miss72": 0.41,
-   "avg72": 0.0889
+   "avg24": -0.007,
+   "scored72": 391,
+   "hit72": 0.509,
+   "miss72": 0.409,
+   "avg72": 0.0898
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 294,
-   "scored24": 261,
-   "hit24": 0.521,
-   "miss24": 0.356,
-   "avg24": 0.119,
-   "scored72": 236,
-   "hit72": 0.61,
-   "miss72": 0.288,
-   "avg72": 0.2005
+   "signals": 296,
+   "scored24": 262,
+   "hit24": 0.523,
+   "miss24": 0.355,
+   "avg24": 0.1191,
+   "scored72": 237,
+   "hit72": 0.612,
+   "miss72": 0.287,
+   "avg72": 0.1999
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 381,
-   "scored24": 348,
-   "hit24": 0.382,
-   "miss24": 0.451,
-   "avg24": 0.1296,
-   "scored72": 299,
-   "hit72": 0.298,
-   "miss72": 0.602,
-   "avg72": 0.1441
+   "signals": 382,
+   "scored24": 350,
+   "hit24": 0.386,
+   "miss24": 0.449,
+   "avg24": 0.1278,
+   "scored72": 301,
+   "hit72": 0.299,
+   "miss72": 0.601,
+   "avg72": 0.1429
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 633,
-   "scored24": 585,
-   "hit24": 0.52,
-   "miss24": 0.345,
-   "avg24": -0.0077,
-   "scored72": 497,
+   "signals": 635,
+   "scored24": 587,
+   "hit24": 0.521,
+   "miss24": 0.344,
+   "avg24": -0.009,
+   "scored72": 498,
    "hit72": 0.392,
-   "miss72": 0.479,
-   "avg72": 0.0549
+   "miss72": 0.48,
+   "avg72": 0.0552
   }
  ],
  "baseline": {
@@ -315,6 +305,72 @@
   "avg": 0.0377
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "Elixir of Brute Force",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 13997,
+   "qty": 567,
+   "usual_q": 139,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "Star Ruby",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 5589,
+   "qty": 507,
+   "usual_q": 365,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "Greenhouse",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 7275,
+   "qty": 15,
+   "usual_q": 99,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "SAF-T Casing",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 8000,
+   "qty": 121,
+   "usual_q": 103,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "The Big One",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 3553,
+   "qty": 41,
+   "usual_q": 213,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-12T03:30:03Z",
+   "item": "SAF-T Jumbo Dynamite",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 7784,
+   "qty": 5,
+   "usual_q": 30,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-12T02:30:02Z",
    "item": "Mighty Rage Potion",
@@ -686,72 +742,6 @@
    "p0": 4046,
    "qty": 531,
    "usual_q": 738,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T18:29:50Z",
-   "item": "Large Radiant Shard",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 12850,
-   "qty": 676,
-   "usual_q": 1145,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T18:29:50Z",
-   "item": "Star Ruby",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 7467,
-   "qty": 519,
-   "usual_q": 382,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T18:29:50Z",
-   "item": "Huge Emerald",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 18476,
-   "qty": 314,
-   "usual_q": 237,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T18:29:50Z",
-   "item": "Plaguebloom",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 2049,
-   "qty": 7020,
-   "usual_q": 5191,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T17:29:50Z",
-   "item": "Dense Dynamite",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 2298,
-   "qty": 283,
-   "usual_q": 960,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-11T16:29:47Z",
-   "item": "Flask of Supreme Power",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 369997,
-   "qty": 223,
-   "usual_q": 230,
    "r24": null,
    "res24": ""
   }
