@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:29:48Z",
+ "updated": "2026-12-13T15:29:50Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 715288,
-   "cash": 81668,
-   "ret": -0.2847,
-   "realized": -229099,
+   "equity": 699280,
+   "cash": 247726,
+   "ret": -0.3007,
+   "realized": -257575,
    "closed": 173,
    "win_rate": 0.329,
    "positions": [
@@ -46,13 +46,13 @@
     },
     {
      "item": "Thorium Bar",
-     "qty": 81,
+     "qty": 2,
      "entry": 2446,
-     "now": 2367,
+     "now": 2239,
      "since": "2026-12-13T00:30:01Z",
-     "ret": -0.0807,
+     "ret": -0.1304,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Journeyman Campfire Kit",
@@ -66,11 +66,11 @@
     },
     {
      "item": "Spiced Chili Crab",
-     "qty": 17,
+     "qty": 16,
      "entry": 1222,
-     "now": 1199,
+     "now": 999,
      "since": "2026-12-13T05:30:08Z",
-     "ret": -0.0679,
+     "ret": -0.2234,
      "reason": "Entered Squeeze",
      "selling": true
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2534396,
+   "equity": 2538458,
    "cash": 2118612,
-   "ret": 1.5344,
+   "ret": 1.5385,
    "realized": 1560220,
    "closed": 117,
    "win_rate": 0.65,
@@ -110,9 +110,9 @@
      "item": "Trapper's Workbench",
      "qty": 5,
      "entry": 2040,
-     "now": 2000,
+     "now": 2800,
      "since": "2026-12-12T06:29:59Z",
-     "ret": -0.0686,
+     "ret": 0.3039,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -120,9 +120,9 @@
      "item": "Icecap",
      "qty": 138,
      "entry": 1444,
-     "now": 1310,
+     "now": 1312,
      "since": "2026-12-12T21:29:58Z",
-     "ret": -0.1382,
+     "ret": -0.1368,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 4791459,
+   "equity": 4772079,
    "cash": 3780305,
-   "ret": 3.7915,
+   "ret": 3.7721,
    "realized": 3788713,
    "closed": 124,
    "win_rate": 0.565,
@@ -202,9 +202,9 @@
      "item": "Death Lotus",
      "qty": 8,
      "entry": 23560,
-     "now": 23596,
+     "now": 21196,
      "since": "2026-12-13T01:30:09Z",
-     "ret": -0.0485,
+     "ret": -0.1453,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Righteous Orb",
      "qty": 6,
      "entry": 31008,
-     "now": 29997,
+     "now": 29797,
      "since": "2026-12-13T07:30:00Z",
-     "ret": -0.081,
+     "ret": -0.0871,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1328826,
+   "equity": 1328170,
    "cash": 482459,
-   "ret": 0.3288,
+   "ret": 0.3282,
    "realized": 383712,
    "closed": 23,
    "win_rate": 0.565,
@@ -275,9 +275,9 @@
      "item": "Cured Rugged Hide",
      "qty": 1,
      "entry": 116678,
-     "now": 129599,
+     "now": 128909,
      "since": "2026-12-13T02:30:07Z",
-     "ret": 0.0552,
+     "ret": 0.0496,
      "reason": "Random pick",
      "selling": false
     },
@@ -298,24 +298,24 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 542,
-   "scored24": 472,
-   "hit24": 0.373,
-   "miss24": 0.483,
-   "avg24": -0.018,
-   "scored72": 423,
-   "hit72": 0.485,
-   "miss72": 0.435,
-   "avg72": 0.0652
+   "signals": 543,
+   "scored24": 473,
+   "hit24": 0.372,
+   "miss24": 0.484,
+   "avg24": -0.0186,
+   "scored72": 424,
+   "hit72": 0.483,
+   "miss72": 0.436,
+   "avg72": 0.0646
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 366,
-   "scored24": 295,
-   "hit24": 0.505,
-   "miss24": 0.369,
-   "avg24": 0.1042,
+   "signals": 368,
+   "scored24": 296,
+   "hit24": 0.507,
+   "miss24": 0.368,
+   "avg24": 0.1045,
    "scored72": 251,
    "hit72": 0.598,
    "miss72": 0.299,
@@ -325,27 +325,27 @@
    "state": "Undercut race",
    "expect": "down",
    "signals": 449,
-   "scored24": 411,
-   "hit24": 0.382,
+   "scored24": 413,
+   "hit24": 0.38,
    "miss24": 0.462,
-   "avg24": 0.1219,
-   "scored72": 332,
-   "hit72": 0.337,
-   "miss72": 0.569,
-   "avg72": 0.1174
+   "avg24": 0.1215,
+   "scored72": 333,
+   "hit72": 0.339,
+   "miss72": 0.568,
+   "avg72": 0.1164
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 661,
-   "scored24": 625,
-   "hit24": 0.534,
-   "miss24": 0.333,
-   "avg24": -0.0168,
-   "scored72": 573,
+   "scored24": 626,
+   "hit24": 0.535,
+   "miss24": 0.332,
+   "avg24": -0.0176,
+   "scored72": 575,
    "hit72": 0.445,
    "miss72": 0.428,
-   "avg72": 0.0152
+   "avg72": 0.0155
   }
  ],
  "baseline": {
@@ -355,6 +355,39 @@
   "avg": 0.0343
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-13T15:29:50Z",
+   "item": "Elixir of Greater Intellect",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2397,
+   "qty": 259,
+   "usual_q": 591,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-13T15:29:50Z",
+   "item": "Enchanted Thorium Bar",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 10550,
+   "qty": 723,
+   "usual_q": 1012,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-13T15:29:50Z",
+   "item": "Firebloom",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1648,
+   "qty": 1835,
+   "usual_q": 2563,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-13T14:29:48Z",
    "item": "Discolored Healing Potion",
@@ -759,39 +792,6 @@
    "p0": 10599,
    "qty": 898,
    "usual_q": 934,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-13T08:29:52Z",
-   "item": "Huge Emerald",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 10812,
-   "qty": 43,
-   "usual_q": 221,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-13T08:29:52Z",
-   "item": "Enchanted Leather",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 15376,
-   "qty": 1048,
-   "usual_q": 1111,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-13T08:29:52Z",
-   "item": "Expert Campfire Kit",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 85099,
-   "qty": 11,
-   "usual_q": 19,
    "r24": null,
    "res24": ""
   }
