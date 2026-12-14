@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:29:51Z",
+ "updated": "2026-12-14T20:29:52Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 502891,
-   "cash": 4474,
-   "ret": -0.4971,
+   "equity": 502599,
+   "cash": 201,
+   "ret": -0.4974,
    "realized": -460441,
    "closed": 185,
    "win_rate": 0.314,
@@ -63,15 +63,25 @@
      "ret": -0.0687,
      "reason": "Entered Squeeze",
      "selling": false
+    },
+    {
+     "item": "Dream Dust",
+     "qty": 2,
+     "entry": 2136,
+     "now": 2095,
+     "since": "2026-12-14T20:29:52Z",
+     "ret": -0.0682,
+     "reason": "Entered Squeeze",
+     "selling": false
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2791563,
+   "equity": 2791943,
    "cash": 2059854,
-   "ret": 1.7916,
+   "ret": 1.7919,
    "realized": 1680568,
    "closed": 122,
    "win_rate": 0.656,
@@ -100,9 +110,9 @@
      "item": "Large Brilliant Shard",
      "qty": 9,
      "entry": 20196,
-     "now": 20154,
+     "now": 20200,
      "since": "2026-12-13T08:29:52Z",
-     "ret": -0.052,
+     "ret": -0.0498,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -110,9 +120,9 @@
      "item": "Limited Invulnerability Potion",
      "qty": 15,
      "entry": 12138,
-     "now": 15269,
+     "now": 15268,
      "since": "2026-12-13T20:29:57Z",
-     "ret": 0.1951,
+     "ret": 0.195,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -141,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5391308,
-   "cash": 4722496,
-   "ret": 4.3913,
-   "realized": 4391992,
+   "equity": 5446028,
+   "cash": 4732946,
+   "ret": 4.446,
+   "realized": 4399892,
    "closed": 128,
    "win_rate": 0.57,
    "positions": [
@@ -180,11 +190,11 @@
     },
     {
      "item": "SAF-T Jumbo Dynamite",
-     "qty": 9,
+     "qty": 8,
      "entry": 2550,
-     "now": 4600,
+     "now": 11000,
      "since": "2026-12-13T22:30:05Z",
-     "ret": 0.7137,
+     "ret": 3.098,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -224,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1457197,
-   "cash": 537848,
-   "ret": 0.4572,
+   "equity": 1433548,
+   "cash": 338707,
+   "ret": 0.4335,
    "realized": 342283,
    "closed": 24,
    "win_rate": 0.542,
@@ -235,9 +245,9 @@
      "item": "Major Frenzy Potion",
      "qty": 16,
      "entry": 11915,
-     "now": 15022,
+     "now": 14000,
      "since": "2026-12-12T20:30:00Z",
-     "ret": 0.1977,
+     "ret": 0.1162,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,9 +275,9 @@
      "item": "Elemental Earth",
      "qty": 46,
      "entry": 4330,
-     "now": 6000,
+     "now": 5998,
      "since": "2026-12-13T14:29:48Z",
-     "ret": 0.3164,
+     "ret": 0.316,
      "reason": "Random pick",
      "selling": false
     },
@@ -275,9 +285,19 @@
      "item": "Arcane Crystal",
      "qty": 1,
      "entry": 102000,
-     "now": 124400,
+     "now": 121264,
      "since": "2026-12-14T10:29:48Z",
-     "ret": 0.1586,
+     "ret": 0.1294,
+     "reason": "Random pick",
+     "selling": false
+    },
+    {
+     "item": "Dense Grinding Stone",
+     "qty": 63,
+     "entry": 3160,
+     "now": 3243,
+     "since": "2026-12-14T20:29:52Z",
+     "ret": -0.025,
      "reason": "Random pick",
      "selling": false
     }
@@ -288,7 +308,7 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 592,
+   "signals": 594,
    "scored24": 508,
    "hit24": 0.372,
    "miss24": 0.49,
@@ -302,10 +322,10 @@
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 412,
-   "scored24": 358,
-   "hit24": 0.517,
-   "miss24": 0.352,
-   "avg24": 0.1036,
+   "scored24": 362,
+   "hit24": 0.519,
+   "miss24": 0.351,
+   "avg24": 0.1045,
    "scored72": 270,
    "hit72": 0.593,
    "miss72": 0.304,
@@ -314,7 +334,7 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 477,
+   "signals": 478,
    "scored24": 447,
    "hit24": 0.371,
    "miss24": 0.479,
@@ -327,9 +347,9 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 690,
-   "scored24": 638,
-   "hit24": 0.538,
+   "signals": 692,
+   "scored24": 639,
+   "hit24": 0.537,
    "miss24": 0.329,
    "avg24": -0.0181,
    "scored72": 594,
@@ -345,6 +365,61 @@
   "avg": 0.0396
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-14T20:29:52Z",
+   "item": "Dream Dust",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2095,
+   "qty": 2648,
+   "usual_q": 4584,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T20:29:52Z",
+   "item": "Star Ruby",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 5390,
+   "qty": 244,
+   "usual_q": 353,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T20:29:52Z",
+   "item": "Recipe: Transmute Arcanite",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 68995,
+   "qty": 13,
+   "usual_q": 23,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T20:29:52Z",
+   "item": "Caustic Smog Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 20000,
+   "qty": 279,
+   "usual_q": 109,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T20:29:52Z",
+   "item": "Clam Linguine",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1225,
+   "qty": 3519,
+   "usual_q": 2309,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-14T19:29:51Z",
    "item": "Elixir of the Mongoose",
@@ -727,61 +802,6 @@
    "p0": 2288,
    "qty": 3354,
    "usual_q": 5704,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T13:29:47Z",
-   "item": "Greater Shadow Protection Potion",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 10103,
-   "qty": 128,
-   "usual_q": 423,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T13:29:47Z",
-   "item": "Mightfish Steak",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1795,
-   "qty": 17,
-   "usual_q": 1234,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T13:29:47Z",
-   "item": "Felcloth",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 6122,
-   "qty": 327,
-   "usual_q": 922,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T12:29:46Z",
-   "item": "Large Radiant Shard",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 11999,
-   "qty": 1600,
-   "usual_q": 1054,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T12:29:46Z",
-   "item": "Savory Turtle Stew",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1790,
-   "qty": 1486,
-   "usual_q": 1905,
    "r24": null,
    "res24": ""
   }
