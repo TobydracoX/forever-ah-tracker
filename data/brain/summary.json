@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:29:46Z",
+ "updated": "2026-12-14T13:29:47Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 517566,
-   "cash": 91445,
-   "ret": -0.4824,
-   "realized": -448949,
-   "closed": 180,
-   "win_rate": 0.317,
+   "equity": 517654,
+   "cash": 113713,
+   "ret": -0.4823,
+   "realized": -452271,
+   "closed": 181,
+   "win_rate": 0.315,
    "positions": [
     {
      "item": "Anvil",
@@ -45,22 +45,12 @@
      "selling": false
     },
     {
-     "item": "Azerothian Diamond",
-     "qty": 2,
-     "entry": 11730,
-     "now": 10500,
-     "since": "2026-12-13T18:29:55Z",
-     "ret": -0.1496,
-     "reason": "Entered Squeeze",
-     "selling": true
-    },
-    {
      "item": "Mithril Casing",
-     "qty": 9,
+     "qty": 8,
      "entry": 3966,
-     "now": 3600,
+     "now": 3687,
      "since": "2026-12-14T04:30:10Z",
-     "ret": -0.1377,
+     "ret": -0.1168,
      "reason": "Entered Squeeze",
      "selling": true
     },
@@ -68,9 +58,19 @@
      "item": "Greater Shadow Protection Potion",
      "qty": 12,
      "entry": 10412,
-     "now": 10207,
+     "now": 10103,
      "since": "2026-12-14T05:30:02Z",
-     "ret": -0.0687,
+     "ret": -0.0782,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Mightfish Steak",
+     "qty": 1,
+     "entry": 1836,
+     "now": 1795,
+     "since": "2026-12-14T13:29:47Z",
+     "ret": -0.0712,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2696509,
+   "equity": 2695034,
    "cash": 2059854,
-   "ret": 1.6965,
+   "ret": 1.695,
    "realized": 1680568,
    "closed": 122,
    "win_rate": 0.656,
@@ -110,9 +110,9 @@
      "item": "Large Brilliant Shard",
      "qty": 9,
      "entry": 20196,
-     "now": 20148,
+     "now": 19997,
      "since": "2026-12-13T08:29:52Z",
-     "ret": -0.0523,
+     "ret": -0.0594,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +140,9 @@
      "item": "Major Mender's Potion",
      "qty": 4,
      "entry": 10087,
-     "now": 9899,
+     "now": 9849,
      "since": "2026-12-14T06:29:58Z",
-     "ret": -0.0677,
+     "ret": -0.0724,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5377466,
+   "equity": 5400716,
    "cash": 4691146,
-   "ret": 4.3775,
+   "ret": 4.4007,
    "realized": 4368292,
    "closed": 128,
    "win_rate": 0.57,
@@ -182,9 +182,9 @@
      "item": "Righteous Orb",
      "qty": 6,
      "entry": 31008,
-     "now": 32747,
+     "now": 32096,
      "since": "2026-12-13T07:30:00Z",
-     "ret": 0.0033,
+     "ret": -0.0167,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Essence of Air",
      "qty": 25,
      "entry": 7842,
-     "now": 7549,
+     "now": 8690,
      "since": "2026-12-14T03:30:10Z",
-     "ret": -0.0855,
+     "ret": 0.0527,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Major Mender's Potion",
      "qty": 3,
      "entry": 9996,
-     "now": 9899,
+     "now": 9849,
      "since": "2026-12-14T12:29:46Z",
-     "ret": -0.0592,
+     "ret": -0.064,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1574098,
+   "equity": 1554737,
    "cash": 537848,
-   "ret": 0.5741,
+   "ret": 0.5547,
    "realized": 342283,
    "closed": 24,
    "win_rate": 0.542,
@@ -245,9 +245,9 @@
      "item": "Major Frenzy Potion",
      "qty": 16,
      "entry": 11915,
-     "now": 15081,
+     "now": 15074,
      "since": "2026-12-12T20:30:00Z",
-     "ret": 0.2024,
+     "ret": 0.2019,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,7 +265,7 @@
      "item": "Cured Rugged Hide",
      "qty": 1,
      "entry": 116678,
-     "now": 123078,
+     "now": 123079,
      "since": "2026-12-13T02:30:07Z",
      "ret": 0.0021,
      "reason": "Random pick",
@@ -275,9 +275,9 @@
      "item": "Elemental Earth",
      "qty": 46,
      "entry": 4330,
-     "now": 8879,
+     "now": 8427,
      "since": "2026-12-13T14:29:48Z",
-     "ret": 0.948,
+     "ret": 0.8489,
      "reason": "Random pick",
      "selling": false
     },
@@ -285,9 +285,9 @@
      "item": "Arcane Crystal",
      "qty": 1,
      "entry": 102000,
-     "now": 100527,
+     "now": 101027,
      "since": "2026-12-14T10:29:48Z",
-     "ret": -0.0637,
+     "ret": -0.0591,
      "reason": "Random pick",
      "selling": false
     }
@@ -298,41 +298,41 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 576,
-   "scored24": 502,
-   "hit24": 0.373,
-   "miss24": 0.488,
-   "avg24": -0.0102,
-   "scored72": 441,
-   "hit72": 0.478,
-   "miss72": 0.444,
-   "avg72": 0.0605
+   "signals": 578,
+   "scored24": 503,
+   "hit24": 0.372,
+   "miss24": 0.489,
+   "avg24": -0.0105,
+   "scored72": 445,
+   "hit72": 0.479,
+   "miss72": 0.445,
+   "avg72": 0.0593
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 405,
-   "scored24": 344,
-   "hit24": 0.512,
-   "miss24": 0.355,
-   "avg24": 0.1046,
-   "scored72": 261,
-   "hit72": 0.594,
-   "miss72": 0.307,
-   "avg72": 0.1879
+   "signals": 406,
+   "scored24": 347,
+   "hit24": 0.513,
+   "miss24": 0.354,
+   "avg24": 0.1038,
+   "scored72": 263,
+   "hit72": 0.593,
+   "miss72": 0.308,
+   "avg72": 0.1859
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 471,
-   "scored24": 442,
-   "hit24": 0.371,
-   "miss24": 0.477,
-   "avg24": 0.1183,
-   "scored72": 359,
-   "hit72": 0.351,
-   "miss72": 0.563,
-   "avg72": 0.1091
+   "scored24": 444,
+   "hit24": 0.369,
+   "miss24": 0.48,
+   "avg24": 0.119,
+   "scored72": 361,
+   "hit72": 0.355,
+   "miss72": 0.56,
+   "avg72": 0.1082
   },
   {
    "state": "Sellers chasing price",
@@ -355,6 +355,39 @@
   "avg": 0.0396
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-14T13:29:47Z",
+   "item": "Greater Shadow Protection Potion",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 10103,
+   "qty": 128,
+   "usual_q": 423,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T13:29:47Z",
+   "item": "Mightfish Steak",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1795,
+   "qty": 17,
+   "usual_q": 1234,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-14T13:29:47Z",
+   "item": "Felcloth",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 6122,
+   "qty": 327,
+   "usual_q": 922,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-14T12:29:46Z",
    "item": "Large Radiant Shard",
@@ -759,39 +792,6 @@
    "p0": 3394,
    "qty": 162,
    "usual_q": 380,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T04:30:10Z",
-   "item": "Mithril Casing",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 3890,
-   "qty": 595,
-   "usual_q": 408,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T04:30:10Z",
-   "item": "Essence of Earth",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 23500,
-   "qty": 375,
-   "usual_q": 318,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-14T04:30:10Z",
-   "item": "Globe of Water",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1200,
-   "qty": 1273,
-   "usual_q": 815,
    "r24": null,
    "res24": ""
   }
