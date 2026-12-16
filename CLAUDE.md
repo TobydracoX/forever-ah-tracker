@@ -39,8 +39,8 @@ prices, supply and full order books, and publishes a dashboard.
 1. **Trigger:** cron-job.org POSTs GitHub's workflow_dispatch API at **:23 and :53** every
    hour (`https://api.github.com/repos/TobydracoX/forever-ah-tracker/actions/workflows/collect.yml/dispatches`,
    body `{"ref":"main"}`, header `Authorization: Bearer <fine-grained PAT, Actions: read+write,
-   this repo only, no expiry>`). GitHub's own `schedule` in the workflow never fired for this
-   repo, so cron-job.org is the real scheduler. If runs stop with 401/403, the PAT was
+   this repo only, no expiry>`). GitHub's own `schedule` in the workflow rarely fires for this
+   repo (it did on 16 Dec 09:52 UTC, overlapping the cron-job.org run), so cron-job.org is the real scheduler. If runs stop with 401/403, the PAT was
    revoked or lost access and needs regenerating and pasting into cron-job.org.
 2. **Workflow:** `.github/workflows/collect.yml` runs `python collect.py` (standard library
    only) with secrets `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET`, then commits `data/`
@@ -611,3 +611,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-09: Re-ran the recipe crawler after the crafting-cost hotfix: Blizzard's API still shows the old reagent amounts (only 4 unrelated recipes changed), so hotfixed amounts come from Wowhead, not data/recipes.json. Hotfix mind map and table for the owner on a Whiteboard (https://claude.ai/artifact/3LoRs9vfBq6NaGkEhVHNJd).
 - 2026-12-09: Owner hit Alchemy 300. Margin check 15:23 Halifax: Arcanite transmute ≈ +15g, Legionite ≈ +16g (thin, 33 listed), Major Mender's ≈ +3.8g (17 listed), flasks only +1–2g with Lotus at 14g, most potions < 20s; raw herbs (Ghost Mushroom 73s, Arthas' Tears 59s, Gromsblood 59s, Dreamfoil 53s) usually beat crafting. Advice: transmute every cooldown, push Herbalism to 300 in Felwood.
 - 2026-12-10: Owner sold everything (Sages, Mongoose, Major Mana 'in good profit'; also Red Dragonscale/Globe leftovers) and asked to stop tracking holdings; open trades marked 'Closed (not tracked)', excluded from totals. Holding alerts now have nothing to watch; buy targets and the Black Lotus supply watch stay.
+- 2026-12-16: Fix: one collector run failed (16 Dec 09:53 UTC) because GitHub's own schedule fired 21s before the cron-job.org run; both recorded the same snapshot and the second hit a rebase conflict on data/manifest.json. Nothing was lost. "Save data" now aborts the rebase and exits cleanly when another run pushed first.

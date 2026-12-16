@@ -57,5 +57,11 @@ jobs:
             exit 0
           fi
           git commit -m "Prices $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase
+          # Two runs can overlap (GitHub's own schedule sometimes fires next to the cron-job.org trigger) and
+          # record the same snapshot; the second then conflicts on data/manifest.json. Skip it instead of failing.
+          if ! git pull --rebase; then
+            git rebase --abort
+            echo "Another run pushed first (same snapshot); nothing lost, skipping this commit."
+            exit 0
+          fi
           git push
