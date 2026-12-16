@@ -352,6 +352,20 @@ before answering any "what's happening in the market" question.
   30–40 per craft, lumpy demand; Black Pearl = mostly levelling gear + Runed Truesilver Rod;
   Mightfish Steak = stamina raid food, sellers posting ~3× what's bought, supply elastic (fishing).
 
+## Market rhythm (analysis 16 Dec, 25 Nov – 15 Dec, Halifax time; dashboard https://claude.ai/artifact/BuqwDBQbtyiaJg7p7GxBQM, scripts in `analysis/market_rhythm/`)
+- **Daily cycle (strong, 20 days):** buying is quietest 6–10am (~0.63× the day's average at 8am, below average on 0 of 20 days) and
+  busiest 8pm–3am (1.37× at 8pm). Sellers post most 10pm–1am. Prices are lowest ~1–4am (≈ −2% vs the day) and highest
+  ~1–9pm (≈ +1%): a ~3.4% swing, below the 5% AH cut, so timing alone pays only for items with a bigger cycle.
+- **Items with a reliable cycle (≥ 75% of days, beats the cut):** Essence of Undeath (cheap 12–4am, dear 4–8pm, ~28%),
+  Wizard Oil, Superior Mana, Major Healing, Major Mana (cheap mornings, dear 8pm–12am), Dark Rune, Enchanted Thorium Bar.
+  Rule of thumb: buy raid potions in the morning, sell them in the evening.
+- **Weekdays (weak, 2 samples each):** Wed/Thu busiest, Mon quietest.
+- **Economy:** price index of 197 always-tracked items flat ~100 until 9 Dec (peak 102.6), then −11.5% to ~91 by 15 Dec.
+  Herbs 116 and potions 118 (vs 100 on 26 Nov) held up; elemental mats 65, food 57, enchanting 79, leather 83. Gold
+  changing hands (est., includes cancels) rose from ~216k to ~646k/day on raid day, ~490k now; value listed ~66k → ~170k
+  (supply overhang). Potions, elixirs and flasks went from 17% to 26% of gold spent in raid week. Resistance potions
+  (frost, arcane, nature) roughly tripled in units bought.
+
 ## Lessons learned (owner's trading playbook, kept up to date)
 What the real trades taught us, so the same reasoning gets applied next time:
 1. **A squeeze needs real buyers underneath.** Black Pearl worked (~1,000 bought/day, many crafters);
@@ -612,3 +626,4 @@ rose ~7%/day on average in raid prep, which flatters "price up" calls. Re-check 
 - 2026-12-09: Owner hit Alchemy 300. Margin check 15:23 Halifax: Arcanite transmute ≈ +15g, Legionite ≈ +16g (thin, 33 listed), Major Mender's ≈ +3.8g (17 listed), flasks only +1–2g with Lotus at 14g, most potions < 20s; raw herbs (Ghost Mushroom 73s, Arthas' Tears 59s, Gromsblood 59s, Dreamfoil 53s) usually beat crafting. Advice: transmute every cooldown, push Herbalism to 300 in Felwood.
 - 2026-12-10: Owner sold everything (Sages, Mongoose, Major Mana 'in good profit'; also Red Dragonscale/Globe leftovers) and asked to stop tracking holdings; open trades marked 'Closed (not tracked)', excluded from totals. Holding alerts now have nothing to watch; buy targets and the Black Lotus supply watch stay.
 - 2026-12-16: Fix: one collector run failed (16 Dec 09:53 UTC) because GitHub's own schedule fired 21s before the cron-job.org run; both recorded the same snapshot and the second hit a rebase conflict on data/manifest.json. Nothing was lost. "Save data" now aborts the rebase and exits cleanly when another run pushed first.
+- 2026-12-16: Market-rhythm analysis (time of day, weekday, economy index, what sells, daily price cycles) as a dashboard; scripts saved in `analysis/market_rhythm/` (read the price CSVs in place; run load.py → a1 → a2/a3b/a4/a5 → export from the repo root with /tmp/econ as scratch).
