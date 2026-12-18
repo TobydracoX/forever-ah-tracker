@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:32:21Z",
+ "updated": "2026-12-18T20:32:23Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 283752,
+   "equity": 283534,
    "cash": 2225,
-   "ret": -0.7162,
+   "ret": -0.7165,
    "realized": -696279,
    "closed": 223,
    "win_rate": 0.309,
@@ -58,9 +58,9 @@
      "item": "Illusion Dust",
      "qty": 115,
      "entry": 1731,
-     "now": 1698,
+     "now": 1696,
      "since": "2026-12-18T18:32:23Z",
-     "ret": -0.0681,
+     "ret": -0.0692,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -69,10 +69,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3118688,
-   "cash": 2123670,
-   "ret": 2.1187,
-   "realized": 1953297,
+   "equity": 3117203,
+   "cash": 2125094,
+   "ret": 2.1172,
+   "realized": 1953504,
    "closed": 150,
    "win_rate": 0.647,
    "positions": [
@@ -80,9 +80,9 @@
      "item": "Large Brilliant Shard",
      "qty": 9,
      "entry": 20091,
-     "now": 20306,
+     "now": 20510,
      "since": "2026-12-17T13:32:20Z",
-     "ret": -0.0398,
+     "ret": -0.0302,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -128,13 +128,13 @@
     },
     {
      "item": "Black Pearl",
-     "qty": 29,
+     "qty": 28,
      "entry": 1217,
      "now": 4898,
      "since": "2026-12-18T17:32:22Z",
      "ret": 2.8234,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
+     "selling": true
     }
    ]
   },
@@ -224,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1247409,
+   "equity": 1244489,
    "cash": 651341,
-   "ret": 0.2474,
+   "ret": 0.2445,
    "realized": 391402,
    "closed": 34,
    "win_rate": 0.529,
@@ -235,9 +235,9 @@
      "item": "Pristine Scale",
      "qty": 14,
      "entry": 13770,
-     "now": 14999,
+     "now": 14996,
      "since": "2026-12-17T05:32:37Z",
-     "ret": 0.0348,
+     "ret": 0.0346,
      "reason": "Random pick",
      "selling": false
     },
@@ -245,9 +245,9 @@
      "item": "Fel Crystal",
      "qty": 1,
      "entry": 163200,
-     "now": 216000,
+     "now": 213000,
      "since": "2026-12-17T08:32:24Z",
-     "ret": 0.2574,
+     "ret": 0.2399,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,9 +265,9 @@
      "item": "Arcane Elixir",
      "qty": 32,
      "entry": 6069,
-     "now": 3100,
+     "now": 3099,
      "since": "2026-12-18T00:32:31Z",
-     "ret": -0.5147,
+     "ret": -0.5149,
      "reason": "Random pick",
      "selling": false
     }
@@ -283,32 +283,32 @@
    "hit24": 0.358,
    "miss24": 0.504,
    "avg24": -0.0127,
-   "scored72": 588,
-   "hit72": 0.429,
-   "miss72": 0.502,
-   "avg72": 0.0247
+   "scored72": 591,
+   "hit72": 0.426,
+   "miss72": 0.504,
+   "avg72": 0.0229
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 519,
+   "signals": 520,
    "scored24": 470,
    "hit24": 0.504,
    "miss24": 0.345,
    "avg24": 0.1106,
-   "scored72": 411,
-   "hit72": 0.574,
-   "miss72": 0.314,
-   "avg72": 0.1521
+   "scored72": 412,
+   "hit72": 0.575,
+   "miss72": 0.313,
+   "avg72": 0.1525
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 595,
-   "scored24": 550,
-   "hit24": 0.387,
-   "miss24": 0.455,
-   "avg24": 0.0973,
+   "signals": 596,
+   "scored24": 551,
+   "hit24": 0.388,
+   "miss24": 0.454,
+   "avg24": 0.0969,
    "scored72": 480,
    "hit72": 0.352,
    "miss72": 0.562,
@@ -322,10 +322,10 @@
    "hit24": 0.548,
    "miss24": 0.312,
    "avg24": -0.0226,
-   "scored72": 686,
+   "scored72": 688,
    "hit72": 0.465,
-   "miss72": 0.418,
-   "avg72": 0.0056
+   "miss72": 0.419,
+   "avg72": 0.0051
   }
  ],
  "baseline": {
@@ -335,6 +335,28 @@
   "avg": 0.0355
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-18T20:32:23Z",
+   "item": "Truesilver Ore",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1800,
+   "qty": 713,
+   "usual_q": 826,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-18T20:32:23Z",
+   "item": "Marefoil",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 8700,
+   "qty": 835,
+   "usual_q": 1408,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-18T19:32:21Z",
    "item": "Flask of Natural Aggression",
@@ -750,28 +772,6 @@
    "p0": 2071,
    "qty": 5551,
    "usual_q": 3759,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-18T10:32:21Z",
-   "item": "Mooncloth",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 394150,
-   "qty": 193,
-   "usual_q": 211,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-18T10:32:21Z",
-   "item": "Plaguebloom",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1492,
-   "qty": 7924,
-   "usual_q": 3979,
    "r24": null,
    "res24": ""
   }
