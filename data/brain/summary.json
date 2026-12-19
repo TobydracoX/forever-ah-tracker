@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:32:26Z",
+ "updated": "2026-12-19T20:32:27Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 578843,
-   "cash": 253832,
-   "ret": -0.4212,
-   "realized": -398055,
-   "closed": 230,
-   "win_rate": 0.313,
+   "equity": 632206,
+   "cash": 225815,
+   "ret": -0.3678,
+   "realized": -338830,
+   "closed": 231,
+   "win_rate": 0.316,
    "positions": [
     {
      "item": "Rune Thread",
@@ -48,19 +48,19 @@
      "item": "Greater Nether Essence",
      "qty": 11,
      "entry": 16779,
-     "now": 16449,
+     "now": 16445,
      "since": "2026-12-19T18:32:25Z",
-     "ret": -0.0687,
+     "ret": -0.0689,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
-     "item": "Truesilver Bar",
-     "qty": 44,
-     "entry": 2548,
-     "now": 2495,
-     "since": "2026-12-19T18:32:25Z",
-     "ret": -0.0698,
+     "item": "Dark Iron Ore",
+     "qty": 32,
+     "entry": 6231,
+     "now": 6109,
+     "since": "2026-12-19T20:32:27Z",
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -69,9 +69,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2927656,
+   "equity": 2925928,
    "cash": 1813094,
-   "ret": 1.9277,
+   "ret": 1.9259,
    "realized": 1966150,
    "closed": 154,
    "win_rate": 0.649,
@@ -120,9 +120,9 @@
      "item": "Lesser Eternal Essence",
      "qty": 17,
      "entry": 11719,
-     "now": 11175,
+     "now": 11068,
      "since": "2026-12-19T02:32:32Z",
-     "ret": -0.0941,
+     "ret": -0.1028,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -141,9 +141,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5631408,
+   "equity": 5623283,
    "cash": 4665733,
-   "ret": 4.6314,
+   "ret": 4.6233,
    "realized": 4595433,
    "closed": 160,
    "win_rate": 0.494,
@@ -172,9 +172,9 @@
      "item": "Major Frenzy Potion",
      "qty": 32,
      "entry": 6203,
-     "now": 7733,
+     "now": 7722,
      "since": "2026-12-18T16:32:21Z",
-     "ret": 0.1843,
+     "ret": 0.1826,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +182,9 @@
      "item": "Ghost Mushroom",
      "qty": 76,
      "entry": 2625,
-     "now": 2694,
+     "now": 2600,
      "since": "2026-12-19T08:32:24Z",
-     "ret": -0.025,
+     "ret": -0.059,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Arthas' Tears",
      "qty": 176,
      "entry": 1132,
-     "now": 1100,
+     "now": 1094,
      "since": "2026-12-19T18:32:25Z",
-     "ret": -0.0769,
+     "ret": -0.0819,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -224,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1183862,
+   "equity": 1174363,
    "cash": 762901,
-   "ret": 0.1839,
+   "ret": 0.1744,
    "realized": 337556,
    "closed": 37,
    "win_rate": 0.541,
@@ -255,9 +255,9 @@
      "item": "Demonsage",
      "qty": 11,
      "entry": 17235,
-     "now": 14999,
+     "now": 14090,
      "since": "2026-12-19T12:32:21Z",
-     "ret": -0.1732,
+     "ret": -0.2234,
      "reason": "Random pick",
      "selling": false
     }
@@ -268,46 +268,46 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 784,
+   "signals": 786,
    "scored24": 695,
    "hit24": 0.353,
    "miss24": 0.508,
    "avg24": -0.0176,
-   "scored72": 629,
-   "hit72": 0.418,
-   "miss72": 0.504,
-   "avg72": 0.0116
+   "scored72": 630,
+   "hit72": 0.417,
+   "miss72": 0.505,
+   "avg72": 0.0114
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 555,
-   "scored24": 488,
-   "hit24": 0.498,
-   "miss24": 0.355,
-   "avg24": 0.1056,
-   "scored72": 431,
-   "hit72": 0.571,
-   "miss72": 0.318,
-   "avg72": 0.1451
+   "scored24": 489,
+   "hit24": 0.499,
+   "miss24": 0.354,
+   "avg24": 0.1062,
+   "scored72": 432,
+   "hit72": 0.572,
+   "miss72": 0.317,
+   "avg72": 0.1448
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 625,
-   "scored24": 585,
-   "hit24": 0.412,
-   "miss24": 0.439,
-   "avg24": 0.0834,
-   "scored72": 509,
-   "hit72": 0.361,
-   "miss72": 0.554,
-   "avg72": 0.0977
+   "scored24": 586,
+   "hit24": 0.411,
+   "miss24": 0.44,
+   "avg24": 0.0838,
+   "scored72": 510,
+   "hit72": 0.363,
+   "miss72": 0.553,
+   "avg72": 0.0967
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 867,
+   "signals": 868,
    "scored24": 813,
    "hit24": 0.551,
    "miss24": 0.31,
@@ -325,6 +325,39 @@
   "avg": 0.0272
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-19T20:32:27Z",
+   "item": "Maker's Spark",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 5700,
+   "qty": 378,
+   "usual_q": 300,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T20:32:27Z",
+   "item": "Dark Iron Ore",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 6109,
+   "qty": 1548,
+   "usual_q": 1668,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T20:32:27Z",
+   "item": "Mooncloth",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 407490,
+   "qty": 243,
+   "usual_q": 207,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-19T19:32:26Z",
    "item": "Monster Omelet",
@@ -729,39 +762,6 @@
    "p0": 28448,
    "qty": 188,
    "usual_q": 281,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T10:32:22Z",
-   "item": "Elemental Water",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1751,
-   "qty": 553,
-   "usual_q": 1506,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T10:32:22Z",
-   "item": "Essence of Fire",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 4049,
-   "qty": 538,
-   "usual_q": 899,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T10:32:22Z",
-   "item": "Greater Eternal Essence",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 33723,
-   "qty": 1954,
-   "usual_q": 1657,
    "r24": null,
    "res24": ""
   }
