@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:32:24Z",
+ "updated": "2026-12-19T18:32:25Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 599576,
-   "cash": 550556,
-   "ret": -0.4004,
+   "equity": 575574,
+   "cash": 253832,
+   "ret": -0.4244,
    "realized": -398055,
    "closed": 230,
    "win_rate": 0.313,
@@ -18,9 +18,9 @@
      "item": "Rune Thread",
      "qty": 1,
      "entry": 4384,
-     "now": 4499,
+     "now": 4498,
      "since": "2026-12-17T23:32:26Z",
-     "ret": -0.0251,
+     "ret": -0.0253,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -38,9 +38,29 @@
      "item": "Black Pearl",
      "qty": 1,
      "entry": 1097,
-     "now": 1193,
+     "now": 1192,
      "since": "2026-12-19T07:32:27Z",
-     "ret": 0.0331,
+     "ret": 0.0323,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Greater Nether Essence",
+     "qty": 11,
+     "entry": 16779,
+     "now": 16450,
+     "since": "2026-12-19T18:32:25Z",
+     "ret": -0.0686,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Truesilver Bar",
+     "qty": 44,
+     "entry": 2548,
+     "now": 2412,
+     "since": "2026-12-19T18:32:25Z",
+     "ret": -0.1007,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -49,9 +69,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2921067,
+   "equity": 2920395,
    "cash": 1813094,
-   "ret": 1.9211,
+   "ret": 1.9204,
    "realized": 1966150,
    "closed": 154,
    "win_rate": 0.649,
@@ -70,9 +90,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 31797,
-     "now": 32444,
+     "now": 32395,
      "since": "2026-12-17T15:32:21Z",
-     "ret": -0.0307,
+     "ret": -0.0321,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -80,9 +100,9 @@
      "item": "Rune Thread",
      "qty": 45,
      "entry": 4386,
-     "now": 4499,
+     "now": 4498,
      "since": "2026-12-17T19:32:24Z",
-     "ret": -0.0255,
+     "ret": -0.0257,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -100,9 +120,9 @@
      "item": "Lesser Eternal Essence",
      "qty": 17,
      "entry": 11719,
-     "now": 11294,
+     "now": 11177,
      "since": "2026-12-19T02:32:32Z",
-     "ret": -0.0845,
+     "ret": -0.0939,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -110,9 +130,9 @@
      "item": "Large Radiant Shard",
      "qty": 18,
      "entry": 10699,
-     "now": 9999,
+     "now": 10089,
      "since": "2026-12-19T05:32:30Z",
-     "ret": -0.1122,
+     "ret": -0.1042,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -121,12 +141,12 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5659603,
-   "cash": 4705446,
-   "ret": 4.6596,
-   "realized": 4608871,
-   "closed": 159,
-   "win_rate": 0.497,
+   "equity": 5652722,
+   "cash": 4665733,
+   "ret": 4.6527,
+   "realized": 4595433,
+   "closed": 160,
+   "win_rate": 0.494,
    "positions": [
     {
      "item": "Fire Protection Potion",
@@ -152,21 +172,11 @@
      "item": "Major Frenzy Potion",
      "qty": 32,
      "entry": 6203,
-     "now": 7800,
+     "now": 7733,
      "since": "2026-12-18T16:32:21Z",
-     "ret": 0.1946,
+     "ret": 0.1843,
      "reason": "15%+ under 7-day typical price",
      "selling": false
-    },
-    {
-     "item": "Death Lotus",
-     "qty": 16,
-     "entry": 10812,
-     "now": 9580,
-     "since": "2026-12-19T06:32:30Z",
-     "ret": -0.1583,
-     "reason": "15%+ under 7-day typical price",
-     "selling": true
     },
     {
      "item": "Ghost Mushroom",
@@ -182,9 +192,19 @@
      "item": "Gift of Arthas",
      "qty": 56,
      "entry": 3563,
-     "now": 3896,
+     "now": 3800,
      "since": "2026-12-19T13:32:21Z",
-     "ret": 0.0388,
+     "ret": 0.0132,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
+    },
+    {
+     "item": "Arthas' Tears",
+     "qty": 176,
+     "entry": 1132,
+     "now": 1110,
+     "since": "2026-12-19T18:32:25Z",
+     "ret": -0.0685,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -204,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1219506,
+   "equity": 1207275,
    "cash": 652403,
-   "ret": 0.2195,
+   "ret": 0.2073,
    "realized": 416931,
    "closed": 36,
    "win_rate": 0.556,
@@ -215,9 +235,9 @@
      "item": "Greater Shadow Protection Potion",
      "qty": 17,
      "entry": 11169,
-     "now": 7440,
+     "now": 6869,
      "since": "2026-12-17T19:32:24Z",
-     "ret": -0.3672,
+     "ret": -0.4157,
      "reason": "Random pick",
      "selling": false
     },
@@ -225,9 +245,9 @@
      "item": "Arcane Elixir",
      "qty": 32,
      "entry": 6069,
-     "now": 3398,
+     "now": 3299,
      "since": "2026-12-18T00:32:31Z",
-     "ret": -0.4681,
+     "ret": -0.4836,
      "reason": "Random pick",
      "selling": false
     },
@@ -258,24 +278,24 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 782,
-   "scored24": 694,
-   "hit24": 0.352,
-   "miss24": 0.509,
-   "avg24": -0.018,
-   "scored72": 626,
+   "signals": 784,
+   "scored24": 695,
+   "hit24": 0.353,
+   "miss24": 0.508,
+   "avg24": -0.0176,
+   "scored72": 628,
    "hit72": 0.417,
-   "miss72": 0.506,
-   "avg72": 0.0111
+   "miss72": 0.505,
+   "avg72": 0.0115
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 552,
-   "scored24": 486,
-   "hit24": 0.5,
-   "miss24": 0.352,
-   "avg24": 0.1064,
+   "signals": 554,
+   "scored24": 487,
+   "hit24": 0.499,
+   "miss24": 0.353,
+   "avg24": 0.106,
    "scored72": 429,
    "hit72": 0.569,
    "miss72": 0.319,
@@ -289,23 +309,23 @@
    "hit24": 0.413,
    "miss24": 0.438,
    "avg24": 0.0831,
-   "scored72": 507,
-   "hit72": 0.363,
-   "miss72": 0.552,
-   "avg72": 0.0979
+   "scored72": 508,
+   "hit72": 0.362,
+   "miss72": 0.553,
+   "avg72": 0.0978
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 865,
-   "scored24": 808,
-   "hit24": 0.55,
-   "miss24": 0.311,
-   "avg24": -0.026,
-   "scored72": 741,
+   "signals": 866,
+   "scored24": 811,
+   "hit24": 0.551,
+   "miss24": 0.309,
+   "avg24": -0.0267,
+   "scored72": 742,
    "hit72": 0.489,
    "miss72": 0.398,
-   "avg72": -0.0155
+   "avg72": -0.016
   }
  ],
  "baseline": {
@@ -315,6 +335,61 @@
   "avg": 0.0272
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-19T18:32:25Z",
+   "item": "Elixir of the Sages",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 4000,
+   "qty": 226,
+   "usual_q": 421,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T18:32:25Z",
+   "item": "Mightfish Steak",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1375,
+   "qty": 2344,
+   "usual_q": 918,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T18:32:25Z",
+   "item": "Greater Nether Essence",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 16450,
+   "qty": 463,
+   "usual_q": 798,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T18:32:25Z",
+   "item": "Truesilver Bar",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2412,
+   "qty": 440,
+   "usual_q": 1005,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-19T18:32:25Z",
+   "item": "Scroll of Khadgar's Unlocking",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1900,
+   "qty": 822,
+   "usual_q": 194,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-19T17:32:24Z",
    "item": "Elixir of Greater Agility",
@@ -697,61 +772,6 @@
    "p0": 242398,
    "qty": 249,
    "usual_q": 262,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T10:32:22Z",
-   "item": "Fel Crystal",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 191588,
-   "qty": 110,
-   "usual_q": 98,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T09:32:23Z",
-   "item": "Greater Fire Protection Potion",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 5588,
-   "qty": 164,
-   "usual_q": 638,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T09:32:23Z",
-   "item": "Elixir of Frost Power",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 2918,
-   "qty": 426,
-   "usual_q": 417,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T09:32:23Z",
-   "item": "Lesser Eternal Essence",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 11596,
-   "qty": 1505,
-   "usual_q": 1769,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T09:32:23Z",
-   "item": "Enchanted Thorium Bar",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 10874,
-   "qty": 302,
-   "usual_q": 981,
    "r24": null,
    "res24": ""
   }
