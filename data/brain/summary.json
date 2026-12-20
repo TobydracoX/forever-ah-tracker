@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:32:28Z",
+ "updated": "2026-12-20T00:32:30Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 651558,
-   "cash": 2208,
-   "ret": -0.3484,
-   "realized": -300780,
-   "closed": 234,
-   "win_rate": 0.321,
+   "equity": 697288,
+   "cash": 157576,
+   "ret": -0.3027,
+   "realized": -283785,
+   "closed": 236,
+   "win_rate": 0.322,
    "positions": [
     {
      "item": "Rune Thread",
@@ -38,19 +38,9 @@
      "item": "Elemental Earth",
      "qty": 30,
      "entry": 6634,
-     "now": 6989,
+     "now": 7155,
      "since": "2026-12-19T21:32:28Z",
-     "ret": 0.0008,
-     "reason": "Entered Squeeze",
-     "selling": false
-    },
-    {
-     "item": "Ironweb Spider Silk",
-     "qty": 17,
-     "entry": 11689,
-     "now": 10550,
-     "since": "2026-12-19T22:32:29Z",
-     "ret": -0.1426,
+     "ret": 0.0246,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -58,19 +48,19 @@
      "item": "Arcane Crystal",
      "qty": 1,
      "entry": 111690,
-     "now": 109699,
+     "now": 109500,
      "since": "2026-12-19T23:32:28Z",
-     "ret": -0.0669,
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
-     "item": "Heavy Thorium Bar",
-     "qty": 50,
-     "entry": 2745,
-     "now": 2692,
-     "since": "2026-12-19T23:32:28Z",
-     "ret": -0.0683,
+     "item": "Thorium Ore",
+     "qty": 80,
+     "entry": 2470,
+     "now": 2422,
+     "since": "2026-12-20T00:32:30Z",
+     "ret": -0.0685,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,10 +69,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2938336,
-   "cash": 1813094,
-   "ret": 1.9383,
-   "realized": 1966150,
+   "equity": 2955538,
+   "cash": 1830954,
+   "ret": 1.9555,
+   "realized": 1969223,
    "closed": 154,
    "win_rate": 0.649,
    "positions": [
@@ -100,9 +90,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 31797,
-     "now": 32395,
+     "now": 32498,
      "since": "2026-12-17T15:32:21Z",
-     "ret": -0.0321,
+     "ret": -0.0291,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -118,21 +108,21 @@
     },
     {
      "item": "Essence of Earth",
-     "qty": 13,
+     "qty": 12,
      "entry": 14787,
-     "now": 17100,
+     "now": 18800,
      "since": "2026-12-18T23:32:26Z",
-     "ret": 0.0986,
+     "ret": 0.2078,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Lesser Eternal Essence",
      "qty": 17,
      "entry": 11719,
-     "now": 11064,
+     "now": 11067,
      "since": "2026-12-19T02:32:32Z",
-     "ret": -0.1031,
+     "ret": -0.1029,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +130,9 @@
      "item": "Large Radiant Shard",
      "qty": 18,
      "entry": 10699,
-     "now": 10959,
+     "now": 10700,
      "since": "2026-12-19T05:32:30Z",
-     "ret": -0.0269,
+     "ret": -0.0499,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +141,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5643005,
+   "equity": 5642123,
    "cash": 4665733,
-   "ret": 4.643,
+   "ret": 4.6421,
    "realized": 4595433,
    "closed": 160,
    "win_rate": 0.494,
@@ -182,9 +172,9 @@
      "item": "Major Frenzy Potion",
      "qty": 32,
      "entry": 6203,
-     "now": 7629,
+     "now": 7600,
      "since": "2026-12-18T16:32:21Z",
-     "ret": 0.1684,
+     "ret": 0.164,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,7 +224,7 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1177978,
+   "equity": 1177989,
    "cash": 762901,
    "ret": 0.178,
    "realized": 337556,
@@ -265,9 +255,9 @@
      "item": "Demonsage",
      "qty": 11,
      "entry": 17235,
-     "now": 14398,
+     "now": 14399,
      "since": "2026-12-19T12:32:21Z",
-     "ret": -0.2064,
+     "ret": -0.2063,
      "reason": "Random pick",
      "selling": false
     }
@@ -278,24 +268,24 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 790,
-   "scored24": 697,
-   "hit24": 0.353,
-   "miss24": 0.508,
+   "signals": 791,
+   "scored24": 698,
+   "hit24": 0.352,
+   "miss24": 0.509,
    "avg24": -0.0171,
-   "scored72": 632,
-   "hit72": 0.419,
-   "miss72": 0.503,
-   "avg72": 0.0123
+   "scored72": 633,
+   "hit72": 0.42,
+   "miss72": 0.502,
+   "avg72": 0.0127
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 560,
-   "scored24": 492,
-   "hit24": 0.5,
-   "miss24": 0.354,
-   "avg24": 0.1045,
+   "scored24": 495,
+   "hit24": 0.503,
+   "miss24": 0.352,
+   "avg24": 0.1051,
    "scored72": 434,
    "hit72": 0.571,
    "miss72": 0.318,
@@ -305,36 +295,58 @@
    "state": "Undercut race",
    "expect": "down",
    "signals": 626,
-   "scored24": 594,
+   "scored24": 596,
    "hit24": 0.416,
    "miss24": 0.436,
-   "avg24": 0.0814,
-   "scored72": 513,
-   "hit72": 0.365,
-   "miss72": 0.55,
-   "avg72": 0.0948
+   "avg24": 0.0822,
+   "scored72": 517,
+   "hit72": 0.368,
+   "miss72": 0.547,
+   "avg72": 0.1119
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 870,
-   "scored24": 815,
-   "hit24": 0.551,
+   "signals": 871,
+   "scored24": 817,
+   "hit24": 0.552,
    "miss24": 0.31,
-   "avg24": -0.0264,
-   "scored72": 746,
-   "hit72": 0.489,
-   "miss72": 0.397,
-   "avg72": -0.0168
+   "avg24": -0.0266,
+   "scored72": 747,
+   "hit72": 0.49,
+   "miss72": 0.396,
+   "avg72": -0.0173
   }
  ],
  "baseline": {
-  "n": 2745,
+  "n": 2878,
   "up": 0.405,
   "down": 0.459,
-  "avg": 0.0272
+  "avg": 0.0276
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-20T00:32:30Z",
+   "item": "Thorium Ore",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2422,
+   "qty": 990,
+   "usual_q": 4044,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T00:32:30Z",
+   "item": "Truesilver Ore",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3454,
+   "qty": 1538,
+   "usual_q": 740,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-19T23:32:28Z",
    "item": "Arcane Crystal",
@@ -750,28 +762,6 @@
    "p0": 988,
    "qty": 783,
    "usual_q": 1055,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T14:32:22Z",
-   "item": "Arcane Forge",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 279300,
-   "qty": 21,
-   "usual_q": 22,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T13:32:21Z",
-   "item": "Major Spellblasting Potion",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 9862,
-   "qty": 826,
-   "usual_q": 972,
    "r24": null,
    "res24": ""
   }
