@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:32:26Z",
+ "updated": "2026-12-20T19:32:26Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 674676,
-   "cash": 225306,
-   "ret": -0.3253,
-   "realized": -317982,
-   "closed": 240,
-   "win_rate": 0.325,
+   "equity": 667221,
+   "cash": 60880,
+   "ret": -0.3328,
+   "realized": -317907,
+   "closed": 241,
+   "win_rate": 0.328,
    "positions": [
     {
      "item": "Rune Thread",
@@ -35,22 +35,12 @@
      "selling": false
     },
     {
-     "item": "Heavy Runecloth Bandage",
-     "qty": 3,
-     "entry": 1181,
-     "now": 1277,
-     "since": "2026-12-20T03:32:30Z",
-     "ret": 0.0272,
-     "reason": "Entered Squeeze",
-     "selling": true
-    },
-    {
      "item": "Large Radiant Shard",
      "qty": 20,
      "entry": 9996,
-     "now": 9695,
+     "now": 9899,
      "since": "2026-12-20T03:32:30Z",
-     "ret": -0.0786,
+     "ret": -0.0592,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +58,19 @@
      "item": "Elemental Air",
      "qty": 13,
      "entry": 14717,
-     "now": 16399,
+     "now": 16400,
      "since": "2026-12-20T10:32:22Z",
      "ret": 0.0586,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Greater Eternal Essence",
+     "qty": 5,
+     "entry": 33609,
+     "now": 32994,
+     "since": "2026-12-20T19:32:26Z",
+     "ret": -0.0674,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2918382,
+   "equity": 2916848,
    "cash": 2428903,
-   "ret": 1.9184,
+   "ret": 1.9168,
    "realized": 1937078,
    "closed": 159,
    "win_rate": 0.635,
@@ -90,9 +90,9 @@
      "item": "Lesser Eternal Essence",
      "qty": 17,
      "entry": 11719,
-     "now": 11883,
+     "now": 11788,
      "since": "2026-12-19T02:32:32Z",
-     "ret": -0.0367,
+     "ret": -0.0444,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5804896,
-   "cash": 5036398,
-   "ret": 4.8049,
-   "realized": 4718301,
+   "equity": 5804827,
+   "cash": 5037347,
+   "ret": 4.8048,
+   "realized": 4716705,
    "closed": 162,
    "win_rate": 0.494,
    "positions": [
@@ -202,15 +202,15 @@
      "item": "Limited Invulnerability Potion",
      "qty": 18,
      "entry": 4588,
-     "now": 6999,
+     "now": 6995,
      "since": "2026-12-20T04:32:32Z",
-     "ret": 0.4492,
+     "ret": 0.4484,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
     {
      "item": "Dig Rat Stew",
-     "qty": 27,
+     "qty": 26,
      "entry": 2544,
      "now": 1000,
      "since": "2026-12-20T07:32:27Z",
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1203112,
+   "equity": 1211417,
    "cash": 667320,
-   "ret": 0.2031,
+   "ret": 0.2114,
    "realized": 243607,
    "closed": 38,
    "win_rate": 0.526,
@@ -245,9 +245,9 @@
      "item": "Large Brilliant Shard",
      "qty": 9,
      "entry": 21205,
-     "now": 21000,
+     "now": 21695,
      "since": "2026-12-19T11:32:22Z",
-     "ret": -0.0592,
+     "ret": -0.028,
      "reason": "Random pick",
      "selling": false
     },
@@ -255,9 +255,9 @@
      "item": "Demonsage",
      "qty": 11,
      "entry": 17235,
-     "now": 15800,
+     "now": 15989,
      "since": "2026-12-19T12:32:21Z",
-     "ret": -0.1291,
+     "ret": -0.1187,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,9 +265,9 @@
      "item": "Felcloth",
      "qty": 24,
      "entry": 8160,
-     "now": 8383,
+     "now": 8400,
      "since": "2026-12-20T16:32:23Z",
-     "ret": -0.024,
+     "ret": -0.0221,
      "reason": "Random pick",
      "selling": false
     }
@@ -278,7 +278,7 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 811,
+   "signals": 813,
    "scored24": 719,
    "hit24": 0.352,
    "miss24": 0.51,
@@ -291,11 +291,11 @@
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 586,
-   "scored24": 522,
-   "hit24": 0.502,
-   "miss24": 0.352,
-   "avg24": 0.1034,
+   "signals": 587,
+   "scored24": 523,
+   "hit24": 0.501,
+   "miss24": 0.354,
+   "avg24": 0.1032,
    "scored72": 458,
    "hit72": 0.566,
    "miss72": 0.325,
@@ -304,24 +304,24 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 643,
+   "signals": 645,
    "scored24": 612,
    "hit24": 0.417,
    "miss24": 0.44,
    "avg24": 0.0809,
-   "scored72": 543,
-   "hit72": 0.383,
-   "miss72": 0.534,
-   "avg72": 0.0952
+   "scored72": 544,
+   "hit72": 0.384,
+   "miss72": 0.533,
+   "avg72": 0.0945
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 887,
-   "scored24": 832,
-   "hit24": 0.555,
+   "scored24": 833,
+   "hit24": 0.556,
    "miss24": 0.309,
-   "avg24": -0.0271,
+   "avg24": -0.0279,
    "scored72": 772,
    "hit72": 0.491,
    "miss72": 0.396,
@@ -335,6 +335,61 @@
   "avg": 0.0276
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-20T19:32:26Z",
+   "item": "Flask of Natural Aggression",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 343000,
+   "qty": 114,
+   "usual_q": 81,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T19:32:26Z",
+   "item": "Greater Eternal Essence",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 32994,
+   "qty": 653,
+   "usual_q": 1286,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T19:32:26Z",
+   "item": "Maker's Spark",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 5698,
+   "qty": 103,
+   "usual_q": 324,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T19:32:26Z",
+   "item": "Red Dragonscale",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1500,
+   "qty": 321,
+   "usual_q": 423,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T19:32:26Z",
+   "item": "Sandpaper",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 2500,
+   "qty": 1077,
+   "usual_q": 918,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-20T18:32:26Z",
    "item": "Dense Dynamite",
@@ -717,61 +772,6 @@
    "p0": 1560,
    "qty": 1558,
    "usual_q": 1124,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-20T09:32:23Z",
-   "item": "Greater Arcane Elixir",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 10328,
-   "qty": 2170,
-   "usual_q": 1039,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-20T09:32:23Z",
-   "item": "Elixir of Greater Intellect",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 2998,
-   "qty": 61,
-   "usual_q": 744,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-20T09:32:23Z",
-   "item": "Bolt of Runecloth",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 2822,
-   "qty": 3456,
-   "usual_q": 1504,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-20T09:32:23Z",
-   "item": "Heavy Scorpid Scale",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1899,
-   "qty": 1052,
-   "usual_q": 2211,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-20T09:32:23Z",
-   "item": "Imbued Vial",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 5000,
-   "qty": 110,
-   "usual_q": 156,
    "r24": null,
    "res24": ""
   }
