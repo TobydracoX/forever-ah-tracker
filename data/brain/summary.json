@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T03:32:30Z",
+ "updated": "2026-12-20T04:32:32Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 725960,
-   "cash": 293238,
-   "ret": -0.274,
+   "equity": 684828,
+   "cash": 109649,
+   "ret": -0.3152,
    "realized": -241198,
    "closed": 238,
    "win_rate": 0.328,
@@ -48,9 +48,9 @@
      "item": "Heavy Runecloth Bandage",
      "qty": 15,
      "entry": 1181,
-     "now": 1158,
+     "now": 1155,
      "since": "2026-12-20T03:32:30Z",
-     "ret": -0.0685,
+     "ret": -0.0709,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -63,18 +63,28 @@
      "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
+    },
+    {
+     "item": "Marefoil",
+     "qty": 10,
+     "entry": 18358,
+     "now": 15000,
+     "since": "2026-12-20T04:32:32Z",
+     "ret": -0.2238,
+     "reason": "Entered Squeeze",
+     "selling": false
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2889636,
-   "cash": 1881568,
-   "ret": 1.8896,
-   "realized": 1962504,
-   "closed": 155,
-   "win_rate": 0.645,
+   "equity": 2910101,
+   "cash": 2073465,
+   "ret": 1.9101,
+   "realized": 1970291,
+   "closed": 156,
+   "win_rate": 0.647,
    "positions": [
     {
      "item": "Large Brilliant Shard",
@@ -93,16 +103,6 @@
      "now": 32320,
      "since": "2026-12-17T15:32:21Z",
      "ret": -0.0344,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
-    },
-    {
-     "item": "Rune Thread",
-     "qty": 45,
-     "entry": 4386,
-     "now": 4299,
-     "since": "2026-12-17T19:32:24Z",
-     "ret": -0.0688,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -135,18 +135,28 @@
      "ret": -0.0699,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
+    },
+    {
+     "item": "Black Vitriol",
+     "qty": 13,
+     "entry": 1020,
+     "now": 1000,
+     "since": "2026-12-20T04:32:32Z",
+     "ret": -0.0686,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
     }
    ]
   },
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 5855811,
-   "cash": 4825099,
-   "ret": 4.8558,
-   "realized": 4563140,
-   "closed": 160,
-   "win_rate": 0.494,
+   "equity": 5970482,
+   "cash": 4759640,
+   "ret": 4.9705,
+   "realized": 4568842,
+   "closed": 161,
+   "win_rate": 0.491,
    "positions": [
     {
      "item": "Fire Protection Potion",
@@ -179,24 +189,14 @@
      "selling": false
     },
     {
-     "item": "Ghost Mushroom",
-     "qty": 3,
-     "entry": 2625,
-     "now": 2399,
-     "since": "2026-12-19T08:32:24Z",
-     "ret": -0.1318,
+     "item": "Gift of Arthas",
+     "qty": 55,
+     "entry": 3563,
+     "now": 7095,
+     "since": "2026-12-19T13:32:21Z",
+     "ret": 0.8917,
      "reason": "15%+ under 7-day typical price",
      "selling": true
-    },
-    {
-     "item": "Gift of Arthas",
-     "qty": 56,
-     "entry": 3563,
-     "now": 4900,
-     "since": "2026-12-19T13:32:21Z",
-     "ret": 0.3065,
-     "reason": "15%+ under 7-day typical price",
-     "selling": false
     },
     {
      "item": "Arthas' Tears",
@@ -205,6 +205,16 @@
      "now": 1795,
      "since": "2026-12-19T18:32:25Z",
      "ret": 0.5064,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
+    },
+    {
+     "item": "Limited Invulnerability Potion",
+     "qty": 18,
+     "entry": 4588,
+     "now": 4499,
+     "since": "2026-12-20T04:32:32Z",
+     "ret": -0.0684,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -258,54 +268,54 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 793,
-   "scored24": 699,
-   "hit24": 0.352,
-   "miss24": 0.509,
-   "avg24": -0.0174,
-   "scored72": 636,
-   "hit72": 0.42,
-   "miss72": 0.502,
-   "avg72": 0.0119
+   "signals": 795,
+   "scored24": 702,
+   "hit24": 0.35,
+   "miss24": 0.511,
+   "avg24": -0.0188,
+   "scored72": 637,
+   "hit72": 0.421,
+   "miss72": 0.501,
+   "avg72": 0.0122
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 563,
-   "scored24": 499,
-   "hit24": 0.505,
+   "signals": 564,
+   "scored24": 502,
+   "hit24": 0.506,
    "miss24": 0.351,
-   "avg24": 0.1055,
-   "scored72": 438,
-   "hit72": 0.566,
-   "miss72": 0.324,
+   "avg24": 0.1052,
+   "scored72": 439,
+   "hit72": 0.567,
+   "miss72": 0.323,
    "avg72": 0.1398
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 628,
-   "scored24": 597,
-   "hit24": 0.417,
-   "miss24": 0.436,
-   "avg24": 0.082,
-   "scored72": 523,
-   "hit72": 0.367,
-   "miss72": 0.547,
-   "avg72": 0.109
+   "scored24": 600,
+   "hit24": 0.418,
+   "miss24": 0.435,
+   "avg24": 0.0812,
+   "scored72": 524,
+   "hit72": 0.368,
+   "miss72": 0.546,
+   "avg72": 0.1083
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 873,
-   "scored24": 817,
-   "hit24": 0.552,
-   "miss24": 0.31,
-   "avg24": -0.0266,
-   "scored72": 750,
+   "signals": 875,
+   "scored24": 821,
+   "hit24": 0.553,
+   "miss24": 0.309,
+   "avg24": -0.0271,
+   "scored72": 754,
    "hit72": 0.491,
-   "miss72": 0.396,
-   "avg72": -0.0185
+   "miss72": 0.397,
+   "avg72": -0.019
   }
  ],
  "baseline": {
@@ -315,6 +325,61 @@
   "avg": 0.0276
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-20T04:32:32Z",
+   "item": "Star Ruby",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 5100,
+   "qty": 507,
+   "usual_q": 316,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T04:32:32Z",
+   "item": "Black Pearl",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1799,
+   "qty": 1391,
+   "usual_q": 883,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T04:32:32Z",
+   "item": "Heavy Scorpid Scale",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1400,
+   "qty": 499,
+   "usual_q": 2139,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T04:32:32Z",
+   "item": "Viridian Dye",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 2955,
+   "qty": 2375,
+   "usual_q": 1073,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-20T04:32:32Z",
+   "item": "Marefoil",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 15000,
+   "qty": 619,
+   "usual_q": 1238,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-20T03:32:30Z",
    "item": "Heavy Runecloth Bandage",
@@ -697,61 +762,6 @@
    "p0": 414,
    "qty": 419,
    "usual_q": 223,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T17:32:24Z",
-   "item": "Living Essence",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 62499,
-   "qty": 377,
-   "usual_q": 343,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T17:32:24Z",
-   "item": "Illusion Dust",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1723,
-   "qty": 8645,
-   "usual_q": 3926,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T17:32:24Z",
-   "item": "Small Brilliant Shard",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 6917,
-   "qty": 376,
-   "usual_q": 688,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T17:32:24Z",
-   "item": "Dark Iron Bar",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 55990,
-   "qty": 873,
-   "usual_q": 646,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-19T16:32:22Z",
-   "item": "Thorium Ore",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 2010,
-   "qty": 2945,
-   "usual_q": 3741,
    "r24": null,
    "res24": ""
   }
