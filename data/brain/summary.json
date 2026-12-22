@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:32:31Z",
+ "updated": "2026-12-22T03:32:32Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 972135,
-   "cash": 640558,
-   "ret": -0.0279,
-   "realized": -9712,
+   "equity": 965174,
+   "cash": 446694,
+   "ret": -0.0348,
+   "realized": -9513,
    "closed": 253,
    "win_rate": 0.332,
    "positions": [
@@ -38,9 +38,9 @@
      "item": "Greater Eternal Essence",
      "qty": 5,
      "entry": 33609,
-     "now": 31969,
+     "now": 33200,
      "since": "2026-12-20T19:32:26Z",
-     "ret": -0.0964,
+     "ret": -0.0616,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -56,36 +56,36 @@
     },
     {
      "item": "Arthas' Tears",
-     "qty": 55,
+     "qty": 51,
      "entry": 1461,
      "now": 1598,
      "since": "2026-12-22T00:32:28Z",
      "ret": 0.0391,
      "reason": "Entered Squeeze",
      "selling": true
+    },
+    {
+     "item": "Heavy Scorpid Scale",
+     "qty": 141,
+     "entry": 1417,
+     "now": 1397,
+     "since": "2026-12-22T03:32:32Z",
+     "ret": -0.0634,
+     "reason": "Entered Squeeze",
+     "selling": false
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2911411,
-   "cash": 2097293,
-   "ret": 1.9114,
-   "realized": 1954985,
-   "closed": 169,
-   "win_rate": 0.627,
+   "equity": 2892106,
+   "cash": 2123207,
+   "ret": 1.8921,
+   "realized": 1933399,
+   "closed": 170,
+   "win_rate": 0.624,
    "positions": [
-    {
-     "item": "Lesser Eternal Essence",
-     "qty": 17,
-     "entry": 11719,
-     "now": 11235,
-     "since": "2026-12-19T02:32:32Z",
-     "ret": -0.0892,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
-    },
     {
      "item": "Recipe: Transmute Arcanite",
      "qty": 3,
@@ -110,9 +110,9 @@
      "item": "Azerothian Diamond",
      "qty": 10,
      "entry": 12546,
-     "now": 11986,
+     "now": 11745,
      "since": "2026-12-21T22:32:26Z",
-     "ret": -0.0924,
+     "ret": -0.1107,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -130,8 +130,18 @@
      "item": "Maker's Spark",
      "qty": 15,
      "entry": 5707,
-     "now": 5595,
+     "now": 5398,
      "since": "2026-12-22T00:32:28Z",
+     "ret": -0.1014,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
+    },
+    {
+     "item": "Dark Iron Bar",
+     "qty": 3,
+     "entry": 50578,
+     "now": 49587,
+     "since": "2026-12-22T03:32:32Z",
      "ret": -0.0686,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
@@ -141,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6078349,
-   "cash": 5546806,
-   "ret": 5.0783,
-   "realized": 5025830,
+   "equity": 6078206,
+   "cash": 5552851,
+   "ret": 5.0782,
+   "realized": 5027347,
    "closed": 164,
    "win_rate": 0.5,
    "positions": [
@@ -160,7 +170,7 @@
     },
     {
      "item": "Arthas' Tears",
-     "qty": 95,
+     "qty": 91,
      "entry": 1132,
      "now": 1598,
      "since": "2026-12-19T18:32:25Z",
@@ -192,9 +202,9 @@
      "item": "Death Lotus",
      "qty": 23,
      "entry": 8361,
-     "now": 8300,
+     "now": 8298,
      "since": "2026-12-21T02:32:32Z",
-     "ret": -0.0569,
+     "ret": -0.0572,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +212,9 @@
      "item": "Elixir of Fortitude",
      "qty": 15,
      "entry": 1226,
-     "now": 1564,
+     "now": 1559,
      "since": "2026-12-21T14:32:21Z",
-     "ret": 0.2119,
+     "ret": 0.208,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -248,51 +258,51 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 871,
-   "scored24": 752,
-   "hit24": 0.356,
+   "signals": 872,
+   "scored24": 756,
+   "hit24": 0.357,
    "miss24": 0.504,
-   "avg24": -0.0171,
-   "scored72": 682,
-   "hit72": 0.422,
-   "miss72": 0.497,
-   "avg72": 0.0152
+   "avg24": -0.0175,
+   "scored72": 684,
+   "hit72": 0.421,
+   "miss72": 0.499,
+   "avg72": 0.0143
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 632,
-   "scored24": 557,
-   "hit24": 0.496,
-   "miss24": 0.35,
-   "avg24": 0.1039,
-   "scored72": 485,
-   "hit72": 0.567,
-   "miss72": 0.328,
-   "avg72": 0.1278
+   "scored24": 558,
+   "hit24": 0.495,
+   "miss24": 0.349,
+   "avg24": 0.1038,
+   "scored72": 486,
+   "hit72": 0.568,
+   "miss72": 0.327,
+   "avg72": 0.1276
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 660,
-   "scored24": 635,
-   "hit24": 0.417,
-   "miss24": 0.438,
-   "avg24": 0.0859,
-   "scored72": 589,
-   "hit72": 0.397,
-   "miss72": 0.521,
-   "avg72": 0.0869
+   "scored24": 637,
+   "hit24": 0.416,
+   "miss24": 0.44,
+   "avg24": 0.0861,
+   "scored72": 593,
+   "hit72": 0.398,
+   "miss72": 0.519,
+   "avg72": 0.086
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 924,
-   "scored24": 856,
-   "hit24": 0.555,
-   "miss24": 0.311,
-   "avg24": -0.0289,
-   "scored72": 811,
+   "signals": 926,
+   "scored24": 858,
+   "hit24": 0.554,
+   "miss24": 0.312,
+   "avg24": -0.0286,
+   "scored72": 813,
    "hit72": 0.492,
    "miss72": 0.397,
    "avg72": -0.0227
@@ -305,6 +315,39 @@
   "avg": 0.0278
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-22T03:32:32Z",
+   "item": "Heart of Fire",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 8869,
+   "qty": 575,
+   "usual_q": 424,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T03:32:32Z",
+   "item": "Blue Dragonscale",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1799,
+   "qty": 844,
+   "usual_q": 388,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T03:32:32Z",
+   "item": "Heavy Scorpid Scale",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1397,
+   "qty": 2551,
+   "usual_q": 1721,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-22T02:32:31Z",
    "item": "Major Healing Potion",
@@ -709,39 +752,6 @@
    "p0": 4275,
    "qty": 1949,
    "usual_q": 2036,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-21T20:32:25Z",
-   "item": "Recipe: Transmute Arcanite",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 50989,
-   "qty": 40,
-   "usual_q": 34,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-21T19:32:23Z",
-   "item": "Limited Invulnerability Potion",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 6422,
-   "qty": 272,
-   "usual_q": 348,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-21T19:32:23Z",
-   "item": "Elixir of Greater Agility",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1495,
-   "qty": 1411,
-   "usual_q": 957,
    "r24": null,
    "res24": ""
   }
