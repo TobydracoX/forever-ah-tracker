@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:15:56Z",
+ "updated": "2026-12-22T19:15:57Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 829090,
-   "cash": 360402,
-   "ret": -0.1709,
-   "realized": -131169,
-   "closed": 256,
-   "win_rate": 0.332,
+   "equity": 835122,
+   "cash": 201549,
+   "ret": -0.1649,
+   "realized": -136540,
+   "closed": 257,
+   "win_rate": 0.331,
    "positions": [
     {
      "item": "Masterwork Target Dummy",
@@ -58,30 +58,30 @@
      "item": "Elixir of the Sages",
      "qty": 30,
      "entry": 6630,
-     "now": 6457,
+     "now": 6100,
      "since": "2026-12-22T05:32:31Z",
-     "ret": -0.0748,
+     "ret": -0.1259,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
-     "item": "Arcane Elixir",
-     "qty": 11,
-     "entry": 3653,
-     "now": 3582,
-     "since": "2026-12-22T16:15:53Z",
-     "ret": -0.0685,
+     "item": "Limited Invulnerability Potion",
+     "qty": 25,
+     "entry": 7746,
+     "now": 8947,
+     "since": "2026-12-22T19:15:57Z",
+     "ret": 0.0973,
      "reason": "Entered Squeeze",
-     "selling": true
+     "selling": false
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2953891,
+   "equity": 2899274,
    "cash": 2211238,
-   "ret": 1.9539,
+   "ret": 1.8993,
    "realized": 1921249,
    "closed": 174,
    "win_rate": 0.621,
@@ -100,9 +100,9 @@
      "item": "Arthas' Tears",
      "qty": 140,
      "entry": 1426,
-     "now": 1587,
+     "now": 1543,
      "since": "2026-12-21T23:32:26Z",
-     "ret": 0.0573,
+     "ret": 0.0279,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -110,9 +110,9 @@
      "item": "Dark Iron Bar",
      "qty": 3,
      "entry": 50578,
-     "now": 48499,
+     "now": 48497,
      "since": "2026-12-22T03:32:32Z",
-     "ret": -0.089,
+     "ret": -0.0891,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -120,9 +120,9 @@
      "item": "Devilsaur Leather",
      "qty": 22,
      "entry": 8766,
-     "now": 11909,
+     "now": 9242,
      "since": "2026-12-22T13:32:20Z",
-     "ret": 0.2906,
+     "ret": 0.0016,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +140,9 @@
      "item": "Ghost Mushroom",
      "qty": 22,
      "entry": 3009,
-     "now": 2563,
+     "now": 2897,
      "since": "2026-12-22T18:15:56Z",
-     "ret": -0.1908,
+     "ret": -0.0854,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6872831,
-   "cash": 6059530,
-   "ret": 5.8728,
-   "realized": 5717570,
+   "equity": 6895382,
+   "cash": 6083370,
+   "ret": 5.8954,
+   "realized": 5738865,
    "closed": 167,
    "win_rate": 0.509,
    "positions": [
@@ -170,7 +170,7 @@
     },
     {
      "item": "Dig Rat Stew",
-     "qty": 4,
+     "qty": 3,
      "entry": 2544,
      "now": 25095,
      "since": "2026-12-20T07:32:27Z",
@@ -192,9 +192,9 @@
      "item": "Ghost Mushroom",
      "qty": 91,
      "entry": 2175,
-     "now": 2563,
+     "now": 2897,
      "since": "2026-12-22T05:32:31Z",
-     "ret": 0.1195,
+     "ret": 0.2654,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Essence of Air",
      "qty": 64,
      "entry": 3095,
-     "now": 4237,
+     "now": 4133,
      "since": "2026-12-22T07:32:25Z",
-     "ret": 0.3005,
+     "ret": 0.2686,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -258,14 +258,14 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 904,
-   "scored24": 781,
-   "hit24": 0.357,
+   "signals": 906,
+   "scored24": 783,
+   "hit24": 0.356,
    "miss24": 0.501,
    "avg24": -0.0193,
-   "scored72": 700,
-   "hit72": 0.424,
-   "miss72": 0.493,
+   "scored72": 702,
+   "hit72": 0.425,
+   "miss72": 0.491,
    "avg72": 0.0147
   },
   {
@@ -276,10 +276,10 @@
    "hit24": 0.489,
    "miss24": 0.357,
    "avg24": 0.1005,
-   "scored72": 506,
+   "scored72": 508,
    "hit72": 0.565,
-   "miss72": 0.328,
-   "avg72": 0.1293
+   "miss72": 0.329,
+   "avg72": 0.1292
   },
   {
    "state": "Undercut race",
@@ -297,15 +297,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 954,
-   "scored24": 873,
-   "hit24": 0.558,
-   "miss24": 0.309,
-   "avg24": -0.0299,
-   "scored72": 825,
-   "hit72": 0.491,
-   "miss72": 0.399,
-   "avg72": -0.0212
+   "signals": 955,
+   "scored24": 874,
+   "hit24": 0.557,
+   "miss24": 0.31,
+   "avg24": -0.0298,
+   "scored72": 826,
+   "hit72": 0.492,
+   "miss72": 0.398,
+   "avg72": -0.0223
   }
  ],
  "baseline": {
@@ -315,6 +315,39 @@
   "avg": 0.0278
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-22T19:15:57Z",
+   "item": "Limited Invulnerability Potion",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 8947,
+   "qty": 1168,
+   "usual_q": 341,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T19:15:57Z",
+   "item": "Elixir of Fortitude",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1442,
+   "qty": 1051,
+   "usual_q": 464,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T19:15:57Z",
+   "item": "Mithril Casing",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3145,
+   "qty": 329,
+   "usual_q": 152,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-22T18:15:56Z",
    "item": "Lesser Mana Oil",
@@ -719,39 +752,6 @@
    "p0": 9199,
    "qty": 1257,
    "usual_q": 800,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T11:32:21Z",
-   "item": "Thorium Tube",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 31738,
-   "qty": 223,
-   "usual_q": 135,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T11:32:21Z",
-   "item": "Heavy Runecloth Bandage",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1235,
-   "qty": 1210,
-   "usual_q": 755,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T11:32:21Z",
-   "item": "Mithril Bar",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1136,
-   "qty": 3581,
-   "usual_q": 4964,
    "r24": null,
    "res24": ""
   }
