@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:15:54Z",
+ "updated": "2026-12-22T18:15:56Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 851487,
-   "cash": 237852,
-   "ret": -0.1485,
-   "realized": -96613,
+   "equity": 829090,
+   "cash": 360402,
+   "ret": -0.1709,
+   "realized": -131169,
    "closed": 256,
    "win_rate": 0.332,
    "positions": [
@@ -38,9 +38,9 @@
      "item": "Greater Eternal Essence",
      "qty": 5,
      "entry": 33609,
-     "now": 31500,
+     "now": 31790,
      "since": "2026-12-20T19:32:26Z",
-     "ret": -0.1096,
+     "ret": -0.1014,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -66,43 +66,33 @@
     },
     {
      "item": "Arcane Elixir",
-     "qty": 54,
+     "qty": 11,
      "entry": 3653,
      "now": 3582,
      "since": "2026-12-22T16:15:53Z",
      "ret": -0.0685,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2964663,
-   "cash": 2220447,
-   "ret": 1.9647,
-   "realized": 1916269,
-   "closed": 173,
-   "win_rate": 0.618,
+   "equity": 2953891,
+   "cash": 2211238,
+   "ret": 1.9539,
+   "realized": 1921249,
+   "closed": 174,
+   "win_rate": 0.621,
    "positions": [
-    {
-     "item": "Recipe: Transmute Arcanite",
-     "qty": 1,
-     "entry": 52008,
-     "now": 59989,
-     "since": "2026-12-20T14:32:21Z",
-     "ret": 0.0958,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": true
-    },
     {
      "item": "Rune Thread",
      "qty": 20,
      "entry": 4578,
-     "now": 4299,
+     "now": 4399,
      "since": "2026-12-21T15:32:21Z",
-     "ret": -0.1079,
+     "ret": -0.0871,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -120,9 +110,9 @@
      "item": "Dark Iron Bar",
      "qty": 3,
      "entry": 50578,
-     "now": 48513,
+     "now": 48499,
      "since": "2026-12-22T03:32:32Z",
-     "ret": -0.0888,
+     "ret": -0.089,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -145,16 +135,26 @@
      "ret": -0.0686,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
+    },
+    {
+     "item": "Ghost Mushroom",
+     "qty": 22,
+     "entry": 3009,
+     "now": 2563,
+     "since": "2026-12-22T18:15:56Z",
+     "ret": -0.1908,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
     }
    ]
   },
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6870493,
-   "cash": 6035690,
-   "ret": 5.8705,
-   "realized": 5696275,
+   "equity": 6872831,
+   "cash": 6059530,
+   "ret": 5.8728,
+   "realized": 5717570,
    "closed": 167,
    "win_rate": 0.509,
    "positions": [
@@ -170,7 +170,7 @@
     },
     {
      "item": "Dig Rat Stew",
-     "qty": 5,
+     "qty": 4,
      "entry": 2544,
      "now": 25095,
      "since": "2026-12-20T07:32:27Z",
@@ -182,9 +182,9 @@
      "item": "Elixir of Fortitude",
      "qty": 15,
      "entry": 1226,
-     "now": 1520,
+     "now": 1442,
      "since": "2026-12-21T14:32:21Z",
-     "ret": 0.1778,
+     "ret": 0.1174,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +192,9 @@
      "item": "Ghost Mushroom",
      "qty": 91,
      "entry": 2175,
-     "now": 2461,
+     "now": 2563,
      "since": "2026-12-22T05:32:31Z",
-     "ret": 0.0749,
+     "ret": 0.1195,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Shadow Oil",
      "qty": 113,
      "entry": 1756,
-     "now": 1774,
+     "now": 1724,
      "since": "2026-12-22T17:15:54Z",
-     "ret": -0.0403,
+     "ret": -0.0673,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,30 +234,20 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1263982,
-   "cash": 983868,
-   "ret": 0.264,
-   "realized": 256545,
-   "closed": 40,
-   "win_rate": 0.525,
+   "equity": 1268568,
+   "cash": 1152627,
+   "ret": 0.2686,
+   "realized": 278424,
+   "closed": 41,
+   "win_rate": 0.537,
    "positions": [
-    {
-     "item": "Felcloth",
-     "qty": 18,
-     "entry": 8160,
-     "now": 9600,
-     "since": "2026-12-20T16:32:23Z",
-     "ret": 0.1176,
-     "reason": "Random pick",
-     "selling": true
-    },
     {
      "item": "Greater Nature Protection Potion",
      "qty": 13,
      "entry": 9676,
-     "now": 9389,
+     "now": 9388,
      "since": "2026-12-22T04:32:32Z",
-     "ret": -0.0782,
+     "ret": -0.0783,
      "reason": "Random pick",
      "selling": false
     }
@@ -268,11 +258,11 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 902,
-   "scored24": 777,
-   "hit24": 0.358,
-   "miss24": 0.502,
-   "avg24": -0.0186,
+   "signals": 904,
+   "scored24": 781,
+   "hit24": 0.357,
+   "miss24": 0.501,
+   "avg24": -0.0193,
    "scored72": 700,
    "hit72": 0.424,
    "miss72": 0.493,
@@ -299,20 +289,20 @@
    "hit24": 0.418,
    "miss24": 0.438,
    "avg24": 0.0844,
-   "scored72": 604,
+   "scored72": 607,
    "hit72": 0.397,
    "miss72": 0.522,
-   "avg72": 0.0865
+   "avg72": 0.0863
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 952,
-   "scored24": 872,
+   "signals": 954,
+   "scored24": 873,
    "hit24": 0.558,
-   "miss24": 0.308,
-   "avg24": -0.0303,
-   "scored72": 822,
+   "miss24": 0.309,
+   "avg24": -0.0299,
+   "scored72": 825,
    "hit72": 0.491,
    "miss72": 0.399,
    "avg72": -0.0212
@@ -325,6 +315,50 @@
   "avg": 0.0278
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-22T18:15:56Z",
+   "item": "Lesser Mana Oil",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1350,
+   "qty": 738,
+   "usual_q": 786,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T18:15:56Z",
+   "item": "Greater Nether Essence",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 16790,
+   "qty": 1317,
+   "usual_q": 744,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T18:15:56Z",
+   "item": "Azerothian Diamond",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 21973,
+   "qty": 359,
+   "usual_q": 165,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-22T18:15:56Z",
+   "item": "Recipe: Transmute Arcanite",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 59989,
+   "qty": 2,
+   "usual_q": 34,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-22T17:15:54Z",
    "item": "Flask of Chromatic Resistance",
@@ -718,50 +752,6 @@
    "p0": 1136,
    "qty": 3581,
    "usual_q": 4964,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T11:32:21Z",
-   "item": "Mooncloth",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 381949,
-   "qty": 280,
-   "usual_q": 206,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T11:32:21Z",
-   "item": "Dreamfoil",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 3694,
-   "qty": 11888,
-   "usual_q": 13343,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T10:32:22Z",
-   "item": "Major Healing Potion",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 2724,
-   "qty": 1920,
-   "usual_q": 1908,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-22T10:32:22Z",
-   "item": "Dark Iron Bar",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 49245,
-   "qty": 531,
-   "usual_q": 795,
    "r24": null,
    "res24": ""
   }
