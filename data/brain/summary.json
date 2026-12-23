@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:15:54Z",
+ "updated": "2026-12-23T11:15:53Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 785082,
+   "equity": 779556,
    "cash": 152579,
-   "ret": -0.2149,
+   "ret": -0.2204,
    "realized": -155739,
    "closed": 261,
    "win_rate": 0.33,
@@ -58,9 +58,9 @@
      "item": "Greater Arcane Protection Potion",
      "qty": 22,
      "entry": 8954,
-     "now": 8697,
+     "now": 8510,
      "since": "2026-12-23T05:16:06Z",
-     "ret": -0.0773,
+     "ret": -0.0971,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Rugged Leather",
      "qty": 178,
      "entry": 1122,
-     "now": 1113,
+     "now": 1104,
      "since": "2026-12-23T05:16:06Z",
-     "ret": -0.0576,
+     "ret": -0.0652,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2894461,
+   "equity": 3066152,
    "cash": 2260247,
-   "ret": 1.8945,
+   "ret": 2.0662,
    "realized": 1925421,
    "closed": 181,
    "win_rate": 0.613,
@@ -90,9 +90,9 @@
      "item": "Rune Thread",
      "qty": 20,
      "entry": 4578,
-     "now": 4299,
+     "now": 11900,
      "since": "2026-12-21T15:32:21Z",
-     "ret": -0.1079,
+     "ret": 1.4694,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -100,7 +100,7 @@
      "item": "Dark Iron Bar",
      "qty": 3,
      "entry": 50578,
-     "now": 53897,
+     "now": 53896,
      "since": "2026-12-22T03:32:32Z",
      "ret": 0.0123,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
@@ -110,9 +110,9 @@
      "item": "Mithril Bar",
      "qty": 178,
      "entry": 1120,
-     "now": 1132,
+     "now": 1246,
      "since": "2026-12-23T03:16:09Z",
-     "ret": -0.0398,
+     "ret": 0.0569,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -120,9 +120,9 @@
      "item": "Greater Stoneshield Potion",
      "qty": 3,
      "entry": 3850,
-     "now": 3774,
+     "now": 3636,
      "since": "2026-12-23T04:16:05Z",
-     "ret": -0.0688,
+     "ret": -0.1028,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +140,9 @@
      "item": "Mithril Ore",
      "qty": 186,
      "entry": 1072,
-     "now": 1031,
+     "now": 1079,
      "since": "2026-12-23T09:15:56Z",
-     "ret": -0.0863,
+     "ret": -0.0438,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,7 +151,7 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6788993,
+   "equity": 6788959,
    "cash": 5981735,
    "ret": 5.789,
    "realized": 5747999,
@@ -192,9 +192,9 @@
      "item": "Elixir of Brute Force",
      "qty": 24,
      "entry": 8250,
-     "now": 11796,
+     "now": 11795,
      "since": "2026-12-22T23:16:00Z",
-     "ret": 0.3583,
+     "ret": 0.3582,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,7 +234,7 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1325508,
+   "equity": 1325502,
    "cash": 1152627,
    "ret": 0.3255,
    "realized": 278424,
@@ -258,22 +258,22 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 932,
-   "scored24": 808,
-   "hit24": 0.353,
+   "signals": 933,
+   "scored24": 810,
+   "hit24": 0.352,
    "miss24": 0.505,
    "avg24": -0.0223,
-   "scored72": 714,
-   "hit72": 0.424,
-   "miss72": 0.492,
-   "avg72": 0.0154
+   "scored72": 715,
+   "hit72": 0.425,
+   "miss72": 0.491,
+   "avg72": 0.0157
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 659,
-   "scored24": 599,
-   "hit24": 0.489,
+   "scored24": 600,
+   "hit24": 0.49,
    "miss24": 0.357,
    "avg24": 0.0999,
    "scored72": 529,
@@ -302,10 +302,10 @@
    "hit24": 0.56,
    "miss24": 0.306,
    "avg24": -0.0319,
-   "scored72": 840,
+   "scored72": 842,
    "hit72": 0.496,
    "miss72": 0.394,
-   "avg72": -0.0254
+   "avg72": -0.0249
   }
  ],
  "baseline": {
@@ -315,6 +315,17 @@
   "avg": 0.0271
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-23T11:15:53Z",
+   "item": "EZ-Thro Thorium Grenade",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 49900,
+   "qty": 11,
+   "usual_q": 46,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-23T10:15:54Z",
    "item": "Flask of Supreme Power",
@@ -741,17 +752,6 @@
    "p0": 3408,
    "qty": 214,
    "usual_q": 285,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-23T05:16:06Z",
-   "item": "Greater Arcane Protection Potion",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 8779,
-   "qty": 373,
-   "usual_q": 201,
    "r24": null,
    "res24": ""
   }
