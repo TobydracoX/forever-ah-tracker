@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:16:03Z",
+ "updated": "2026-12-24T01:16:07Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,12 +7,12 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 647312,
-   "cash": 142697,
-   "ret": -0.3527,
-   "realized": -297641,
-   "closed": 263,
-   "win_rate": 0.327,
+   "equity": 664844,
+   "cash": 1773,
+   "ret": -0.3352,
+   "realized": -318151,
+   "closed": 264,
+   "win_rate": 0.326,
    "positions": [
     {
      "item": "Masterwork Target Dummy",
@@ -55,22 +55,22 @@
      "selling": false
     },
     {
-     "item": "Elemental Water",
-     "qty": 50,
-     "entry": 1311,
-     "now": 896,
-     "since": "2026-12-23T18:15:56Z",
-     "ret": -0.3507,
-     "reason": "Entered Squeeze",
-     "selling": true
-    },
-    {
      "item": "Greater Shadow Protection Potion",
      "qty": 26,
      "entry": 7425,
-     "now": 7280,
+     "now": 7276,
      "since": "2026-12-23T22:16:00Z",
-     "ret": -0.0686,
+     "ret": -0.0691,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Truesilver Bar",
+     "qty": 73,
+     "entry": 2547,
+     "now": 2900,
+     "since": "2026-12-24T01:16:07Z",
+     "ret": 0.0817,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,12 +79,12 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 2948005,
-   "cash": 2660454,
-   "ret": 1.948,
-   "realized": 1958370,
-   "closed": 183,
-   "win_rate": 0.617,
+   "equity": 2948540,
+   "cash": 2673602,
+   "ret": 1.9485,
+   "realized": 1960135,
+   "closed": 184,
+   "win_rate": 0.62,
    "positions": [
     {
      "item": "Rune Thread",
@@ -110,19 +110,9 @@
      "item": "Greater Stoneshield Potion",
      "qty": 3,
      "entry": 3850,
-     "now": 3599,
+     "now": 3800,
      "since": "2026-12-23T04:16:05Z",
-     "ret": -0.1119,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
-    },
-    {
-     "item": "Big Iron Bomb",
-     "qty": 8,
-     "entry": 1422,
-     "now": 1735,
-     "since": "2026-12-23T06:16:05Z",
-     "ret": 0.1591,
+     "ret": -0.0623,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -151,9 +141,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6752766,
+   "equity": 6750320,
    "cash": 5906667,
-   "ret": 5.7528,
+   "ret": 5.7503,
    "realized": 5724487,
    "closed": 173,
    "win_rate": 0.509,
@@ -172,9 +162,9 @@
      "item": "Elixir of Fortitude",
      "qty": 15,
      "entry": 1226,
-     "now": 1465,
+     "now": 1464,
      "since": "2026-12-21T14:32:21Z",
-     "ret": 0.1352,
+     "ret": 0.1344,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +172,9 @@
      "item": "Elixir of Brute Force",
      "qty": 24,
      "entry": 8250,
-     "now": 10899,
+     "now": 10797,
      "since": "2026-12-22T23:16:00Z",
-     "ret": 0.255,
+     "ret": 0.2433,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +182,9 @@
      "item": "Greater Shadow Protection Potion",
      "qty": 28,
      "entry": 6424,
-     "now": 7280,
+     "now": 7276,
      "since": "2026-12-23T04:16:05Z",
-     "ret": 0.0766,
+     "ret": 0.076,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,7 +224,7 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1301742,
+   "equity": 1301730,
    "cash": 960255,
    "ret": 0.3017,
    "realized": 278424,
@@ -245,7 +235,7 @@
      "item": "Greater Nature Protection Potion",
      "qty": 13,
      "entry": 9676,
-     "now": 13497,
+     "now": 13496,
      "since": "2026-12-22T04:32:32Z",
      "ret": 0.3251,
      "reason": "Random pick",
@@ -268,7 +258,7 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 958,
+   "signals": 959,
    "scored24": 836,
    "hit24": 0.348,
    "miss24": 0.511,
@@ -281,20 +271,20 @@
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 673,
+   "signals": 674,
    "scored24": 609,
    "hit24": 0.491,
    "miss24": 0.358,
    "avg24": 0.0987,
-   "scored72": 541,
-   "hit72": 0.567,
+   "scored72": 542,
+   "hit72": 0.568,
    "miss72": 0.323,
-   "avg72": 0.1276
+   "avg72": 0.1285
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 702,
+   "signals": 703,
    "scored24": 666,
    "hit24": 0.413,
    "miss24": 0.44,
@@ -312,10 +302,10 @@
    "hit24": 0.558,
    "miss24": 0.308,
    "avg24": -0.0267,
-   "scored72": 848,
-   "hit72": 0.498,
-   "miss72": 0.394,
-   "avg72": -0.0254
+   "scored72": 849,
+   "hit72": 0.497,
+   "miss72": 0.395,
+   "avg72": -0.0253
   }
  ],
  "baseline": {
@@ -325,6 +315,39 @@
   "avg": 0.0283
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-24T01:16:07Z",
+   "item": "Spiced Chili Crab",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1000,
+   "qty": 88,
+   "usual_q": 78,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-24T01:16:07Z",
+   "item": "Shadow Oil",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1413,
+   "qty": 1795,
+   "usual_q": 1549,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-24T01:16:07Z",
+   "item": "Truesilver Bar",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2900,
+   "qty": 1354,
+   "usual_q": 1030,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-24T00:16:03Z",
    "item": "Flask of Natural Swiftness",
@@ -729,39 +752,6 @@
    "p0": 9599,
    "qty": 870,
    "usual_q": 1038,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-23T18:15:56Z",
-   "item": "Scroll of Stamina III",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1020,
-   "qty": 81,
-   "usual_q": 92,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-23T17:15:56Z",
-   "item": "Greater Nature Protection Potion",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 13971,
-   "qty": 409,
-   "usual_q": 257,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-23T17:15:56Z",
-   "item": "Heavy Runecloth Bandage",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1100,
-   "qty": 73,
-   "usual_q": 794,
    "r24": null,
    "res24": ""
   }
