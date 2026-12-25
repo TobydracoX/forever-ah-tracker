@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:15:53Z",
+ "updated": "2026-12-25T13:15:52Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 557880,
+   "equity": 555311,
    "cash": 187456,
-   "ret": -0.4421,
+   "ret": -0.4447,
    "realized": -427360,
    "closed": 272,
    "win_rate": 0.324,
@@ -48,9 +48,9 @@
      "item": "Elixir of Greater Intellect",
      "qty": 33,
      "entry": 2448,
-     "now": 2725,
+     "now": 2650,
      "since": "2026-12-25T03:16:01Z",
-     "ret": 0.0575,
+     "ret": 0.0284,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Breath of Wind",
      "qty": 46,
      "entry": 1931,
-     "now": 1885,
+     "now": 1880,
      "since": "2026-12-25T09:15:54Z",
-     "ret": -0.0726,
+     "ret": -0.0751,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 6665116,
+   "equity": 6662273,
    "cash": 5865899,
-   "ret": 5.6651,
+   "ret": 5.6623,
    "realized": 5653889,
    "closed": 177,
    "win_rate": 0.508,
@@ -172,9 +172,9 @@
      "item": "Elixir of Brute Force",
      "qty": 24,
      "entry": 8250,
-     "now": 10350,
+     "now": 10300,
      "since": "2026-12-22T23:16:00Z",
-     "ret": 0.1918,
+     "ret": 0.1861,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +182,9 @@
      "item": "Righteous Orb",
      "qty": 8,
      "entry": 23849,
-     "now": 25437,
+     "now": 25217,
      "since": "2026-12-24T00:16:03Z",
-     "ret": 0.0133,
+     "ret": 0.0045,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -192,9 +192,9 @@
      "item": "Gift of Arthas",
      "qty": 54,
      "entry": 3644,
-     "now": 3486,
+     "now": 3487,
      "since": "2026-12-24T14:15:54Z",
-     "ret": -0.0912,
+     "ret": -0.0909,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -202,9 +202,9 @@
      "item": "Elixir of Frost Power",
      "qty": 10,
      "entry": 2163,
-     "now": 2447,
+     "now": 2442,
      "since": "2026-12-24T17:16:01Z",
-     "ret": 0.0747,
+     "ret": 0.0725,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Black Lotus",
      "qty": 2,
      "entry": 72928,
-     "now": 70876,
+     "now": 70873,
      "since": "2026-12-25T01:16:01Z",
-     "ret": -0.0767,
+     "ret": -0.0768,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -271,33 +271,33 @@
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 729,
+   "signals": 730,
    "scored24": 645,
    "hit24": 0.488,
    "miss24": 0.36,
    "avg24": 0.0972,
-   "scored72": 585,
-   "hit72": 0.557,
-   "miss72": 0.337,
-   "avg72": 0.1179
+   "scored72": 586,
+   "hit72": 0.556,
+   "miss72": 0.338,
+   "avg72": 0.1175
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 749,
+   "signals": 750,
    "scored24": 702,
    "hit24": 0.423,
    "miss24": 0.429,
    "avg24": 0.2812,
-   "scored72": 641,
-   "hit72": 0.404,
-   "miss72": 0.518,
-   "avg72": 0.0853
+   "scored72": 644,
+   "hit72": 0.405,
+   "miss72": 0.516,
+   "avg72": 0.0848
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1058,
+   "signals": 1060,
    "scored24": 990,
    "hit24": 0.556,
    "miss24": 0.308,
@@ -315,6 +315,50 @@
   "avg": 0.0259
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-25T13:15:52Z",
+   "item": "Limited Invulnerability Potion",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 9739,
+   "qty": 640,
+   "usual_q": 322,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-25T13:15:52Z",
+   "item": "Elixir of Frost Power",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 2442,
+   "qty": 251,
+   "usual_q": 264,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-25T13:15:52Z",
+   "item": "Spiced Chili Crab",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1998,
+   "qty": 323,
+   "usual_q": 67,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-25T13:15:52Z",
+   "item": "Cerulean Dye",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 11285,
+   "qty": 521,
+   "usual_q": 418,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-25T12:15:53Z",
    "item": "Greater Arcane Protection Potion",
@@ -708,50 +752,6 @@
    "p0": 5500,
    "qty": 897,
    "usual_q": 828,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-25T07:15:58Z",
-   "item": "Thorium Widget",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 4799,
-   "qty": 503,
-   "usual_q": 468,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-25T07:15:58Z",
-   "item": "Forest Mushroom Cap",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 15051,
-   "qty": 6,
-   "usual_q": 247,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-25T06:15:59Z",
-   "item": "Essence of Fire",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 4994,
-   "qty": 736,
-   "usual_q": 966,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-25T06:15:59Z",
-   "item": "Core of Earth",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 2600,
-   "qty": 1297,
-   "usual_q": 484,
    "r24": null,
    "res24": ""
   }
