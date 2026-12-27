@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T22:16:03Z",
+ "updated": "2026-12-27T23:16:07Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 325049,
+   "equity": 327410,
    "cash": 6022,
-   "ret": -0.675,
+   "ret": -0.6726,
    "realized": -652903,
    "closed": 291,
    "win_rate": 0.316,
@@ -58,9 +58,9 @@
      "item": "Large Radiant Shard",
      "qty": 17,
      "entry": 10098,
-     "now": 9994,
+     "now": 9998,
      "since": "2026-12-27T19:16:00Z",
-     "ret": -0.0598,
+     "ret": -0.0594,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 8527,
+     "now": 8930,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.1106,
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,10 +79,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3396353,
-   "cash": 2987334,
-   "ret": 2.3964,
-   "realized": 2403440,
+   "equity": 3396290,
+   "cash": 2997782,
+   "ret": 2.3963,
+   "realized": 2405321,
    "closed": 198,
    "win_rate": 0.636,
    "positions": [
@@ -120,15 +120,15 @@
      "item": "Large Radiant Shard",
      "qty": 20,
      "entry": 9621,
-     "now": 9994,
+     "now": 9998,
      "since": "2026-12-26T23:16:03Z",
-     "ret": -0.0132,
+     "ret": -0.0128,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
     {
      "item": "Elixir of Ferocity",
-     "qty": 3,
+     "qty": 2,
      "entry": 8566,
      "now": 11000,
      "since": "2026-12-27T09:15:57Z",
@@ -140,9 +140,9 @@
      "item": "SAF-T Jumbo Dynamite",
      "qty": 3,
      "entry": 5149,
-     "now": 5048,
+     "now": 5000,
      "since": "2026-12-27T14:15:54Z",
-     "ret": -0.0686,
+     "ret": -0.0775,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7017058,
-   "cash": 6298752,
-   "ret": 6.0171,
-   "realized": 5915832,
+   "equity": 7017043,
+   "cash": 6324430,
+   "ret": 6.017,
+   "realized": 5936874,
    "closed": 189,
    "win_rate": 0.508,
    "positions": [
@@ -190,11 +190,11 @@
     },
     {
      "item": "Superior Mender's Potion",
-     "qty": 9,
+     "qty": 6,
      "entry": 1545,
-     "now": 9013,
+     "now": 9012,
      "since": "2026-12-27T06:16:05Z",
-     "ret": 4.542,
+     "ret": 4.5414,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -234,22 +234,22 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1312943,
-   "cash": 773748,
+   "equity": 1312936,
+   "cash": 777441,
    "ret": 0.3129,
-   "realized": 253245,
+   "realized": 253065,
    "closed": 45,
    "win_rate": 0.533,
    "positions": [
     {
      "item": "Spicy Smoothie",
-     "qty": 22,
+     "qty": 21,
      "entry": 3873,
      "now": 3895,
      "since": "2026-12-25T23:15:57Z",
      "ret": -0.0446,
      "reason": "Random pick",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Elixir of the Mongoose",
@@ -278,24 +278,24 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1110,
+   "signals": 1113,
    "scored24": 978,
    "hit24": 0.337,
    "miss24": 0.518,
    "avg24": -0.0343,
-   "scored72": 886,
-   "hit72": 0.393,
-   "miss72": 0.521,
-   "avg72": -0.0049
+   "scored72": 888,
+   "hit72": 0.392,
+   "miss72": 0.523,
+   "avg72": -0.0051
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 815,
-   "scored24": 723,
-   "hit24": 0.491,
-   "miss24": 0.36,
-   "avg24": 0.0927,
+   "signals": 817,
+   "scored24": 724,
+   "hit24": 0.492,
+   "miss24": 0.359,
+   "avg24": 0.093,
    "scored72": 635,
    "hit72": 0.537,
    "miss72": 0.351,
@@ -305,27 +305,27 @@
    "state": "Undercut race",
    "expect": "down",
    "signals": 831,
-   "scored24": 773,
+   "scored24": 774,
    "hit24": 0.432,
-   "miss24": 0.422,
-   "avg24": 0.2607,
-   "scored72": 698,
-   "hit72": 0.417,
-   "miss72": 0.501,
-   "avg72": 0.0788
+   "miss24": 0.421,
+   "avg24": 0.2604,
+   "scored72": 700,
+   "hit72": 0.416,
+   "miss72": 0.503,
+   "avg72": 0.0789
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1129,
+   "signals": 1130,
    "scored24": 1050,
    "hit24": 0.562,
    "miss24": 0.302,
    "avg24": -0.0274,
-   "scored72": 994,
+   "scored72": 995,
    "hit72": 0.517,
-   "miss72": 0.378,
-   "avg72": -0.0299
+   "miss72": 0.379,
+   "avg72": -0.0297
   }
  ],
  "baseline": {
@@ -335,6 +335,72 @@
   "avg": 0.0249
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Elixir of Brute Force",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 11000,
+   "qty": 97,
+   "usual_q": 343,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Gift of Arthas",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 4870,
+   "qty": 167,
+   "usual_q": 662,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Alchemy Laboratory",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 18089,
+   "qty": 537,
+   "usual_q": 131,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Wintersbite",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1480,
+   "qty": 928,
+   "usual_q": 3251,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Arthas' Tears",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1121,
+   "qty": 3393,
+   "usual_q": 4050,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-27T23:16:07Z",
+   "item": "Dreamfoil",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 3298,
+   "qty": 7065,
+   "usual_q": 10903,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-27T22:16:03Z",
    "item": "Flask of Chromatic Resistance",
@@ -706,72 +772,6 @@
    "p0": 5049,
    "qty": 41,
    "usual_q": 238,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T19:16:00Z",
-   "item": "EZ-Thro Grenade",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 2998,
-   "qty": 1254,
-   "usual_q": 253,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T19:16:00Z",
-   "item": "Frilled Lichen",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 4855,
-   "qty": 737,
-   "usual_q": 1109,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T19:16:00Z",
-   "item": "Stranglevine",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1172,
-   "qty": 605,
-   "usual_q": 1511,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T18:15:59Z",
-   "item": "Elemental Sharpening Stone",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 38200,
-   "qty": 477,
-   "usual_q": 402,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T18:15:59Z",
-   "item": "Bolt of Mageweave",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 2847,
-   "qty": 990,
-   "usual_q": 1891,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-27T17:15:57Z",
-   "item": "Elixir of the Mongoose",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 3476,
-   "qty": 840,
-   "usual_q": 2347,
    "r24": null,
    "res24": ""
   }
