@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:15:55Z",
+ "updated": "2026-12-28T11:15:54Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 502992,
+   "equity": 502297,
    "cash": 162741,
-   "ret": -0.497,
+   "ret": -0.4977,
    "realized": -476498,
    "closed": 296,
    "win_rate": 0.321,
@@ -58,9 +58,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 9358,
+     "now": 9295,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0239,
+     "ret": -0.0305,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Major Rejuvenation Potion",
      "qty": 7,
      "entry": 27336,
-     "now": 26750,
+     "now": 26700,
      "since": "2026-12-28T08:15:58Z",
-     "ret": -0.0704,
+     "ret": -0.0721,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3668946,
+   "equity": 3672577,
    "cash": 2984536,
-   "ret": 2.6689,
+   "ret": 2.6726,
    "realized": 2561948,
    "closed": 201,
    "win_rate": 0.642,
@@ -120,9 +120,9 @@
      "item": "SAF-T Jumbo Dynamite",
      "qty": 3,
      "entry": 5149,
-     "now": 5043,
+     "now": 5038,
      "since": "2026-12-27T14:15:54Z",
-     "ret": -0.0696,
+     "ret": -0.0705,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +140,9 @@
      "item": "Living Essence",
      "qty": 3,
      "entry": 61200,
-     "now": 61199,
+     "now": 62479,
      "since": "2026-12-28T05:16:11Z",
-     "ret": -0.05,
+     "ret": -0.0301,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7249109,
+   "equity": 7260936,
    "cash": 6282591,
-   "ret": 6.2491,
+   "ret": 6.2609,
    "realized": 6241414,
    "closed": 194,
    "win_rate": 0.521,
@@ -172,9 +172,9 @@
      "item": "Elixir of the Sages",
      "qty": 50,
      "entry": 3936,
-     "now": 3965,
+     "now": 4053,
      "since": "2026-12-27T19:16:00Z",
-     "ret": -0.043,
+     "ret": -0.0218,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,9 +182,9 @@
      "item": "Black Dragonscale",
      "qty": 80,
      "entry": 2496,
-     "now": 3312,
+     "now": 3413,
      "since": "2026-12-28T00:16:04Z",
-     "ret": 0.2606,
+     "ret": 0.299,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Death Lotus",
      "qty": 47,
      "entry": 4223,
-     "now": 3999,
+     "now": 3998,
      "since": "2026-12-28T05:16:11Z",
-     "ret": -0.1004,
+     "ret": -0.1006,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,32 +234,32 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1348813,
-   "cash": 991771,
-   "ret": 0.3488,
-   "realized": 269309,
+   "equity": 1318364,
+   "cash": 1110277,
+   "ret": 0.3184,
+   "realized": 287004,
    "closed": 46,
    "win_rate": 0.522,
    "positions": [
     {
      "item": "Elixir of the Mongoose",
-     "qty": 25,
+     "qty": 11,
      "entry": 3242,
-     "now": 3999,
+     "now": 3998,
      "since": "2026-12-26T10:15:54Z",
-     "ret": 0.1718,
+     "ret": 0.1715,
      "reason": "Random pick",
      "selling": true
     },
     {
      "item": "Greater Shadow Protection Potion",
-     "qty": 39,
+     "qty": 28,
      "entry": 5037,
-     "now": 7073,
+     "now": 6252,
      "since": "2026-12-26T11:15:54Z",
-     "ret": 0.334,
+     "ret": 0.1792,
      "reason": "Random pick",
-     "selling": false
+     "selling": true
     }
    ]
   }
@@ -268,14 +268,14 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1144,
-   "scored24": 986,
+   "signals": 1145,
+   "scored24": 989,
    "hit24": 0.336,
-   "miss24": 0.52,
-   "avg24": -0.036,
-   "scored72": 905,
+   "miss24": 0.521,
+   "avg24": -0.0363,
+   "scored72": 906,
    "hit72": 0.39,
-   "miss72": 0.525,
+   "miss72": 0.524,
    "avg72": -0.0087
   },
   {
@@ -286,19 +286,19 @@
    "hit24": 0.502,
    "miss24": 0.35,
    "avg24": 0.0944,
-   "scored72": 655,
-   "hit72": 0.539,
-   "miss72": 0.348,
+   "scored72": 658,
+   "hit72": 0.541,
+   "miss72": 0.347,
    "avg72": 0.1107
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 844,
-   "scored24": 797,
-   "hit24": 0.429,
+   "signals": 847,
+   "scored24": 800,
+   "hit24": 0.43,
    "miss24": 0.42,
-   "avg24": 0.2553,
+   "avg24": 0.2548,
    "scored72": 717,
    "hit72": 0.413,
    "miss72": 0.508,
@@ -307,15 +307,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1159,
-   "scored24": 1065,
-   "hit24": 0.562,
-   "miss24": 0.3,
-   "avg24": -0.0277,
-   "scored72": 1004,
-   "hit72": 0.517,
-   "miss72": 0.377,
-   "avg72": -0.0301
+   "signals": 1160,
+   "scored24": 1068,
+   "hit24": 0.563,
+   "miss24": 0.301,
+   "avg24": -0.0278,
+   "scored72": 1005,
+   "hit72": 0.516,
+   "miss72": 0.378,
+   "avg72": -0.0295
   }
  ],
  "baseline": {
@@ -325,6 +325,61 @@
   "avg": 0.0272
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-28T11:15:54Z",
+   "item": "Major Rejuvenation Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 26700,
+   "qty": 156,
+   "usual_q": 55,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T11:15:54Z",
+   "item": "Mithril Bar",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1236,
+   "qty": 9106,
+   "usual_q": 4298,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T11:15:54Z",
+   "item": "Felcloth",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 12008,
+   "qty": 297,
+   "usual_q": 633,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T11:15:54Z",
+   "item": "Perfect Deviate Scale",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 2282,
+   "qty": 327,
+   "usual_q": 144,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T11:15:54Z",
+   "item": "Magenta Dye",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 1399,
+   "qty": 1428,
+   "usual_q": 840,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-28T10:15:55Z",
    "item": "Flask of Natural Accuracy",
@@ -707,61 +762,6 @@
    "p0": 1087,
    "qty": 435,
    "usual_q": 631,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T06:16:04Z",
-   "item": "Cerulean Dye",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 10286,
-   "qty": 419,
-   "usual_q": 632,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T05:16:11Z",
-   "item": "Wizard Oil",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 9950,
-   "qty": 696,
-   "usual_q": 658,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T05:16:11Z",
-   "item": "Thorium Tube",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 10500,
-   "qty": 316,
-   "usual_q": 186,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T05:16:11Z",
-   "item": "Large Opal",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 7185,
-   "qty": 347,
-   "usual_q": 224,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T05:16:11Z",
-   "item": "Rugged Leather",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1069,
-   "qty": 7398,
-   "usual_q": 5149,
    "r24": null,
    "res24": ""
   }
