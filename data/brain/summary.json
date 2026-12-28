@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:16:00Z",
+ "updated": "2026-12-28T22:16:01Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3559304,
+   "equity": 3558465,
    "cash": 3164045,
-   "ret": 2.5593,
+   "ret": 2.5585,
    "realized": 2571688,
    "closed": 202,
    "win_rate": 0.644,
@@ -120,9 +120,9 @@
      "item": "SAF-T Jumbo Dynamite",
      "qty": 3,
      "entry": 5149,
-     "now": 5035,
+     "now": 5034,
      "since": "2026-12-27T14:15:54Z",
-     "ret": -0.071,
+     "ret": -0.0712,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -130,9 +130,9 @@
      "item": "Living Essence",
      "qty": 3,
      "entry": 61200,
-     "now": 64297,
+     "now": 63998,
      "since": "2026-12-28T05:16:11Z",
-     "ret": -0.0019,
+     "ret": -0.0066,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -140,9 +140,9 @@
      "item": "Mithril Casing",
      "qty": 8,
      "entry": 3258,
-     "now": 3193,
+     "now": 3195,
      "since": "2026-12-28T20:15:58Z",
-     "ret": -0.069,
+     "ret": -0.0684,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,12 +151,12 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7865187,
-   "cash": 7247833,
-   "ret": 6.8652,
-   "realized": 6863077,
-   "closed": 197,
-   "win_rate": 0.528,
+   "equity": 7864637,
+   "cash": 7086675,
+   "ret": 6.8646,
+   "realized": 6866605,
+   "closed": 198,
+   "win_rate": 0.53,
    "positions": [
     {
      "item": "Fire Protection Potion",
@@ -172,9 +172,9 @@
      "item": "Elixir of the Sages",
      "qty": 50,
      "entry": 3936,
-     "now": 4027,
+     "now": 3800,
      "since": "2026-12-27T19:16:00Z",
-     "ret": -0.028,
+     "ret": -0.0828,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -187,16 +187,6 @@
      "ret": -0.0689,
      "reason": "15%+ under 7-day typical price",
      "selling": false
-    },
-    {
-     "item": "Thorium Tube",
-     "qty": 1,
-     "entry": 10710,
-     "now": 14088,
-     "since": "2026-12-28T04:16:14Z",
-     "ret": 0.2496,
-     "reason": "15%+ under 7-day typical price",
-     "selling": true
     },
     {
      "item": "Greater Shadow Protection Potion",
@@ -212,9 +202,19 @@
      "item": "Imbued Vial",
      "qty": 8,
      "entry": 4896,
-     "now": 4800,
+     "now": 5500,
      "since": "2026-12-28T20:15:58Z",
-     "ret": -0.0686,
+     "ret": 0.0672,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
+    },
+    {
+     "item": "Greater Frost Protection Potion",
+     "qty": 43,
+     "entry": 4078,
+     "now": 4393,
+     "since": "2026-12-28T22:16:01Z",
+     "ret": 0.0234,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -247,28 +247,28 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1160,
-   "scored24": 1002,
+   "signals": 1162,
+   "scored24": 1005,
    "hit24": 0.334,
-   "miss24": 0.521,
-   "avg24": -0.0375,
-   "scored72": 915,
-   "hit72": 0.391,
-   "miss72": 0.522,
-   "avg72": -0.0082
+   "miss24": 0.52,
+   "avg24": -0.0373,
+   "scored72": 918,
+   "hit72": 0.39,
+   "miss72": 0.524,
+   "avg72": -0.0093
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 834,
-   "scored24": 752,
-   "hit24": 0.504,
-   "miss24": 0.348,
-   "avg24": 0.0947,
-   "scored72": 667,
-   "hit72": 0.544,
-   "miss72": 0.345,
-   "avg72": 0.1107
+   "signals": 835,
+   "scored24": 757,
+   "hit24": 0.506,
+   "miss24": 0.347,
+   "avg24": 0.0959,
+   "scored72": 670,
+   "hit72": 0.546,
+   "miss72": 0.343,
+   "avg72": 0.111
   },
   {
    "state": "Undercut race",
@@ -278,19 +278,19 @@
    "hit24": 0.427,
    "miss24": 0.422,
    "avg24": 0.2526,
-   "scored72": 728,
+   "scored72": 729,
    "hit72": 0.409,
-   "miss72": 0.512,
-   "avg72": 0.0809
+   "miss72": 0.513,
+   "avg72": 0.0813
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1180,
-   "scored24": 1082,
-   "hit24": 0.562,
-   "miss24": 0.302,
-   "avg24": -0.0275,
+   "signals": 1182,
+   "scored24": 1083,
+   "hit24": 0.561,
+   "miss24": 0.303,
+   "avg24": -0.0274,
    "scored72": 1017,
    "hit72": 0.514,
    "miss72": 0.38,
@@ -304,6 +304,61 @@
   "avg": 0.0272
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-28T22:16:01Z",
+   "item": "Dream Dust",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 2400,
+   "qty": 3993,
+   "usual_q": 4288,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T22:16:01Z",
+   "item": "Mithril Ore",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1134,
+   "qty": 4123,
+   "usual_q": 4028,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T22:16:01Z",
+   "item": "Star Ruby",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 6100,
+   "qty": 737,
+   "usual_q": 341,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T22:16:01Z",
+   "item": "SAF-T Jumbo Dynamite",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 5034,
+   "qty": 82,
+   "usual_q": 239,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-28T22:16:01Z",
+   "item": "Ghost Mushroom",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 2347,
+   "qty": 2642,
+   "usual_q": 2764,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-28T21:16:00Z",
    "item": "Elixir of Frost Power",
@@ -686,61 +741,6 @@
    "p0": 9409,
    "qty": 146,
    "usual_q": 418,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T14:15:54Z",
-   "item": "Cerulean Dye",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 15994,
-   "qty": 561,
-   "usual_q": 632,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T13:15:53Z",
-   "item": "Warbear Leather",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 2336,
-   "qty": 313,
-   "usual_q": 769,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T13:15:53Z",
-   "item": "Mithril Shield Spike",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 15500,
-   "qty": 10,
-   "usual_q": 66,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T13:15:53Z",
-   "item": "EZ-Thro Thorium Grenade",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 55000,
-   "qty": 22,
-   "usual_q": 34,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T13:15:53Z",
-   "item": "Pitchblende",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1243,
-   "qty": 756,
-   "usual_q": 996,
    "r24": null,
    "res24": ""
   }
