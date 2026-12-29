@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:15:54Z",
+ "updated": "2026-12-29T13:15:54Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 413412,
+   "equity": 415598,
    "cash": 67862,
-   "ret": -0.5866,
+   "ret": -0.5844,
    "realized": -566449,
    "closed": 300,
    "win_rate": 0.32,
@@ -58,9 +58,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 9418,
+     "now": 9413,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0177,
+     "ret": -0.0182,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 32713,
-     "now": 32078,
+     "now": 32466,
      "since": "2026-12-29T09:15:57Z",
-     "ret": -0.0684,
+     "ret": -0.0572,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3560607,
+   "equity": 3561747,
    "cash": 3149640,
-   "ret": 2.5606,
+   "ret": 2.5617,
    "realized": 2569870,
    "closed": 204,
    "win_rate": 0.642,
@@ -140,9 +140,9 @@
      "item": "Black Lotus",
      "qty": 2,
      "entry": 85884,
-     "now": 83045,
+     "now": 83645,
      "since": "2026-12-29T12:15:54Z",
-     "ret": -0.0814,
+     "ret": -0.0748,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8009797,
-   "cash": 7459874,
-   "ret": 7.0098,
-   "realized": 7034319,
+   "equity": 7999091,
+   "cash": 7463529,
+   "ret": 6.9991,
+   "realized": 7033895,
    "closed": 200,
    "win_rate": 0.535,
    "positions": [
@@ -172,9 +172,9 @@
      "item": "Thorium Grenade",
      "qty": 27,
      "entry": 5039,
-     "now": 4937,
+     "now": 4736,
      "since": "2026-12-28T01:16:07Z",
-     "ret": -0.0692,
+     "ret": -0.1071,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -190,7 +190,7 @@
     },
     {
      "item": "Greater Frost Protection Potion",
-     "qty": 38,
+     "qty": 37,
      "entry": 4078,
      "now": 3848,
      "since": "2026-12-28T22:16:01Z",
@@ -202,9 +202,9 @@
      "item": "Truesilver Ore",
      "qty": 96,
      "entry": 2063,
-     "now": 2198,
+     "now": 2137,
      "since": "2026-12-29T08:15:58Z",
-     "ret": 0.0122,
+     "ret": -0.0159,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1326919,
-   "cash": 858882,
-   "ret": 0.3269,
+   "equity": 1333167,
+   "cash": 823505,
+   "ret": 0.3332,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -255,9 +255,9 @@
      "item": "Essence of Undeath",
      "qty": 93,
      "entry": 2142,
-     "now": 2670,
+     "now": 2769,
      "since": "2026-12-29T09:15:57Z",
-     "ret": 0.1842,
+     "ret": 0.2281,
      "reason": "Random pick",
      "selling": false
     },
@@ -270,6 +270,16 @@
      "ret": -0.0668,
      "reason": "Random pick",
      "selling": false
+    },
+    {
+     "item": "Shadow Oil",
+     "qty": 29,
+     "entry": 1219,
+     "now": 1195,
+     "since": "2026-12-29T13:15:54Z",
+     "ret": -0.0687,
+     "reason": "Random pick",
+     "selling": false
     }
    ]
   }
@@ -278,51 +288,51 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1186,
-   "scored24": 1045,
+   "signals": 1188,
+   "scored24": 1046,
    "hit24": 0.335,
    "miss24": 0.517,
-   "avg24": -0.0383,
-   "scored72": 940,
-   "hit72": 0.391,
+   "avg24": -0.0384,
+   "scored72": 941,
+   "hit72": 0.392,
    "miss72": 0.521,
    "avg72": -0.0097
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 850,
-   "scored24": 774,
-   "hit24": 0.509,
-   "miss24": 0.342,
-   "avg24": 0.0957,
-   "scored72": 692,
-   "hit72": 0.555,
-   "miss72": 0.334,
-   "avg72": 0.1139
+   "signals": 851,
+   "scored24": 775,
+   "hit24": 0.508,
+   "miss24": 0.343,
+   "avg24": 0.0951,
+   "scored72": 694,
+   "hit72": 0.556,
+   "miss72": 0.333,
+   "avg72": 0.1142
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 864,
-   "scored24": 827,
-   "hit24": 0.42,
-   "miss24": 0.428,
-   "avg24": 0.2499,
-   "scored72": 746,
-   "hit72": 0.401,
-   "miss72": 0.52,
-   "avg72": 0.0867
+   "signals": 865,
+   "scored24": 828,
+   "hit24": 0.419,
+   "miss24": 0.429,
+   "avg24": 0.2496,
+   "scored72": 747,
+   "hit72": 0.402,
+   "miss72": 0.519,
+   "avg72": 0.0865
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1206,
+   "signals": 1210,
    "scored24": 1115,
    "hit24": 0.559,
    "miss24": 0.304,
    "avg24": -0.0275,
-   "scored72": 1031,
+   "scored72": 1032,
    "hit72": 0.511,
    "miss72": 0.382,
    "avg72": -0.0269
@@ -335,6 +345,94 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Flask of Natural Swiftness",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 364996,
+   "qty": 34,
+   "usual_q": 37,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Goblin Sapper Charge",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 6569,
+   "qty": 1322,
+   "usual_q": 801,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Elemental Air",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 19449,
+   "qty": 468,
+   "usual_q": 303,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Essence of Air",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 3349,
+   "qty": 2007,
+   "usual_q": 2174,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Small Brilliant Shard",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 7490,
+   "qty": 212,
+   "usual_q": 362,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Mithril Bar",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1202,
+   "qty": 5445,
+   "usual_q": 4190,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Bolt of Runecloth",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2775,
+   "qty": 2761,
+   "usual_q": 2407,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T13:15:54Z",
+   "item": "Stranglevine",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1122,
+   "qty": 3336,
+   "usual_q": 1469,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T12:15:54Z",
    "item": "Mightfish Steak",
@@ -684,94 +782,6 @@
    "p0": 4556,
    "qty": 883,
    "usual_q": 110,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Elixir of Fortitude",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1595,
-   "qty": 625,
-   "usual_q": 369,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Spiced Chili Crab",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1771,
-   "qty": 265,
-   "usual_q": 274,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Shadow Oil",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1194,
-   "qty": 858,
-   "usual_q": 1055,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Goblin Sapper Charge",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 6846,
-   "qty": 1045,
-   "usual_q": 765,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Elemental Fire",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1114,
-   "qty": 803,
-   "usual_q": 1302,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Essence of Earth",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 17570,
-   "qty": 641,
-   "usual_q": 409,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Azerothian Diamond",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 13337,
-   "qty": 129,
-   "usual_q": 209,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T06:16:06Z",
-   "item": "Heavy Scorpid Scale",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1719,
-   "qty": 2583,
-   "usual_q": 2142,
    "r24": null,
    "res24": ""
   }
