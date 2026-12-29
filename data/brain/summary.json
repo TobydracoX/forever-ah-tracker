@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:15:34Z",
+ "updated": "2026-12-29T22:15:35Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 412292,
+   "equity": 411944,
    "cash": 67862,
-   "ret": -0.5877,
+   "ret": -0.5881,
    "realized": -566449,
    "closed": 300,
    "win_rate": 0.32,
@@ -58,9 +58,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 8900,
+     "now": 8690,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0717,
+     "ret": -0.0936,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 32713,
-     "now": 32400,
+     "now": 32549,
      "since": "2026-12-29T09:15:57Z",
-     "ret": -0.0591,
+     "ret": -0.0548,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,7 +79,7 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3562567,
+   "equity": 3562623,
    "cash": 3149640,
    "ret": 2.5626,
    "realized": 2569870,
@@ -140,9 +140,9 @@
      "item": "Black Lotus",
      "qty": 2,
      "entry": 85884,
-     "now": 84599,
+     "now": 84628,
      "since": "2026-12-29T12:15:54Z",
-     "ret": -0.0642,
+     "ret": -0.0639,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7996611,
-   "cash": 7573194,
-   "ret": 6.9966,
-   "realized": 7021190,
+   "equity": 7996520,
+   "cash": 7591472,
+   "ret": 6.9965,
+   "realized": 7019073,
    "closed": 200,
    "win_rate": 0.535,
    "positions": [
@@ -190,7 +190,7 @@
     },
     {
      "item": "Greater Frost Protection Potion",
-     "qty": 7,
+     "qty": 2,
      "entry": 4078,
      "now": 3848,
      "since": "2026-12-28T22:16:01Z",
@@ -202,9 +202,9 @@
      "item": "Truesilver Ore",
      "qty": 96,
      "entry": 2063,
-     "now": 2098,
+     "now": 2097,
      "since": "2026-12-29T08:15:58Z",
-     "ret": -0.0339,
+     "ret": -0.0343,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1446689,
+   "equity": 1450033,
    "cash": 627155,
-   "ret": 0.4467,
+   "ret": 0.45,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -245,9 +245,9 @@
      "item": "Truesilver Bar",
      "qty": 21,
      "entry": 2901,
-     "now": 2241,
+     "now": 2277,
      "since": "2026-12-28T23:16:01Z",
-     "ret": -0.2661,
+     "ret": -0.2543,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,9 +265,9 @@
      "item": "Black Dragonscale",
      "qty": 64,
      "entry": 3111,
-     "now": 3350,
+     "now": 3395,
      "since": "2026-12-29T11:15:54Z",
-     "ret": 0.023,
+     "ret": 0.0367,
      "reason": "Random pick",
      "selling": false
     },
@@ -275,9 +275,9 @@
      "item": "Shadow Oil",
      "qty": 29,
      "entry": 1219,
-     "now": 1194,
+     "now": 1190,
      "since": "2026-12-29T13:15:54Z",
-     "ret": -0.0695,
+     "ret": -0.0726,
      "reason": "Random pick",
      "selling": false
     },
@@ -298,41 +298,41 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1199,
-   "scored24": 1056,
-   "hit24": 0.334,
+   "signals": 1200,
+   "scored24": 1057,
+   "hit24": 0.335,
    "miss24": 0.517,
-   "avg24": -0.0384,
-   "scored72": 950,
+   "avg24": -0.0382,
+   "scored72": 951,
    "hit72": 0.392,
    "miss72": 0.521,
-   "avg72": -0.0108
+   "avg72": -0.0107
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 853,
+   "signals": 855,
    "scored24": 778,
    "hit24": 0.506,
    "miss24": 0.344,
    "avg24": 0.0935,
-   "scored72": 698,
-   "hit72": 0.557,
-   "miss72": 0.331,
-   "avg72": 0.1155
+   "scored72": 699,
+   "hit72": 0.558,
+   "miss72": 0.33,
+   "avg72": 0.1157
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 868,
-   "scored24": 831,
-   "hit24": 0.42,
+   "scored24": 832,
+   "hit24": 0.421,
    "miss24": 0.427,
-   "avg24": 0.2484,
-   "scored72": 757,
-   "hit72": 0.399,
-   "miss72": 0.52,
-   "avg72": 0.0866
+   "avg24": 0.2478,
+   "scored72": 758,
+   "hit72": 0.398,
+   "miss72": 0.521,
+   "avg72": 0.0867
   },
   {
    "state": "Sellers chasing price",
@@ -342,10 +342,10 @@
    "hit24": 0.557,
    "miss24": 0.306,
    "avg24": -0.0259,
-   "scored72": 1039,
+   "scored72": 1040,
    "hit72": 0.511,
-   "miss72": 0.381,
-   "avg72": -0.027
+   "miss72": 0.382,
+   "avg72": -0.0263
   }
  ],
  "baseline": {
@@ -355,6 +355,39 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T22:15:35Z",
+   "item": "Heavy Runecloth Bandage",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 1200,
+   "qty": 407,
+   "usual_q": 1170,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T22:15:35Z",
+   "item": "Essence of Air",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 2885,
+   "qty": 478,
+   "usual_q": 2251,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T22:15:35Z",
+   "item": "Explosive Rocket",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1527,
+   "qty": 1393,
+   "usual_q": 1609,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T21:15:34Z",
    "item": "Essence of Water",
@@ -759,39 +792,6 @@
    "p0": 1494,
    "qty": 863,
    "usual_q": 3489,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T12:15:54Z",
-   "item": "Thorium Tube",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 11348,
-   "qty": 93,
-   "usual_q": 248,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T12:15:54Z",
-   "item": "Black Pearl",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1070,
-   "qty": 481,
-   "usual_q": 645,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T12:15:54Z",
-   "item": "Strong Flux",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1899,
-   "qty": 20,
-   "usual_q": 211,
    "r24": null,
    "res24": ""
   }
