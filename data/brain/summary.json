@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:16:11Z",
+ "updated": "2026-12-29T04:16:10Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 456454,
-   "cash": 294493,
-   "ret": -0.5435,
+   "equity": 445856,
+   "cash": 145582,
+   "ret": -0.5541,
    "realized": -536098,
    "closed": 299,
    "win_rate": 0.321,
@@ -58,9 +58,19 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 9288,
+     "now": 9420,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0312,
+     "ret": -0.0175,
+     "reason": "Entered Squeeze",
+     "selling": false
+    },
+    {
+     "item": "Blue Sapphire",
+     "qty": 2,
+     "entry": 74455,
+     "now": 72400,
+     "since": "2026-12-29T04:16:10Z",
+     "ret": -0.0762,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -69,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3555128,
+   "equity": 3554099,
    "cash": 3164045,
-   "ret": 2.5551,
+   "ret": 2.5541,
    "realized": 2571688,
    "closed": 202,
    "win_rate": 0.644,
@@ -110,9 +120,9 @@
      "item": "SAF-T Jumbo Dynamite",
      "qty": 3,
      "entry": 5149,
-     "now": 5035,
+     "now": 5034,
      "since": "2026-12-27T14:15:54Z",
-     "ret": -0.071,
+     "ret": -0.0712,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -120,9 +130,9 @@
      "item": "Living Essence",
      "qty": 3,
      "entry": 61200,
-     "now": 62949,
+     "now": 62589,
      "since": "2026-12-28T05:16:11Z",
-     "ret": -0.0229,
+     "ret": -0.0284,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -141,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7857840,
-   "cash": 7106978,
-   "ret": 6.8578,
-   "realized": 6871164,
+   "equity": 7975677,
+   "cash": 7255031,
+   "ret": 6.9757,
+   "realized": 6942338,
    "closed": 198,
    "win_rate": 0.53,
    "positions": [
@@ -160,11 +170,11 @@
     },
     {
      "item": "Elixir of the Sages",
-     "qty": 46,
+     "qty": 41,
      "entry": 3936,
-     "now": 4022,
+     "now": 5343,
      "since": "2026-12-27T19:16:00Z",
-     "ret": -0.0292,
+     "ret": 0.2896,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -180,13 +190,13 @@
     },
     {
      "item": "Greater Shadow Protection Potion",
-     "qty": 38,
+     "qty": 27,
      "entry": 5199,
-     "now": 5992,
+     "now": 5994,
      "since": "2026-12-28T16:15:55Z",
-     "ret": 0.0949,
+     "ret": 0.0953,
      "reason": "15%+ under 7-day typical price",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Imbued Vial",
@@ -248,41 +258,41 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1166,
+   "signals": 1167,
    "scored24": 1024,
    "hit24": 0.335,
    "miss24": 0.519,
    "avg24": -0.0379,
-   "scored72": 928,
-   "hit72": 0.39,
-   "miss72": 0.524,
-   "avg72": -0.0096
+   "scored72": 929,
+   "hit72": 0.391,
+   "miss72": 0.523,
+   "avg72": -0.0095
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 840,
+   "signals": 842,
    "scored24": 764,
    "hit24": 0.509,
    "miss24": 0.346,
    "avg24": 0.0963,
-   "scored72": 677,
-   "hit72": 0.548,
-   "miss72": 0.341,
-   "avg72": 0.1106
+   "scored72": 679,
+   "hit72": 0.549,
+   "miss72": 0.34,
+   "avg72": 0.1112
   },
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 859,
+   "signals": 860,
    "scored24": 815,
    "hit24": 0.423,
    "miss24": 0.425,
    "avg24": 0.2517,
-   "scored72": 737,
-   "hit72": 0.406,
+   "scored72": 738,
+   "hit72": 0.405,
    "miss72": 0.516,
-   "avg72": 0.085
+   "avg72": 0.0851
   },
   {
    "state": "Sellers chasing price",
@@ -305,6 +315,50 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T04:16:10Z",
+   "item": "Limited Invulnerability Potion",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 6000,
+   "qty": 219,
+   "usual_q": 613,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T04:16:10Z",
+   "item": "Blue Sapphire",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 72400,
+   "qty": 91,
+   "usual_q": 178,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T04:16:10Z",
+   "item": "Recipe: Flask of Supreme Power",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 726798,
+   "qty": 23,
+   "usual_q": 19,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T04:16:10Z",
+   "item": "Death Lotus",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 4482,
+   "qty": 1121,
+   "usual_q": 1238,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T03:16:11Z",
    "item": "Flask of Supreme Power",
@@ -698,50 +752,6 @@
    "p0": 9890,
    "qty": 1088,
    "usual_q": 704,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T20:15:58Z",
-   "item": "Loom",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 17597,
-   "qty": 110,
-   "usual_q": 48,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T20:15:58Z",
-   "item": "Rugged Leather",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1388,
-   "qty": 9028,
-   "usual_q": 5397,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T20:15:58Z",
-   "item": "Thorium Bar",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 2644,
-   "qty": 5233,
-   "usual_q": 5255,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-28T20:15:58Z",
-   "item": "Arcanite Bar",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 257699,
-   "qty": 105,
-   "usual_q": 215,
    "r24": null,
    "res24": ""
   }
