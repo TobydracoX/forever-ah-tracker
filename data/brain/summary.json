@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:15:31Z",
+ "updated": "2026-12-29T19:15:32Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 413118,
+   "equity": 413363,
    "cash": 67862,
-   "ret": -0.5869,
+   "ret": -0.5866,
    "realized": -566449,
    "closed": 300,
    "win_rate": 0.32,
@@ -58,9 +58,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 9358,
+     "now": 9300,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0239,
+     "ret": -0.03,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 32713,
-     "now": 32087,
+     "now": 32188,
      "since": "2026-12-29T09:15:57Z",
-     "ret": -0.0682,
+     "ret": -0.0652,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3571541,
+   "equity": 3569495,
    "cash": 3149640,
-   "ret": 2.5715,
+   "ret": 2.5695,
    "realized": 2569870,
    "closed": 204,
    "win_rate": 0.642,
@@ -140,9 +140,9 @@
      "item": "Black Lotus",
      "qty": 2,
      "entry": 85884,
-     "now": 88800,
+     "now": 87723,
      "since": "2026-12-29T12:15:54Z",
-     "ret": -0.0177,
+     "ret": -0.0297,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7992025,
-   "cash": 7529328,
-   "ret": 6.992,
-   "realized": 7026272,
+   "equity": 7991231,
+   "cash": 7551261,
+   "ret": 6.9912,
+   "realized": 7023731,
    "closed": 200,
    "win_rate": 0.535,
    "positions": [
@@ -172,9 +172,9 @@
      "item": "Thorium Grenade",
      "qty": 27,
      "entry": 5039,
-     "now": 4530,
+     "now": 4529,
      "since": "2026-12-28T01:16:07Z",
-     "ret": -0.146,
+     "ret": -0.1462,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -182,15 +182,15 @@
      "item": "Imbued Vial",
      "qty": 8,
      "entry": 4896,
-     "now": 5200,
+     "now": 5099,
      "since": "2026-12-28T20:15:58Z",
-     "ret": 0.009,
+     "ret": -0.0106,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
     {
      "item": "Greater Frost Protection Potion",
-     "qty": 19,
+     "qty": 13,
      "entry": 4078,
      "now": 3848,
      "since": "2026-12-28T22:16:01Z",
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1363191,
-   "cash": 823505,
-   "ret": 0.3632,
+   "equity": 1358916,
+   "cash": 627155,
+   "ret": 0.3589,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -245,9 +245,9 @@
      "item": "Truesilver Bar",
      "qty": 21,
      "entry": 2901,
-     "now": 2200,
+     "now": 2174,
      "since": "2026-12-28T23:16:01Z",
-     "ret": -0.2796,
+     "ret": -0.2881,
      "reason": "Random pick",
      "selling": false
     },
@@ -255,9 +255,9 @@
      "item": "Essence of Undeath",
      "qty": 93,
      "entry": 2142,
-     "now": 2900,
+     "now": 3010,
      "since": "2026-12-29T09:15:57Z",
-     "ret": 0.2862,
+     "ret": 0.335,
      "reason": "Random pick",
      "selling": false
     },
@@ -280,6 +280,16 @@
      "ret": -0.0687,
      "reason": "Random pick",
      "selling": false
+    },
+    {
+     "item": "Mighty Rage Potion",
+     "qty": 25,
+     "entry": 7854,
+     "now": 7700,
+     "since": "2026-12-29T19:15:32Z",
+     "ret": -0.0686,
+     "reason": "Random pick",
+     "selling": false
     }
    ]
   }
@@ -289,11 +299,11 @@
    "state": "Squeeze",
    "expect": "up",
    "signals": 1198,
-   "scored24": 1050,
-   "hit24": 0.334,
+   "scored24": 1051,
+   "hit24": 0.335,
    "miss24": 0.517,
-   "avg24": -0.0386,
-   "scored72": 947,
+   "avg24": -0.0382,
+   "scored72": 949,
    "hit72": 0.392,
    "miss72": 0.521,
    "avg72": -0.0106
@@ -301,7 +311,7 @@
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 851,
+   "signals": 852,
    "scored24": 776,
    "hit24": 0.508,
    "miss24": 0.344,
@@ -319,23 +329,23 @@
    "hit24": 0.419,
    "miss24": 0.428,
    "avg24": 0.2493,
-   "scored72": 753,
-   "hit72": 0.398,
-   "miss72": 0.521,
-   "avg72": 0.0867
+   "scored72": 754,
+   "hit72": 0.399,
+   "miss72": 0.52,
+   "avg72": 0.0865
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1216,
-   "scored24": 1122,
-   "hit24": 0.558,
-   "miss24": 0.305,
-   "avg24": -0.0272,
-   "scored72": 1034,
-   "hit72": 0.512,
-   "miss72": 0.381,
-   "avg72": -0.0275
+   "signals": 1217,
+   "scored24": 1124,
+   "hit24": 0.557,
+   "miss24": 0.306,
+   "avg24": -0.0256,
+   "scored72": 1036,
+   "hit72": 0.513,
+   "miss72": 0.38,
+   "avg72": -0.0276
   }
  ],
  "baseline": {
@@ -345,6 +355,28 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T19:15:32Z",
+   "item": "Essence of Earth",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 16793,
+   "qty": 459,
+   "usual_q": 415,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T19:15:32Z",
+   "item": "Enchanted Leather",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 13500,
+   "qty": 2040,
+   "usual_q": 844,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T18:15:31Z",
    "item": "Globe of Water",
@@ -760,28 +792,6 @@
    "p0": 6675,
    "qty": 767,
    "usual_q": 485,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T09:15:57Z",
-   "item": "Thorium Widget",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 4499,
-   "qty": 377,
-   "usual_q": 358,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T09:15:57Z",
-   "item": "Arcane Salvager",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 8423,
-   "qty": 16,
-   "usual_q": 243,
    "r24": null,
    "res24": ""
   }
