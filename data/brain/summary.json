@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:15:35Z",
+ "updated": "2026-12-29T23:15:38Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -151,12 +151,12 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 7996520,
-   "cash": 7591472,
-   "ret": 6.9965,
-   "realized": 7019073,
-   "closed": 200,
-   "win_rate": 0.535,
+   "equity": 7987629,
+   "cash": 7467201,
+   "ret": 6.9876,
+   "realized": 7018224,
+   "closed": 201,
+   "win_rate": 0.532,
    "positions": [
     {
      "item": "Fire Protection Potion",
@@ -189,16 +189,6 @@
      "selling": false
     },
     {
-     "item": "Greater Frost Protection Potion",
-     "qty": 2,
-     "entry": 4078,
-     "now": 3848,
-     "since": "2026-12-28T22:16:01Z",
-     "ret": -0.1036,
-     "reason": "15%+ under 7-day typical price",
-     "selling": true
-    },
-    {
      "item": "Truesilver Ore",
      "qty": 96,
      "entry": 2063,
@@ -212,9 +202,19 @@
      "item": "SAF-T Bomb",
      "qty": 2,
      "entry": 5612,
-     "now": 9700,
+     "now": 9699,
      "since": "2026-12-29T09:15:57Z",
-     "ret": 0.642,
+     "ret": 0.6418,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
+    },
+    {
+     "item": "Mithril Casing",
+     "qty": 50,
+     "entry": 2631,
+     "now": 2583,
+     "since": "2026-12-29T23:15:38Z",
+     "ret": -0.0673,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1450033,
+   "equity": 1366752,
    "cash": 627155,
-   "ret": 0.45,
+   "ret": 0.3668,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -255,9 +255,9 @@
      "item": "Essence of Undeath",
      "qty": 93,
      "entry": 2142,
-     "now": 3942,
+     "now": 3000,
      "since": "2026-12-29T09:15:57Z",
-     "ret": 0.7483,
+     "ret": 0.3305,
      "reason": "Random pick",
      "selling": false
     },
@@ -275,9 +275,9 @@
      "item": "Shadow Oil",
      "qty": 29,
      "entry": 1219,
-     "now": 1190,
+     "now": 1188,
      "since": "2026-12-29T13:15:54Z",
-     "ret": -0.0726,
+     "ret": -0.0742,
      "reason": "Random pick",
      "selling": false
     },
@@ -298,11 +298,11 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1200,
-   "scored24": 1057,
+   "signals": 1201,
+   "scored24": 1058,
    "hit24": 0.335,
-   "miss24": 0.517,
-   "avg24": -0.0382,
+   "miss24": 0.516,
+   "avg24": -0.0381,
    "scored72": 951,
    "hit72": 0.392,
    "miss72": 0.521,
@@ -312,10 +312,10 @@
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 855,
-   "scored24": 778,
+   "scored24": 779,
    "hit24": 0.506,
-   "miss24": 0.344,
-   "avg24": 0.0935,
+   "miss24": 0.345,
+   "avg24": 0.0933,
    "scored72": 699,
    "hit72": 0.558,
    "miss72": 0.33,
@@ -329,23 +329,23 @@
    "hit24": 0.421,
    "miss24": 0.427,
    "avg24": 0.2478,
-   "scored72": 758,
-   "hit72": 0.398,
-   "miss72": 0.521,
-   "avg72": 0.0867
+   "scored72": 759,
+   "hit72": 0.399,
+   "miss72": 0.52,
+   "avg72": 0.0864
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1222,
-   "scored24": 1128,
+   "signals": 1225,
+   "scored24": 1130,
    "hit24": 0.557,
    "miss24": 0.306,
-   "avg24": -0.0259,
-   "scored72": 1040,
+   "avg24": -0.0256,
+   "scored72": 1041,
    "hit72": 0.511,
-   "miss72": 0.382,
-   "avg72": -0.0263
+   "miss72": 0.381,
+   "avg72": -0.0264
   }
  ],
  "baseline": {
@@ -355,6 +355,50 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T23:15:38Z",
+   "item": "Superior Mana Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3450,
+   "qty": 1964,
+   "usual_q": 1489,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T23:15:38Z",
+   "item": "Righteous Orb",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 23100,
+   "qty": 267,
+   "usual_q": 368,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T23:15:38Z",
+   "item": "Maker's Spark",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 6548,
+   "qty": 1142,
+   "usual_q": 147,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T23:15:38Z",
+   "item": "Cured Rugged Hide",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 67464,
+   "qty": 606,
+   "usual_q": 505,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T22:15:35Z",
    "item": "Heavy Runecloth Bandage",
@@ -748,50 +792,6 @@
    "p0": 7490,
    "qty": 212,
    "usual_q": 362,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T13:15:54Z",
-   "item": "Mithril Bar",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1202,
-   "qty": 5445,
-   "usual_q": 4190,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T13:15:54Z",
-   "item": "Bolt of Runecloth",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 2775,
-   "qty": 2761,
-   "usual_q": 2407,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T13:15:54Z",
-   "item": "Stranglevine",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1122,
-   "qty": 3336,
-   "usual_q": 1469,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T12:15:54Z",
-   "item": "Mightfish Steak",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 1494,
-   "qty": 863,
-   "usual_q": 3489,
    "r24": null,
    "res24": ""
   }
