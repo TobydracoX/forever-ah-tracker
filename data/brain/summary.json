@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:16:03Z",
+ "updated": "2026-12-29T08:15:58Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 441197,
-   "cash": 145582,
-   "ret": -0.5588,
-   "realized": -536098,
+   "equity": 433644,
+   "cash": 204957,
+   "ret": -0.5664,
+   "realized": -551178,
    "closed": 299,
    "win_rate": 0.321,
    "positions": [
@@ -66,23 +66,23 @@
     },
     {
      "item": "Blue Sapphire",
-     "qty": 2,
+     "qty": 1,
      "entry": 74455,
-     "now": 69949,
+     "now": 69448,
      "since": "2026-12-29T04:16:10Z",
-     "ret": -0.1075,
+     "ret": -0.1139,
      "reason": "Entered Squeeze",
-     "selling": false
+     "selling": true
     }
    ]
   },
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3565398,
-   "cash": 3229118,
-   "ret": 2.5654,
-   "realized": 2575561,
+   "equity": 3563157,
+   "cash": 3289538,
+   "ret": 2.5632,
+   "realized": 2574781,
    "closed": 202,
    "win_rate": 0.644,
    "positions": [
@@ -128,11 +128,11 @@
     },
     {
      "item": "Living Essence",
-     "qty": 2,
+     "qty": 1,
      "entry": 61200,
-     "now": 65623,
+     "now": 66049,
      "since": "2026-12-28T05:16:11Z",
-     "ret": 0.0187,
+     "ret": 0.0253,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": true
     },
@@ -140,9 +140,9 @@
      "item": "Mithril Casing",
      "qty": 8,
      "entry": 3258,
-     "now": 3095,
+     "now": 3000,
      "since": "2026-12-28T20:15:58Z",
-     "ret": -0.0975,
+     "ret": -0.1252,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8005767,
-   "cash": 7652526,
-   "ret": 7.0058,
+   "equity": 8002524,
+   "cash": 7454434,
+   "ret": 7.0025,
    "realized": 7038049,
    "closed": 200,
    "win_rate": 0.535,
@@ -197,6 +197,16 @@
      "ret": -0.1264,
      "reason": "15%+ under 7-day typical price",
      "selling": false
+    },
+    {
+     "item": "Truesilver Ore",
+     "qty": 96,
+     "entry": 2063,
+     "now": 2136,
+     "since": "2026-12-29T08:15:58Z",
+     "ret": -0.0164,
+     "reason": "15%+ under 7-day typical price",
+     "selling": false
     }
    ]
   },
@@ -214,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1305371,
+   "equity": 1304074,
    "cash": 1257192,
-   "ret": 0.3054,
+   "ret": 0.3041,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -225,9 +235,9 @@
      "item": "Truesilver Bar",
      "qty": 21,
      "entry": 2901,
-     "now": 2415,
+     "now": 2350,
      "since": "2026-12-28T23:16:01Z",
-     "ret": -0.2092,
+     "ret": -0.2304,
      "reason": "Random pick",
      "selling": false
     }
@@ -238,54 +248,54 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1172,
-   "scored24": 1032,
-   "hit24": 0.334,
+   "signals": 1175,
+   "scored24": 1034,
+   "hit24": 0.335,
    "miss24": 0.519,
-   "avg24": -0.0383,
-   "scored72": 935,
-   "hit72": 0.389,
-   "miss72": 0.523,
-   "avg72": -0.0098
+   "avg24": -0.0385,
+   "scored72": 936,
+   "hit72": 0.39,
+   "miss72": 0.522,
+   "avg72": -0.0096
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 848,
-   "scored24": 771,
-   "hit24": 0.508,
-   "miss24": 0.344,
+   "signals": 850,
+   "scored24": 772,
+   "hit24": 0.509,
+   "miss24": 0.343,
    "avg24": 0.0958,
-   "scored72": 687,
-   "hit72": 0.553,
-   "miss72": 0.336,
-   "avg72": 0.1137
+   "scored72": 690,
+   "hit72": 0.554,
+   "miss72": 0.335,
+   "avg72": 0.1135
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 862,
-   "scored24": 821,
-   "hit24": 0.421,
+   "scored24": 823,
+   "hit24": 0.42,
    "miss24": 0.428,
-   "avg24": 0.25,
-   "scored72": 740,
+   "avg24": 0.2503,
+   "scored72": 741,
    "hit72": 0.404,
    "miss72": 0.518,
-   "avg72": 0.0857
+   "avg72": 0.0861
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1199,
-   "scored24": 1102,
-   "hit24": 0.56,
-   "miss24": 0.303,
-   "avg24": -0.0272,
-   "scored72": 1028,
-   "hit72": 0.513,
-   "miss72": 0.381,
-   "avg72": -0.0273
+   "signals": 1201,
+   "scored24": 1107,
+   "hit24": 0.558,
+   "miss24": 0.304,
+   "avg24": -0.0267,
+   "scored72": 1029,
+   "hit72": 0.512,
+   "miss72": 0.382,
+   "avg72": -0.0271
   }
  ],
  "baseline": {
@@ -295,6 +305,83 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Smoked Desert Dumplings",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3090,
+   "qty": 963,
+   "usual_q": 791,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Wizard Oil",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 8788,
+   "qty": 657,
+   "usual_q": 542,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Maker's Spark",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 5000,
+   "qty": 50,
+   "usual_q": 147,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Golden Pearl",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 11900,
+   "qty": 127,
+   "usual_q": 263,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Enchanted Leather",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 13660,
+   "qty": 451,
+   "usual_q": 853,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "Devilsaur Leather",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 9923,
+   "qty": 215,
+   "usual_q": 731,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-29T08:15:58Z",
+   "item": "SAF-T Bomb",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 10000,
+   "qty": 30,
+   "usual_q": 36,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-29T07:16:03Z",
    "item": "Elixir of the Mongoose",
@@ -655,83 +742,6 @@
    "p0": 2396,
    "qty": 6663,
    "usual_q": 3368,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T01:16:07Z",
-   "item": "Small Brilliant Shard",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 7474,
-   "qty": 324,
-   "usual_q": 311,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T01:16:07Z",
-   "item": "Truesilver Bar",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 2650,
-   "qty": 1129,
-   "usual_q": 822,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T01:16:07Z",
-   "item": "Thorium Ore",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 2266,
-   "qty": 9650,
-   "usual_q": 3461,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T01:16:07Z",
-   "item": "Felcloth",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 16491,
-   "qty": 1007,
-   "usual_q": 723,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T01:16:07Z",
-   "item": "Junglevine Wine",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 1188,
-   "qty": 124,
-   "usual_q": 30,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T00:16:04Z",
-   "item": "Limited Invulnerability Potion",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 6949,
-   "qty": 341,
-   "usual_q": 602,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-29T00:16:04Z",
-   "item": "Elixir of Brute Force",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 11448,
-   "qty": 893,
-   "usual_q": 293,
    "r24": null,
    "res24": ""
   }
