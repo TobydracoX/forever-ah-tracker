@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:15:31Z",
+ "updated": "2026-12-30T20:15:33Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,7 +7,7 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 407566,
+   "equity": 407561,
    "cash": 67862,
    "ret": -0.5924,
    "realized": -566449,
@@ -58,9 +58,9 @@
      "item": "Major Spellblasting Potion",
      "qty": 6,
      "entry": 9108,
-     "now": 8999,
+     "now": 8998,
      "since": "2026-12-27T22:16:03Z",
-     "ret": -0.0614,
+     "ret": -0.0615,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -79,9 +79,9 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3562238,
+   "equity": 3561925,
    "cash": 3108329,
-   "ret": 2.5622,
+   "ret": 2.5619,
    "realized": 2583311,
    "closed": 207,
    "win_rate": 0.643,
@@ -140,9 +140,9 @@
      "item": "Dreamfoil",
      "qty": 55,
      "entry": 3591,
-     "now": 3700,
+     "now": 3694,
      "since": "2026-12-30T15:15:29Z",
-     "ret": -0.0212,
+     "ret": -0.0228,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8357815,
+   "equity": 8357946,
    "cash": 7884343,
-   "ret": 7.3578,
+   "ret": 7.3579,
    "realized": 7383890,
    "closed": 207,
    "win_rate": 0.541,
@@ -182,9 +182,9 @@
      "item": "Black Dragonscale",
      "qty": 69,
      "entry": 2889,
-     "now": 2996,
+     "now": 2998,
      "since": "2026-12-30T07:15:36Z",
-     "ret": -0.0148,
+     "ret": -0.0142,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1438315,
+   "equity": 1437704,
    "cash": 467066,
-   "ret": 0.4383,
+   "ret": 0.4377,
    "realized": 318131,
    "closed": 48,
    "win_rate": 0.542,
@@ -265,9 +265,9 @@
      "item": "Black Dragonscale",
      "qty": 64,
      "entry": 3111,
-     "now": 2996,
+     "now": 2998,
      "since": "2026-12-29T11:15:54Z",
-     "ret": -0.0851,
+     "ret": -0.0845,
      "reason": "Random pick",
      "selling": false
     },
@@ -275,9 +275,9 @@
      "item": "Shadow Oil",
      "qty": 29,
      "entry": 1219,
-     "now": 1482,
+     "now": 1458,
      "since": "2026-12-29T13:15:54Z",
-     "ret": 0.155,
+     "ret": 0.1363,
      "reason": "Random pick",
      "selling": false
     },
@@ -285,9 +285,9 @@
      "item": "Mighty Rage Potion",
      "qty": 25,
      "entry": 7854,
-     "now": 7299,
+     "now": 7296,
      "since": "2026-12-29T19:15:32Z",
-     "ret": -0.1171,
+     "ret": -0.1175,
      "reason": "Random pick",
      "selling": false
     },
@@ -308,27 +308,27 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1232,
+   "signals": 1234,
    "scored24": 1092,
    "hit24": 0.333,
    "miss24": 0.516,
    "avg24": -0.0402,
-   "scored72": 971,
-   "hit72": 0.388,
+   "scored72": 973,
+   "hit72": 0.387,
    "miss72": 0.525,
-   "avg72": -0.0147
+   "avg72": -0.015
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
    "signals": 873,
-   "scored24": 794,
+   "scored24": 795,
    "hit24": 0.506,
-   "miss24": 0.344,
-   "avg24": 0.0925,
-   "scored72": 724,
-   "hit72": 0.566,
-   "miss72": 0.322,
+   "miss24": 0.345,
+   "avg24": 0.0922,
+   "scored72": 725,
+   "hit72": 0.567,
+   "miss72": 0.321,
    "avg72": 0.1181
   },
   {
@@ -348,14 +348,14 @@
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 1257,
-   "scored24": 1165,
-   "hit24": 0.555,
+   "scored24": 1166,
+   "hit24": 0.556,
    "miss24": 0.304,
    "avg24": -0.0272,
-   "scored72": 1066,
+   "scored72": 1070,
    "hit72": 0.509,
    "miss72": 0.381,
-   "avg72": -0.0249
+   "avg72": -0.0244
   }
  ],
  "baseline": {
@@ -365,6 +365,28 @@
   "avg": 0.0281
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-30T20:15:33Z",
+   "item": "Greater Nether Essence",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 18666,
+   "qty": 725,
+   "usual_q": 739,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-30T20:15:33Z",
+   "item": "Large Seaforium Charge",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 1974,
+   "qty": 286,
+   "usual_q": 198,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-30T19:15:31Z",
    "item": "Free Action Potion",
@@ -780,28 +802,6 @@
    "p0": 1499,
    "qty": 72,
    "usual_q": 125,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-30T12:15:28Z",
-   "item": "Master Forge",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 30000,
-   "qty": 133,
-   "usual_q": 128,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-30T12:15:28Z",
-   "item": "Fel Crystal",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 227096,
-   "qty": 82,
-   "usual_q": 79,
    "r24": null,
    "res24": ""
   }
