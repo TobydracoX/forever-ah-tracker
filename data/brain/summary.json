@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:15:30Z",
+ "updated": "2026-12-31T18:15:32Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 367542,
+   "equity": 367717,
    "cash": 1911,
-   "ret": -0.6325,
+   "ret": -0.6323,
    "realized": -601329,
    "closed": 305,
    "win_rate": 0.318,
@@ -58,9 +58,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 32713,
-     "now": 31259,
+     "now": 31280,
      "since": "2026-12-29T09:15:57Z",
-     "ret": -0.0922,
+     "ret": -0.0916,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Bolt of Runecloth",
      "qty": 29,
      "entry": 2955,
-     "now": 2847,
+     "now": 2849,
      "since": "2026-12-31T10:15:29Z",
-     "ret": -0.0847,
+     "ret": -0.0841,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -151,9 +151,9 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8796662,
+   "equity": 8794543,
    "cash": 8283647,
-   "ret": 7.7967,
+   "ret": 7.7945,
    "realized": 7777190,
    "closed": 213,
    "win_rate": 0.549,
@@ -192,9 +192,9 @@
      "item": "Trapper's Workbench",
      "qty": 10,
      "entry": 1045,
-     "now": 1054,
+     "now": 1039,
      "since": "2026-12-31T06:15:37Z",
-     "ret": -0.0418,
+     "ret": -0.0555,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Mightfish Steak",
      "qty": 160,
      "entry": 1171,
-     "now": 1149,
+     "now": 1136,
      "since": "2026-12-31T16:15:29Z",
-     "ret": -0.0678,
+     "ret": -0.0784,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,20 +234,20 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1580703,
-   "cash": 966790,
-   "ret": 0.5807,
-   "realized": 546568,
+   "equity": 1580190,
+   "cash": 976668,
+   "ret": 0.5802,
+   "realized": 552162,
    "closed": 51,
    "win_rate": 0.549,
    "positions": [
     {
      "item": "Essence of Undeath",
-     "qty": 15,
+     "qty": 13,
      "entry": 2142,
-     "now": 5235,
+     "now": 5199,
      "since": "2026-12-29T09:15:57Z",
-     "ret": 1.3218,
+     "ret": 1.3058,
      "reason": "Random pick",
      "selling": true
     },
@@ -288,37 +288,37 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1274,
-   "scored24": 1122,
-   "hit24": 0.335,
-   "miss24": 0.517,
-   "avg24": -0.04,
-   "scored72": 1021,
-   "hit72": 0.389,
-   "miss72": 0.521,
-   "avg72": -0.0168
+   "signals": 1276,
+   "scored24": 1125,
+   "hit24": 0.334,
+   "miss24": 0.516,
+   "avg24": -0.0401,
+   "scored72": 1023,
+   "hit72": 0.39,
+   "miss72": 0.52,
+   "avg72": -0.0156
   },
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 902,
-   "scored24": 807,
-   "hit24": 0.507,
-   "miss24": 0.344,
-   "avg24": 0.0985,
-   "scored72": 746,
+   "signals": 903,
+   "scored24": 810,
+   "hit24": 0.506,
+   "miss24": 0.346,
+   "avg24": 0.098,
+   "scored72": 747,
    "hit72": 0.572,
-   "miss72": 0.315,
-   "avg72": 0.1216
+   "miss72": 0.316,
+   "avg72": 0.1203
   },
   {
    "state": "Undercut race",
    "expect": "down",
    "signals": 916,
-   "scored24": 864,
-   "hit24": 0.419,
+   "scored24": 865,
+   "hit24": 0.418,
    "miss24": 0.422,
-   "avg24": 0.2394,
+   "avg24": 0.2391,
    "scored72": 812,
    "hit72": 0.393,
    "miss72": 0.525,
@@ -327,15 +327,15 @@
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1294,
-   "scored24": 1204,
+   "signals": 1295,
+   "scored24": 1205,
    "hit24": 0.553,
    "miss24": 0.306,
-   "avg24": -0.0261,
-   "scored72": 1114,
-   "hit72": 0.513,
+   "avg24": -0.026,
+   "scored72": 1116,
+   "hit72": 0.514,
    "miss72": 0.375,
-   "avg72": -0.0264
+   "avg72": -0.0267
   }
  ],
  "baseline": {
@@ -345,6 +345,50 @@
   "avg": 0.0276
  },
  "recent_signals": [
+  {
+   "ts": "2026-12-31T18:15:32Z",
+   "item": "Flask of Natural Accuracy",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 289990,
+   "qty": 65,
+   "usual_q": 62,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-31T18:15:32Z",
+   "item": "Greater Fire Protection Potion",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 5465,
+   "qty": 203,
+   "usual_q": 529,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-31T18:15:32Z",
+   "item": "Dream Dust",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2453,
+   "qty": 3495,
+   "usual_q": 4229,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2026-12-31T18:15:32Z",
+   "item": "Star Wood",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 4881,
+   "qty": 11,
+   "usual_q": 48,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2026-12-31T17:15:30Z",
    "item": "Flask of Distilled Wisdom",
@@ -738,50 +782,6 @@
    "p0": 306794,
    "qty": 119,
    "usual_q": 83,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T11:15:28Z",
-   "item": "Limited Invulnerability Potion",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 6982,
-   "qty": 138,
-   "usual_q": 237,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T11:15:28Z",
-   "item": "Elixir of the Mongoose",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 4489,
-   "qty": 1176,
-   "usual_q": 2067,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T11:15:28Z",
-   "item": "Elixir of Greater Intellect",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 2796,
-   "qty": 439,
-   "usual_q": 665,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T11:15:28Z",
-   "item": "Thorium Grenade",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 7002,
-   "qty": 444,
-   "usual_q": 124,
    "r24": null,
    "res24": ""
   }
