@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:15:37Z",
+ "updated": "2027-01-01T02:15:36Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 366691,
+   "equity": 366879,
    "cash": 1911,
-   "ret": -0.6333,
+   "ret": -0.6331,
    "realized": -601329,
    "closed": 305,
    "win_rate": 0.318,
@@ -58,9 +58,9 @@
      "item": "Greater Eternal Essence",
      "qty": 6,
      "entry": 32713,
-     "now": 31100,
+     "now": 31135,
      "since": "2026-12-29T09:15:57Z",
-     "ret": -0.0968,
+     "ret": -0.0958,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -68,9 +68,9 @@
      "item": "Bolt of Runecloth",
      "qty": 29,
      "entry": 2955,
-     "now": 2849,
+     "now": 2848,
      "since": "2026-12-31T10:15:29Z",
-     "ret": -0.0841,
+     "ret": -0.0844,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,10 +79,10 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3558846,
-   "cash": 3195711,
-   "ret": 2.5588,
-   "realized": 2595160,
+   "equity": 3559826,
+   "cash": 3197136,
+   "ret": 2.5598,
+   "realized": 2594900,
    "closed": 212,
    "win_rate": 0.637,
    "positions": [
@@ -120,21 +120,21 @@
      "item": "Dreamfoil",
      "qty": 55,
      "entry": 3591,
-     "now": 3299,
+     "now": 3320,
      "since": "2026-12-30T15:15:29Z",
-     "ret": -0.1272,
+     "ret": -0.1217,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
     {
      "item": "Spiced Chili Crab",
-     "qty": 3,
+     "qty": 2,
      "entry": 1685,
      "now": 1651,
      "since": "2026-12-31T17:15:30Z",
      "ret": -0.0692,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
+     "selling": true
     },
     {
      "item": "Anarchist's Workbench",
@@ -151,10 +151,10 @@
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8782252,
-   "cash": 8463080,
-   "ret": 7.7823,
-   "realized": 7789779,
+   "equity": 8782170,
+   "cash": 8525035,
+   "ret": 7.7822,
+   "realized": 7779199,
    "closed": 214,
    "win_rate": 0.551,
    "positions": [
@@ -180,7 +180,7 @@
     },
     {
      "item": "Trapper's Workbench",
-     "qty": 6,
+     "qty": 5,
      "entry": 1045,
      "now": 923,
      "since": "2026-12-31T06:15:37Z",
@@ -200,11 +200,11 @@
     },
     {
      "item": "Mightfish Steak",
-     "qty": 109,
+     "qty": 48,
      "entry": 1171,
-     "now": 1055,
+     "now": 1054,
      "since": "2026-12-31T16:15:29Z",
-     "ret": -0.1441,
+     "ret": -0.1449,
      "reason": "15%+ under 7-day typical price",
      "selling": true
     },
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1594037,
+   "equity": 1590060,
    "cash": 1220049,
-   "ret": 0.594,
+   "ret": 0.5901,
    "realized": 571347,
    "closed": 53,
    "win_rate": 0.547,
@@ -255,9 +255,9 @@
      "item": "Heavy Scorpid Scale",
      "qty": 182,
      "entry": 1050,
-     "now": 1275,
+     "now": 1252,
      "since": "2026-12-31T11:15:28Z",
-     "ret": 0.1536,
+     "ret": 0.1328,
      "reason": "Random pick",
      "selling": false
     }
@@ -269,13 +269,13 @@
    "state": "Squeeze",
    "expect": "up",
    "signals": 1292,
-   "scored24": 1137,
-   "hit24": 0.333,
-   "miss24": 0.515,
-   "avg24": -0.04,
-   "scored72": 1034,
-   "hit72": 0.389,
-   "miss72": 0.519,
+   "scored24": 1140,
+   "hit24": 0.332,
+   "miss24": 0.516,
+   "avg24": -0.0403,
+   "scored72": 1035,
+   "hit72": 0.388,
+   "miss72": 0.52,
    "avg72": -0.0156
   },
   {
@@ -294,28 +294,28 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 927,
-   "scored24": 871,
-   "hit24": 0.418,
-   "miss24": 0.423,
-   "avg24": 0.2378,
-   "scored72": 817,
-   "hit72": 0.392,
-   "miss72": 0.525,
-   "avg72": 0.0911
+   "signals": 928,
+   "scored24": 873,
+   "hit24": 0.419,
+   "miss24": 0.422,
+   "avg24": 0.2371,
+   "scored72": 820,
+   "hit72": 0.393,
+   "miss72": 0.524,
+   "avg72": 0.0904
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1314,
-   "scored24": 1213,
-   "hit24": 0.552,
+   "signals": 1316,
+   "scored24": 1214,
+   "hit24": 0.551,
    "miss24": 0.307,
-   "avg24": -0.0263,
-   "scored72": 1127,
+   "avg24": -0.0262,
+   "scored72": 1130,
    "hit72": 0.516,
    "miss72": 0.373,
-   "avg72": -0.0272
+   "avg72": -0.0271
   }
  ],
  "baseline": {
@@ -325,6 +325,39 @@
   "avg": 0.0262
  },
  "recent_signals": [
+  {
+   "ts": "2027-01-01T02:15:36Z",
+   "item": "Flask of Chromatic Resistance",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 119500,
+   "qty": 70,
+   "usual_q": 65,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-01T02:15:36Z",
+   "item": "Major Mana Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 9143,
+   "qty": 2605,
+   "usual_q": 1667,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-01T02:15:36Z",
+   "item": "Goblin Sapper Charge",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 4964,
+   "qty": 1726,
+   "usual_q": 802,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2027-01-01T01:15:37Z",
    "item": "Flask of Natural Swiftness",
@@ -729,39 +762,6 @@
    "p0": 1196,
    "qty": 618,
    "usual_q": 661,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T21:15:36Z",
-   "item": "Anarchist's Workbench",
-   "state": "Squeeze",
-   "expect": "up",
-   "p0": 16946,
-   "qty": 12,
-   "usual_q": 61,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T21:15:36Z",
-   "item": "Greater Frenzy Potion",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 5090,
-   "qty": 833,
-   "usual_q": 276,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2026-12-31T20:15:33Z",
-   "item": "Greater Stoneshield Potion",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 2797,
-   "qty": 1627,
-   "usual_q": 659,
    "r24": null,
    "res24": ""
   }
