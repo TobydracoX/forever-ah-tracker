@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:15:37Z",
+ "updated": "2027-01-01T20:15:37Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,10 +7,10 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 340822,
-   "cash": 6780,
-   "ret": -0.6592,
-   "realized": -629400,
+   "equity": 344737,
+   "cash": 10580,
+   "ret": -0.6553,
+   "realized": -631484,
    "closed": 308,
    "win_rate": 0.315,
    "positions": [
@@ -48,19 +48,19 @@
      "item": "Bolt of Runecloth",
      "qty": 29,
      "entry": 2955,
-     "now": 2798,
+     "now": 2979,
      "since": "2026-12-31T10:15:29Z",
-     "ret": -0.1005,
+     "ret": -0.0423,
      "reason": "Entered Squeeze",
      "selling": false
     },
     {
      "item": "Black Vitriol",
-     "qty": 8,
+     "qty": 4,
      "entry": 1470,
-     "now": 1139,
+     "now": 1000,
      "since": "2027-01-01T10:15:28Z",
-     "ret": -0.2639,
+     "ret": -0.3537,
      "reason": "Entered Squeeze",
      "selling": true
     },
@@ -68,9 +68,9 @@
      "item": "Elixir of Brute Force",
      "qty": 16,
      "entry": 10200,
-     "now": 9890,
+     "now": 9889,
      "since": "2027-01-01T16:15:29Z",
-     "ret": -0.0789,
+     "ret": -0.079,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -79,12 +79,12 @@
   {
    "name": "Drain & refill",
    "desc": "Buys when buyers take at least as much as sellers post over 24h and listings are 20%+ below their usual level, without paying over 5% above the 7-day typical price. Sells once listings refill and it is up 8%, at -10%, or after 3 days.",
-   "equity": 3545984,
-   "cash": 3170274,
-   "ret": 2.546,
-   "realized": 2566699,
-   "closed": 216,
-   "win_rate": 0.63,
+   "equity": 3538935,
+   "cash": 3111301,
+   "ret": 2.5389,
+   "realized": 2566378,
+   "closed": 217,
+   "win_rate": 0.627,
    "positions": [
     {
      "item": "Journeyman Campfire Kit",
@@ -117,22 +117,12 @@
      "selling": false
     },
     {
-     "item": "Darkmoon Special Reserve",
-     "qty": 1,
-     "entry": 1936,
-     "now": 1899,
-     "since": "2027-01-01T07:15:34Z",
-     "ret": -0.0682,
-     "reason": "Buyers >= sellers, listings 20%+ under usual",
-     "selling": false
-    },
-    {
      "item": "Ironweb Spider Silk",
      "qty": 21,
      "entry": 9486,
-     "now": 9404,
+     "now": 9500,
      "since": "2027-01-01T07:15:34Z",
-     "ret": -0.0582,
+     "ret": -0.0486,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
     },
@@ -145,15 +135,25 @@
      "ret": 0.1408,
      "reason": "Buyers >= sellers, listings 20%+ under usual",
      "selling": false
+    },
+    {
+     "item": "Greater Stoneshield Potion",
+     "qty": 18,
+     "entry": 3366,
+     "now": 3030,
+     "since": "2027-01-01T20:15:37Z",
+     "ret": -0.1448,
+     "reason": "Buyers >= sellers, listings 20%+ under usual",
+     "selling": false
     }
    ]
   },
   {
    "name": "Dip buyer",
    "desc": "Buys when the price is 15%+ under its 7-day typical price while buying is still normal. Sells back at the typical price, at -12%, or after 3 days.",
-   "equity": 8796225,
+   "equity": 8787179,
    "cash": 8319678,
-   "ret": 7.7962,
+   "ret": 7.7872,
    "realized": 7794587,
    "closed": 216,
    "win_rate": 0.551,
@@ -202,9 +202,9 @@
      "item": "Warbear Leather",
      "qty": 123,
      "entry": 1412,
-     "now": 1379,
+     "now": 1385,
      "since": "2027-01-01T03:15:37Z",
-     "ret": -0.0722,
+     "ret": -0.0682,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     },
@@ -212,9 +212,9 @@
      "item": "Smoked Desert Dumplings",
      "qty": 108,
      "entry": 1834,
-     "now": 1894,
+     "now": 1799,
      "since": "2027-01-01T19:15:37Z",
-     "ret": -0.0189,
+     "ret": -0.0681,
      "reason": "15%+ under 7-day typical price",
      "selling": false
     }
@@ -234,9 +234,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1623314,
-   "cash": 848480,
-   "ret": 0.6233,
+   "equity": 1573230,
+   "cash": 649061,
+   "ret": 0.5732,
    "realized": 577908,
    "closed": 54,
    "win_rate": 0.556,
@@ -245,9 +245,9 @@
      "item": "Heavy Scorpid Scale",
      "qty": 182,
      "entry": 1050,
-     "now": 1699,
+     "now": 1498,
      "since": "2026-12-31T11:15:28Z",
-     "ret": 0.5372,
+     "ret": 0.3553,
      "reason": "Random pick",
      "selling": false
     },
@@ -255,9 +255,9 @@
      "item": "Dark Iron Ore",
      "qty": 31,
      "entry": 6411,
-     "now": 6299,
+     "now": 6279,
      "since": "2027-01-01T10:15:28Z",
-     "ret": -0.0666,
+     "ret": -0.0696,
      "reason": "Random pick",
      "selling": false
     },
@@ -265,7 +265,7 @@
      "item": "Flask of Supreme Power",
      "qty": 1,
      "entry": 183583,
-     "now": 158976,
+     "now": 158975,
      "since": "2027-01-01T15:15:28Z",
      "ret": -0.1773,
      "reason": "Random pick",
@@ -275,9 +275,19 @@
      "item": "Heavy Runecloth Bandage",
      "qty": 133,
      "entry": 1171,
-     "now": 1144,
+     "now": 1140,
      "since": "2027-01-01T17:15:33Z",
-     "ret": -0.0719,
+     "ret": -0.0751,
+     "reason": "Random pick",
+     "selling": false
+    },
+    {
+     "item": "Golden Sansam",
+     "qty": 193,
+     "entry": 1033,
+     "now": 1010,
+     "since": "2027-01-01T20:15:37Z",
+     "ret": -0.0712,
      "reason": "Random pick",
      "selling": false
     }
@@ -288,15 +298,15 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1316,
-   "scored24": 1165,
-   "hit24": 0.33,
+   "signals": 1318,
+   "scored24": 1167,
+   "hit24": 0.331,
    "miss24": 0.52,
-   "avg24": -0.0403,
-   "scored72": 1064,
+   "avg24": -0.0401,
+   "scored72": 1065,
    "hit72": 0.382,
    "miss72": 0.524,
-   "avg72": -0.0194
+   "avg72": -0.0191
   },
   {
    "state": "Sellers backing off",
@@ -314,11 +324,11 @@
   {
    "state": "Undercut race",
    "expect": "down",
-   "signals": 957,
-   "scored24": 894,
+   "signals": 958,
+   "scored24": 897,
    "hit24": 0.426,
    "miss24": 0.417,
-   "avg24": 0.2314,
+   "avg24": 0.2307,
    "scored72": 828,
    "hit72": 0.39,
    "miss72": 0.527,
@@ -328,14 +338,14 @@
    "state": "Sellers chasing price",
    "expect": "down",
    "signals": 1331,
-   "scored24": 1244,
-   "hit24": 0.554,
+   "scored24": 1246,
+   "hit24": 0.553,
    "miss24": 0.303,
-   "avg24": -0.029,
-   "scored72": 1157,
-   "hit72": 0.519,
+   "avg24": -0.0288,
+   "scored72": 1162,
+   "hit72": 0.52,
    "miss72": 0.369,
-   "avg72": -0.0283
+   "avg72": -0.0287
   }
  ],
  "baseline": {
@@ -345,6 +355,39 @@
   "avg": 0.0262
  },
  "recent_signals": [
+  {
+   "ts": "2027-01-01T20:15:37Z",
+   "item": "Elixir of the Mongoose",
+   "state": "Undercut race",
+   "expect": "down",
+   "p0": 3998,
+   "qty": 1194,
+   "usual_q": 2103,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-01T20:15:37Z",
+   "item": "Truesilver Ore",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 2499,
+   "qty": 581,
+   "usual_q": 984,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-01T20:15:37Z",
+   "item": "Star Ruby",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 5300,
+   "qty": 126,
+   "usual_q": 313,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2027-01-01T19:15:37Z",
    "item": "Elemental Air",
@@ -749,39 +792,6 @@
    "p0": 148889,
    "qty": 20,
    "usual_q": 284,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-01T14:15:27Z",
-   "item": "Rune Thread",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 4499,
-   "qty": 1082,
-   "usual_q": 940,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-01T14:15:27Z",
-   "item": "Viridian Dye",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 2810,
-   "qty": 972,
-   "usual_q": 1234,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-01T14:15:27Z",
-   "item": "Golden Sansam",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 1063,
-   "qty": 4368,
-   "usual_q": 3590,
    "r24": null,
    "res24": ""
   }
