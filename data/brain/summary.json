@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:15:38Z",
+ "updated": "2027-01-02T19:15:37Z",
  "start_cash": 1000000,
  "cut": 0.05,
  "move": 0.02,
@@ -7,9 +7,9 @@
   {
    "name": "Squeeze rider",
    "desc": "Buys when an item enters a Squeeze (units listed down 10%+, price holding). Sells at +15%, at -10%, if an undercut race starts, or after 3 days.",
-   "equity": 363951,
+   "equity": 364588,
    "cash": 11948,
-   "ret": -0.636,
+   "ret": -0.6354,
    "realized": -635601,
    "closed": 313,
    "win_rate": 0.316,
@@ -38,9 +38,9 @@
      "item": "Bolt of Runecloth",
      "qty": 29,
      "entry": 2955,
-     "now": 2800,
+     "now": 2823,
      "since": "2026-12-31T10:15:29Z",
-     "ret": -0.0998,
+     "ret": -0.0924,
      "reason": "Entered Squeeze",
      "selling": false
     },
@@ -58,9 +58,9 @@
      "item": "Superior Mana Potion",
      "qty": 4,
      "entry": 3465,
-     "now": 3396,
+     "now": 3397,
      "since": "2027-01-02T11:15:30Z",
-     "ret": -0.0689,
+     "ret": -0.0686,
      "reason": "Entered Squeeze",
      "selling": false
     }
@@ -224,9 +224,9 @@
   {
    "name": "Coin flip",
    "desc": "Control group: buys a random liquid item about twice a day and sells it 2 days later. The other bots need to beat this to show skill.",
-   "equity": 1496763,
+   "equity": 1498408,
    "cash": 561786,
-   "ret": 0.4968,
+   "ret": 0.4984,
    "realized": 593027,
    "closed": 55,
    "win_rate": 0.564,
@@ -245,7 +245,7 @@
      "item": "Flask of Supreme Power",
      "qty": 1,
      "entry": 183583,
-     "now": 163000,
+     "now": 162994,
      "since": "2027-01-01T15:15:28Z",
      "ret": -0.1565,
      "reason": "Random pick",
@@ -265,9 +265,9 @@
      "item": "Golden Sansam",
      "qty": 193,
      "entry": 1033,
-     "now": 1185,
+     "now": 1194,
      "since": "2027-01-01T20:15:37Z",
-     "ret": 0.0898,
+     "ret": 0.0981,
      "reason": "Random pick",
      "selling": false
     },
@@ -298,11 +298,11 @@
   {
    "state": "Squeeze",
    "expect": "up",
-   "signals": 1359,
-   "scored24": 1198,
-   "hit24": 0.33,
-   "miss24": 0.521,
-   "avg24": -0.042,
+   "signals": 1360,
+   "scored24": 1202,
+   "hit24": 0.329,
+   "miss24": 0.522,
+   "avg24": -0.0423,
    "scored72": 1097,
    "hit72": 0.382,
    "miss72": 0.525,
@@ -311,15 +311,15 @@
   {
    "state": "Sellers backing off",
    "expect": "up",
-   "signals": 981,
-   "scored24": 872,
+   "signals": 982,
+   "scored24": 876,
    "hit24": 0.495,
    "miss24": 0.349,
-   "avg24": 0.0922,
-   "scored72": 779,
-   "hit72": 0.565,
-   "miss72": 0.321,
-   "avg72": 0.1152
+   "avg24": 0.0917,
+   "scored72": 783,
+   "hit72": 0.563,
+   "miss72": 0.322,
+   "avg72": 0.1145
   },
   {
    "state": "Undercut race",
@@ -329,20 +329,20 @@
    "hit24": 0.419,
    "miss24": 0.424,
    "avg24": 0.2244,
-   "scored72": 846,
+   "scored72": 847,
    "hit72": 0.391,
    "miss72": 0.522,
-   "avg72": 0.0881
+   "avg72": 0.088
   },
   {
    "state": "Sellers chasing price",
    "expect": "down",
-   "signals": 1360,
+   "signals": 1362,
    "scored24": 1277,
    "hit24": 0.551,
    "miss24": 0.305,
    "avg24": -0.0272,
-   "scored72": 1193,
+   "scored72": 1194,
    "hit72": 0.519,
    "miss72": 0.368,
    "avg72": -0.0285
@@ -355,6 +355,50 @@
   "avg": 0.0283
  },
  "recent_signals": [
+  {
+   "ts": "2027-01-02T19:15:37Z",
+   "item": "Greater Frost Protection Potion",
+   "state": "Sellers backing off",
+   "expect": "up",
+   "p0": 3998,
+   "qty": 30,
+   "usual_q": 102,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-02T19:15:37Z",
+   "item": "Greater Stoneshield Potion",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 3471,
+   "qty": 387,
+   "usual_q": 677,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-02T19:15:37Z",
+   "item": "Righteous Orb",
+   "state": "Squeeze",
+   "expect": "up",
+   "p0": 29488,
+   "qty": 336,
+   "usual_q": 305,
+   "r24": null,
+   "res24": ""
+  },
+  {
+   "ts": "2027-01-02T19:15:37Z",
+   "item": "Plaguebloom",
+   "state": "Sellers chasing price",
+   "expect": "down",
+   "p0": 1337,
+   "qty": 2471,
+   "usual_q": 4546,
+   "r24": null,
+   "res24": ""
+  },
   {
    "ts": "2027-01-02T18:15:38Z",
    "item": "Elemental Earth",
@@ -748,50 +792,6 @@
    "p0": 1974,
    "qty": 276,
    "usual_q": 437,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-02T13:15:29Z",
-   "item": "Thorium Grenade",
-   "state": "Undercut race",
-   "expect": "down",
-   "p0": 5485,
-   "qty": 263,
-   "usual_q": 294,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-02T13:15:29Z",
-   "item": "Essence of Water",
-   "state": "Sellers chasing price",
-   "expect": "down",
-   "p0": 37069,
-   "qty": 611,
-   "usual_q": 632,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-02T13:15:29Z",
-   "item": "Mithril Ore",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 1135,
-   "qty": 3016,
-   "usual_q": 3474,
-   "r24": null,
-   "res24": ""
-  },
-  {
-   "ts": "2027-01-02T13:15:29Z",
-   "item": "Mooncloth",
-   "state": "Sellers backing off",
-   "expect": "up",
-   "p0": 359938,
-   "qty": 209,
-   "usual_q": 240,
    "r24": null,
    "res24": ""
   }
